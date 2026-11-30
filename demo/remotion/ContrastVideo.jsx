@@ -772,12 +772,14 @@ function Rapid({ s, first }) {
           <RapidRow key={i} s={s} l={l} at={sec(l.at ?? i * s.step)} still={first && i === 0} />
         ))}
       </div>
-      <div style={{ ...line, fontSize: z.v ? 68 : 76, fontWeight: 800, letterSpacing: -2, marginTop: 36, textAlign: "center" }}>
+      <div style={{ ...line, fontSize: z.v ? 76 : 80, fontWeight: 800, letterSpacing: -2, marginTop: 40, textAlign: "center" }}>
         <Text text={s.line} italic />
       </div>
-      <div style={{ ...sub, fontSize: 50, fontWeight: 700, color: L.dim, marginTop: 14, textAlign: "center" }}>
-        <Text text={s.sub} italic />
-      </div>
+      {s.sub && (
+        <div style={{ ...sub, fontSize: 50, fontWeight: 700, color: L.dim, marginTop: 14, textAlign: "center" }}>
+          <Text text={s.sub} italic />
+        </div>
+      )}
     </Body>
   );
 }

@@ -329,7 +329,7 @@
       "id": "homeHook",
       "kind": "rapid",
       "cut": "teaser",
-      "dur": 10.0,
+      "dur": 9.4,
       "step": 2.6,
       "spinFor": 1.5,
       "wheel": [
@@ -361,8 +361,7 @@
         }
       ],
       "lineAt": 7.9,
-      "line": "English: 1 word. Dutch: 3. 🤯",
-      "sub": "Your turn! ✏️ 👇"
+      "line": "🇬🇧 All three = [home] 🤯"
     },
     {
       "id": "pickA",
