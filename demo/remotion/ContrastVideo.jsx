@@ -5,7 +5,7 @@
 // story with room for a link sticker. Text: nietGeen.json, huisThuis.json.
 // {word} = one of the topic's words in its own colour; *x* = Dutch inside English, italic.
 import { createContext, useContext } from "react";
-import { AbsoluteFill, Audio, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Audio, Easing, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { LogoMark, fontFamily } from "./Demo";
 import { L } from "./Carousel";
 import { RED, GOLD } from "./Sinterklaas";
@@ -756,22 +756,17 @@ function Bubble({ b, at, typingAt, still, crossed, f }) {
 }
 
 /** huis/thuis teaser hook: three sentences, fast one after the other from frame 0, that are all
- *  "home" in English; then a translate box that can't choose (huis? thuis? naar huis?) and a
- *  confused face, and the line "English: 1 word. Dutch: 3." */
+ *  "home" in English; then a wheel of fortune with the three words that can't choose, a confused
+ *  face, and the line "English: 1 word. Dutch: 3." */
 function Rapid({ s, first }) {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const z = useFmt();
-  const g = sec(s.glitchAt);
+  const g = sec(s.spinAt);
   const face = spring({ frame: f - sec(s.faceAt), fps, config: { damping: 9, stiffness: 140 } });
-  const box = useIn(g);
+  const box = useIn(g - 8);
   const line = useIn(sec(s.faceAt) + 6);
   const sub = useIn(sec(s.faceAt) + 24);
-  // The box flips between the three words, faster and faster, then gives up: "???".
-  const k = f - g;
-  const stopped = k > sec(1.2);
-  const word = stopped ? null : s.glitch[Math.floor(k / Math.max(2, 6 - k / 8)) % s.glitch.length];
-  const shake = k > 0 && !stopped ? Math.sin(k * 2.3) * 8 : 0;
   const dim = interpolate(f, [g, g + 10], [1, 0.7], clamp);
   return (
     <Body>
@@ -780,20 +775,62 @@ function Rapid({ s, first }) {
           <RapidLine key={i} l={l} at={first && i === 0 ? -60 : sec(i * s.flash)} />
         ))}
       </div>
-      <div style={{ ...box, ...card, marginTop: 30, padding: "24px 36px", display: "flex", alignItems: "center", gap: 24, transform: `${box.transform} translateX(${shake}px)`, border: `3px solid ${stopped ? RED : L.line}` }}>
-        <span style={{ fontSize: 40, fontWeight: 800, color: L.dim }}>🇬🇧 home</span>
-        <span style={{ fontSize: 44, fontWeight: 800, color: L.dim }}>→</span>
-        <span style={{ fontSize: 40, fontWeight: 800, color: L.dim }}>🇳🇱</span>
-        {word ? <Word w={word} size={52} /> : <span style={{ fontSize: 56, fontWeight: 800, color: RED }}>???</span>}
-        <span style={{ marginLeft: "auto", fontSize: 120, lineHeight: 1, transform: `scale(${face}) rotate(${(1 - face) * -40}deg)`, opacity: Math.min(1, face * 2) }}>{s.face}</span>
+      <div style={{ ...box, ...card, marginTop: 26, padding: "20px 36px", display: "flex", alignItems: "center", gap: 30 }}>
+        <div style={{ flex: 1, fontSize: 50, fontWeight: 800, lineHeight: 1.35 }}>
+          <div style={{ color: L.dim }}>🇬🇧 home</div>
+          <div>
+            🇳🇱 <span style={{ color: RED }}>…?</span>
+          </div>
+        </div>
+        <Wheel s={s} k={f - g} face={face} size={z.v ? 330 : 300} />
       </div>
-      <div style={{ ...line, fontSize: z.v ? 68 : 80, fontWeight: 800, letterSpacing: -2, marginTop: 40, textAlign: "center" }}>
+      <div style={{ ...line, fontSize: z.v ? 68 : 80, fontWeight: 800, letterSpacing: -2, marginTop: 34, textAlign: "center" }}>
         <Text text={s.line} italic />
       </div>
-      <div style={{ ...sub, fontSize: 50, fontWeight: 700, color: L.dim, marginTop: 20, textAlign: "center" }}>
+      <div style={{ ...sub, fontSize: 50, fontWeight: 700, color: L.dim, marginTop: 16, textAlign: "center" }}>
         <Text text={s.sub} italic />
       </div>
     </Body>
+  );
+}
+
+/** A wheel of fortune with the three words. It spins, slows down and stops exactly on the line
+ *  between two of them (it can't choose either), wobbles a bit; then a confused face in the middle. */
+function Wheel({ s, k, face, size }) {
+  const C = useTopic();
+  const n = s.wheel.length;
+  const seg = 360 / n;
+  const spin = sec(s.spinFor);
+  const p = interpolate(k, [0, spin], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+  const end = 3 * 360 + 2 * seg; // a whole number of segments: the pointer ends on a border
+  const wobble = k > spin ? 7 * Math.sin((k - spin) / 2.2) * Math.exp(-(k - spin) / 14) : 0;
+  const R = end * p + wobble;
+  const r = 100;
+  const pt = (deg, rr = r) => [rr * Math.sin((deg * Math.PI) / 180), -rr * Math.cos((deg * Math.PI) / 180)];
+  return (
+    <div style={{ position: "relative", width: size, height: size + 24, flex: "none" }}>
+      <svg viewBox="-112 -124 224 236" style={{ width: size, height: size + 24, overflow: "visible" }}>
+        <g transform={`rotate(${R})`}>
+          {s.wheel.map((w, i) => {
+            const [x0, y0] = pt(i * seg);
+            const [x1, y1] = pt((i + 1) * seg);
+            const mid = (i + 0.5) * seg;
+            return (
+              <g key={w}>
+                <path d={`M 0 0 L ${x0} ${y0} A ${r} ${r} 0 0 1 ${x1} ${y1} Z`} fill={colourOf(C, w)} stroke="#fff" strokeWidth="3" />
+                <g transform={`rotate(${mid}) translate(0 ${-r * 0.58}) rotate(${-mid - R})`}>
+                  <text textAnchor="middle" dominantBaseline="middle" fontSize={w.length > 5 ? 17 : 22} fontWeight="800" fontStyle="italic" fill="#fff">{w}</text>
+                </g>
+              </g>
+            );
+          })}
+          <circle r={r} fill="none" stroke="#0b0d11" strokeWidth="4" />
+        </g>
+        <circle r="16" fill="#fff" stroke="#0b0d11" strokeWidth="4" />
+        <path d="M -13 -122 L 13 -122 L 0 -96 Z" fill={RED} stroke="#fff" strokeWidth="3" strokeLinejoin="round" />
+      </svg>
+      <span style={{ position: "absolute", left: 0, right: 0, top: 24, height: size, display: "flex", alignItems: "center", justifyContent: "center", fontSize: size * 0.3, lineHeight: 1, transform: `scale(${face}) rotate(${(1 - face) * -40}deg)`, opacity: Math.min(1, face * 2) }}>{s.face}</span>
+    </div>
   );
 }
 

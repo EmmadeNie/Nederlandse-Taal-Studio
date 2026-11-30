@@ -1,5 +1,5 @@
 {
-  "_": "Huis or thuis? English only. Read by ContrastVideo.jsx. dur, card, reveal and the other times are in seconds. {word} = one of the topic words, in its colour; *x* = a Dutch word inside English text (italic); **x** = bold; [x] = a marker highlight. A scene with cut is not in the full lesson; cuts lists the scenes of the other cuts. Full lesson: opens with a house tour (kind tour, a drawn Dutch house, HouseArt.jsx), Emma's voice on the tour. Reel: a ~40 s Short of its own, a chat (kind chat) where 'Ik ben huis' means 'I am a house'. Teaser (YouTube), story (link sticker) and insta (Reel, CTA to the profile): three sentences that are all 'home' in English, fast from frame 0, then a translate box that can't choose and a confused face (kind rapid), then a 3-question quiz with a ding (ding: true), the rule in one picture, a CTA per platform. cover.mistake is the crossed-out sentence on the cover. Once Emma has recorded, huis-thuis/build_voice.py sets the timing from her recording and adds voice[cut] = {file, talk}.",
+  "_": "Huis or thuis? English only. Read by ContrastVideo.jsx. dur, card, reveal and the other times are in seconds. {word} = one of the topic words, in its colour; *x* = a Dutch word inside English text (italic); **x** = bold; [x] = a marker highlight. A scene with cut is not in the full lesson; cuts lists the scenes of the other cuts. Full lesson: opens with a house tour (kind tour, a drawn Dutch house, HouseArt.jsx), Emma's voice on the tour. Reel: a ~40 s Short of its own, a chat (kind chat) where 'Ik ben huis' means 'I am a house'. Teaser (YouTube), story (link sticker) and insta (Reel, CTA to the profile): three sentences that are all 'home' in English, fast from frame 0, then a wheel of fortune with the three words that stops on a border, and a confused face (kind rapid); the rule in one picture, then a 3-question quiz with a ding (ding: true), a CTA per platform. cover.mistake is the crossed-out sentence on the cover. Once Emma has recorded, huis-thuis/build_voice.py sets the timing from her recording and adds voice[cut] = {file, talk}.",
   "series": "Huis or thuis?",
   "level": "A1",
   "words": {
@@ -146,9 +146,9 @@
     {
       "id": "more",
       "kind": "rule",
-      "dur": 8,
+      "dur": 10,
       "kicker": "Good to know 💡",
-      "title": "Two more with {thuis}",
+      "title": "Three more with {thuis}",
       "step": 1.8,
       "rows": [
         {
@@ -160,6 +160,11 @@
           "label": "a classic",
           "nl": "Voel je {thuis}!",
           "en": "Make yourself at home!"
+        },
+        {
+          "label": "the feeling: *een thuis*",
+          "nl": "Utrecht is nu mijn {thuis}.",
+          "en": "Utrecht is my home now."
         }
       ]
     },
@@ -324,7 +329,7 @@
       "id": "homeHook",
       "kind": "rapid",
       "cut": "teaser",
-      "dur": 6.8,
+      "dur": 7.6,
       "lines": [
         {
           "nl": "Ik ga {naar huis}.",
@@ -336,20 +341,21 @@
         },
         {
           "nl": "Dit is mijn {huis}.",
-          "en": "This is my **home**."
+          "en": "This is my **home**. 🏠"
         }
       ],
       "flash": 0.7,
-      "glitchAt": 2.3,
-      "glitch": [
+      "faceAt": 4.6,
+      "face": "😵‍💫",
+      "line": "English: 1 word. Dutch: 3. 🤯",
+      "sub": "Here's the trick 👇",
+      "spinAt": 2.2,
+      "spinFor": 2.3,
+      "wheel": [
         "huis",
         "thuis",
         "naar huis"
-      ],
-      "faceAt": 3.5,
-      "face": "😵‍💫",
-      "line": "English: 1 word. Dutch: 3. 🤯",
-      "sub": "Your turn! ✏️ 👇"
+      ]
     },
     {
       "id": "pickA",
@@ -408,11 +414,11 @@
     {
       "id": "punch",
       "kind": "punch",
-      "dur": 4.5,
+      "dur": 5.0,
       "cut": "teaser",
       "kicker": "The rule",
       "big": "There? 🛋️ {thuis}.\nOn your way? 🚲 {naar huis}.\nThe building? 🏠 {huis}.",
-      "sub": "Easy, right? 😎"
+      "sub": "Your turn! ✏️ 👇"
     },
     {
       "id": "ytCta",
@@ -469,18 +475,18 @@
   "cuts": {
     "teaser": [
       "homeHook",
+      "punch",
       "pickA",
       "pickB",
       "pickC",
-      "punch",
       "ytCta"
     ],
     "story": [
       "homeHook",
+      "punch",
       "pickA",
       "pickB",
       "pickC",
-      "punch",
       "storyCta"
     ],
     "reel": [
@@ -492,10 +498,10 @@
     ],
     "insta": [
       "homeHook",
+      "punch",
       "pickA",
       "pickB",
       "pickC",
-      "punch",
       "ctaInsta"
     ]
   },
