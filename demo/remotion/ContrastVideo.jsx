@@ -326,7 +326,7 @@ function TrickRow({ q, w, at }) {
   const z = useFmt();
   return (
     <div style={{ ...a, ...card, padding: "26px 36px", display: "flex", alignItems: "center", gap: 28 }}>
-      <span style={{ flex: 1, fontSize: z.v ? 54 : 56, fontWeight: 800 }}>{q}</span>
+      <span style={{ flex: 1, fontSize: z.v ? 50 : 56, fontWeight: 800, whiteSpace: "nowrap" }}>{q}</span>
       <span style={{ fontSize: 56, color: L.dim, fontWeight: 800 }}>→</span>
       <Word w={w} size={z.v ? 56 : 60} />
     </div>
@@ -810,7 +810,7 @@ function RapidRow({ s, l, at, still }) {
         <div style={{ fontSize: 40, color: L.dim, fontStyle: "italic", marginTop: 4 }}>
           <Text text={l.en} />
         </div>
-        <div style={{ ...rule, display: "flex", alignItems: "center", gap: 12, marginTop: 12 }}>
+        <div style={{ ...rule, display: s.rules === false ? "none" : "flex", alignItems: "center", gap: 12, marginTop: 12 }}>
           <span style={{ fontSize: 38, fontWeight: 800, whiteSpace: "nowrap" }}>
             <Text text={l.rule} italic />
           </span>
