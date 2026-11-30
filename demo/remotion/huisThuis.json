@@ -1,5 +1,5 @@
 {
-  "_": "Huis or thuis? English only. Read by ContrastVideo.jsx. dur, card, reveal and the other times are in seconds. {word} = one of the topic words, in its colour; *x* = a Dutch word inside English text (italic); **x** = bold; [x] = a marker highlight. A scene with cut is not in the full lesson; cuts lists the scenes of the other cuts. Full lesson: opens with a house tour (kind tour, a drawn Dutch house, HouseArt.jsx), Emma's voice on the tour. Reel: a ~40 s Short of its own, a chat (kind chat) where 'Ik ben huis' means 'I am a house'. Teaser (YouTube), story (link sticker) and insta (Reel, CTA to the profile): three sentences that are all 'home' in English, fast from frame 0, then a wheel of fortune with the three words that stops on a border, and a confused face (kind rapid); the rule in one picture, then a 3-question quiz with a ding (ding: true), a CTA per platform. cover.mistake is the crossed-out sentence on the cover. Once Emma has recorded, huis-thuis/build_voice.py sets the timing from her recording and adds voice[cut] = {file, talk}.",
+  "_": "Huis or thuis? English only. Read by ContrastVideo.jsx. dur, card, reveal and the other times are in seconds. {word} = one of the topic words, in its colour; *x* = a Dutch word inside English text (italic); **x** = bold; [x] = a marker highlight. A scene with cut is not in the full lesson; cuts lists the scenes of the other cuts. Full lesson: opens with a house tour (kind tour, a drawn Dutch house, HouseArt.jsx), Emma's voice on the tour. Reel: a ~40 s Short of its own, a chat (kind chat) where 'Ik ben huis' means 'I am a house'. Teaser (YouTube), story (link sticker) and insta (Reel, CTA to the profile): three sentences that are all 'home' in English, fast from frame 0, each with a wheel of fortune that lands on the right word and shows its rule, so the three cards are the rule (kind rapid); then a 3-question quiz with a ding (ding: true), a CTA per platform. cover.mistake is the crossed-out sentence on the cover. Once Emma has recorded, huis-thuis/build_voice.py sets the timing from her recording and adds voice[cut] = {file, talk}.",
   "series": "Huis or thuis?",
   "level": "A1",
   "words": {
@@ -329,33 +329,40 @@
       "id": "homeHook",
       "kind": "rapid",
       "cut": "teaser",
-      "dur": 7.6,
-      "lines": [
-        {
-          "nl": "Ik ga {naar huis}.",
-          "en": "I'm going **home**."
-        },
-        {
-          "nl": "Ik ben {thuis}.",
-          "en": "I'm **home**."
-        },
-        {
-          "nl": "Dit is mijn {huis}.",
-          "en": "This is my **home**. 🏠"
-        }
-      ],
-      "flash": 0.7,
-      "faceAt": 4.6,
-      "face": "😵‍💫",
-      "line": "English: 1 word. Dutch: 3. 🤯",
-      "sub": "Here's the trick 👇",
-      "spinAt": 2.2,
-      "spinFor": 2.3,
+      "dur": 10.0,
+      "step": 2.6,
+      "spinFor": 1.5,
       "wheel": [
         "huis",
         "thuis",
         "naar huis"
-      ]
+      ],
+      "lines": [
+        {
+          "pre": "Ik ga ",
+          "post": ".",
+          "answer": "naar huis",
+          "en": "I'm going **home**.",
+          "rule": "🚲 On your way?"
+        },
+        {
+          "pre": "Ik ben ",
+          "post": ".",
+          "answer": "thuis",
+          "en": "I'm **home**.",
+          "rule": "🛋️ You're there?"
+        },
+        {
+          "pre": "Dit is mijn ",
+          "post": ".",
+          "answer": "huis",
+          "en": "This is my **home**.",
+          "rule": "🏠 The building?"
+        }
+      ],
+      "lineAt": 7.9,
+      "line": "English: 1 word. Dutch: 3. 🤯",
+      "sub": "Your turn! ✏️ 👇"
     },
     {
       "id": "pickA",
@@ -475,7 +482,6 @@
   "cuts": {
     "teaser": [
       "homeHook",
-      "punch",
       "pickA",
       "pickB",
       "pickC",
@@ -483,7 +489,6 @@
     ],
     "story": [
       "homeHook",
-      "punch",
       "pickA",
       "pickB",
       "pickC",
@@ -498,7 +503,6 @@
     ],
     "insta": [
       "homeHook",
-      "punch",
       "pickA",
       "pickB",
       "pickC",

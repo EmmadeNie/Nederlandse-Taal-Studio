@@ -755,99 +755,103 @@ function Bubble({ b, at, typingAt, still, crossed, f }) {
   );
 }
 
-/** huis/thuis teaser hook: three sentences, fast one after the other from frame 0, that are all
- *  "home" in English; then a wheel of fortune with the three words that can't choose, a confused
- *  face, and the line "English: 1 word. Dutch: 3." */
+/** huis/thuis teaser hook: three sentences that are all "home" in English ("I'm going home",
+ *  "I'm home", "This is my home"), one after the other. Each has a gap and a little wheel of
+ *  fortune with huis / thuis / naar huis: it spins, lands on the right word, the word drops into the
+ *  gap and the rule for it appears (on your way → naar huis). Together the three cards are the rule.
+ *  The first card is complete on frame 0 (its wheel starts spinning right away). */
 function Rapid({ s, first }) {
-  const f = useCurrentFrame();
-  const { fps } = useVideoConfig();
   const z = useFmt();
-  const g = sec(s.spinAt);
-  const face = spring({ frame: f - sec(s.faceAt), fps, config: { damping: 9, stiffness: 140 } });
-  const box = useIn(g - 8);
-  const line = useIn(sec(s.faceAt) + 6);
-  const sub = useIn(sec(s.faceAt) + 24);
-  const dim = interpolate(f, [g, g + 10], [1, 0.7], clamp);
+  const end = sec(s.lineAt);
+  const line = useIn(end);
+  const sub = useIn(end + 18);
   return (
     <Body>
-      <div style={{ display: "flex", flexDirection: "column", gap: 16, opacity: dim }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
         {s.lines.map((l, i) => (
-          <RapidLine key={i} l={l} at={first && i === 0 ? -60 : sec(i * s.flash)} />
+          <RapidRow key={i} s={s} l={l} at={sec(l.at ?? i * s.step)} still={first && i === 0} />
         ))}
       </div>
-      <div style={{ ...box, ...card, marginTop: 26, padding: "20px 36px", display: "flex", alignItems: "center", gap: 30 }}>
-        <div style={{ flex: 1, fontSize: 50, fontWeight: 800, lineHeight: 1.35 }}>
-          <div style={{ color: L.dim }}>🇬🇧 home</div>
-          <div>
-            🇳🇱 <span style={{ color: RED }}>…?</span>
-          </div>
-        </div>
-        <Wheel s={s} k={f - g} face={face} size={z.v ? 330 : 300} />
-      </div>
-      <div style={{ ...line, fontSize: z.v ? 68 : 80, fontWeight: 800, letterSpacing: -2, marginTop: 34, textAlign: "center" }}>
+      <div style={{ ...line, fontSize: z.v ? 68 : 76, fontWeight: 800, letterSpacing: -2, marginTop: 36, textAlign: "center" }}>
         <Text text={s.line} italic />
       </div>
-      <div style={{ ...sub, fontSize: 50, fontWeight: 700, color: L.dim, marginTop: 16, textAlign: "center" }}>
+      <div style={{ ...sub, fontSize: 50, fontWeight: 700, color: L.dim, marginTop: 14, textAlign: "center" }}>
         <Text text={s.sub} italic />
       </div>
     </Body>
   );
 }
 
-/** A wheel of fortune with the three words. It spins, slows down and stops exactly on the line
- *  between two of them (it can't choose either), wobbles a bit; then a confused face in the middle. */
-function Wheel({ s, k, face, size }) {
+function RapidRow({ s, l, at, still }) {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
   const C = useTopic();
-  const n = s.wheel.length;
-  const seg = 360 / n;
-  const spin = sec(s.spinFor);
-  const p = interpolate(k, [0, spin], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
-  const end = 3 * 360 + 2 * seg; // a whole number of segments: the pointer ends on a border
-  const wobble = k > spin ? 7 * Math.sin((k - spin) / 2.2) * Math.exp(-(k - spin) / 14) : 0;
-  const R = end * p + wobble;
-  const r = 100;
-  const pt = (deg, rr = r) => [rr * Math.sin((deg * Math.PI) / 180), -rr * Math.cos((deg * Math.PI) / 180)];
+  const z = useFmt();
+  const a = useIn(still ? -60 : at);
+  const k = f - at - sec(0.15);
+  const landed = sec(s.spinFor);
+  const drop = spring({ frame: k - landed, fps, config: { damping: 12 } });
+  const rule = useIn(at + sec(0.15) + landed + 6);
+  const gapW = Math.max(...s.wheel.map((w) => w.length)) * 0.55;
   return (
-    <div style={{ position: "relative", width: size, height: size + 24, flex: "none" }}>
-      <svg viewBox="-112 -124 224 236" style={{ width: size, height: size + 24, overflow: "visible" }}>
-        <g transform={`rotate(${R})`}>
-          {s.wheel.map((w, i) => {
-            const [x0, y0] = pt(i * seg);
-            const [x1, y1] = pt((i + 1) * seg);
-            const mid = (i + 0.5) * seg;
-            return (
-              <g key={w}>
-                <path d={`M 0 0 L ${x0} ${y0} A ${r} ${r} 0 0 1 ${x1} ${y1} Z`} fill={colourOf(C, w)} stroke="#fff" strokeWidth="3" />
-                <g transform={`rotate(${mid}) translate(0 ${-r * 0.58}) rotate(${-mid - R})`}>
-                  <text textAnchor="middle" dominantBaseline="middle" fontSize={w.length > 5 ? 17 : 22} fontWeight="800" fontStyle="italic" fill="#fff">{w}</text>
-                </g>
-              </g>
-            );
-          })}
-          <circle r={r} fill="none" stroke="#0b0d11" strokeWidth="4" />
-        </g>
-        <circle r="16" fill="#fff" stroke="#0b0d11" strokeWidth="4" />
-        <path d="M -13 -122 L 13 -122 L 0 -96 Z" fill={RED} stroke="#fff" strokeWidth="3" strokeLinejoin="round" />
-      </svg>
-      <span style={{ position: "absolute", left: 0, right: 0, top: 24, height: size, display: "flex", alignItems: "center", justifyContent: "center", fontSize: size * 0.3, lineHeight: 1, transform: `scale(${face}) rotate(${(1 - face) * -40}deg)`, opacity: Math.min(1, face * 2) }}>{s.face}</span>
+    <div style={{ ...a, ...card, padding: "22px 30px 22px 36px", display: "flex", alignItems: "center", gap: 20 }}>
+      <div style={{ flex: 1, minWidth: 0 }}>
+        <div style={{ fontSize: z.v ? 68 : 62, fontWeight: 800, letterSpacing: -1.2, lineHeight: 1.15, whiteSpace: "nowrap" }}>
+          {l.pre}
+          {k >= landed ? (
+            <span style={{ display: "inline-block", color: colourOf(C, l.answer), transform: `scale(${interpolate(drop, [0, 1], [0.4, 1])})` }}>{l.answer}</span>
+          ) : (
+            <span style={{ display: "inline-block", width: `${gapW}em`, borderBottom: `6px dashed ${L.dim}`, transform: "translateY(-6px)" }}>&nbsp;</span>
+          )}
+          {l.post}
+        </div>
+        <div style={{ fontSize: 40, color: L.dim, fontStyle: "italic", marginTop: 4 }}>
+          <Text text={l.en} />
+        </div>
+        <div style={{ ...rule, display: "flex", alignItems: "center", gap: 12, marginTop: 12 }}>
+          <span style={{ fontSize: 38, fontWeight: 800, whiteSpace: "nowrap" }}>
+            <Text text={l.rule} italic />
+          </span>
+          <span style={{ fontSize: 38, fontWeight: 800, color: L.dim }}>→</span>
+          <Word w={l.answer} size={40} />
+        </div>
+      </div>
+      <Wheel words={s.wheel} target={s.wheel.indexOf(l.answer)} k={k} spinFor={landed} size={z.v ? 200 : 180} />
     </div>
   );
 }
 
-function RapidLine({ l, at }) {
-  const f = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const p = spring({ frame: f - at, fps, config: { damping: 13, stiffness: 180 } });
-  const z = useFmt();
+/** A wheel of fortune with the topic's words: spins for spinFor frames and lands on target. */
+function Wheel({ words, target, k, spinFor, size }) {
+  const C = useTopic();
+  const seg = 360 / words.length;
+  const p = interpolate(k, [0, spinFor], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+  const end = 2 * 360 + 360 - (target + 0.5) * seg; // the pointer on top ends in the middle of target
+  const R = end * p;
+  const r = 100;
+  const pt = (deg) => [r * Math.sin((deg * Math.PI) / 180), -r * Math.cos((deg * Math.PI) / 180)];
+  const won = k >= spinFor;
   return (
-    <div style={{ ...card, padding: "20px 36px 18px", opacity: Math.min(1, p * 2), transform: `scale(${interpolate(p, [0, 1], [0.7, 1])})`, transformOrigin: "0% 50%" }}>
-      <div style={{ fontSize: z.v ? 70 : 66, fontWeight: 800, letterSpacing: -1.5, lineHeight: 1.15 }}>
-        <Text text={l.nl} />
-      </div>
-      <div style={{ fontSize: 40, color: L.dim, fontStyle: "italic", marginTop: 4 }}>
-        <Text text={l.en} />
-      </div>
-    </div>
+    <svg viewBox="-112 -124 224 236" style={{ width: size, height: size * 1.05, flex: "none", overflow: "visible" }}>
+      <g transform={`rotate(${R})`}>
+        {words.map((w, i) => {
+          const [x0, y0] = pt(i * seg);
+          const [x1, y1] = pt((i + 1) * seg);
+          const mid = (i + 0.5) * seg;
+          return (
+            <g key={w} opacity={won && i !== target ? 0.35 : 1}>
+              <path d={`M 0 0 L ${x0} ${y0} A ${r} ${r} 0 0 1 ${x1} ${y1} Z`} fill={colourOf(C, w)} stroke="#fff" strokeWidth="3" />
+              <g transform={`rotate(${mid}) translate(0 ${-r * 0.58}) rotate(${-mid - R})`}>
+                <text textAnchor="middle" dominantBaseline="middle" fontSize={w.length > 5 ? 19 : 28} fontWeight="800" fontStyle="italic" fill="#fff">{w}</text>
+              </g>
+            </g>
+          );
+        })}
+        <circle r={r} fill="none" stroke="#0b0d11" strokeWidth="4" />
+      </g>
+      <circle r="13" fill="#fff" stroke="#0b0d11" strokeWidth="4" />
+      <path d="M -14 -124 L 14 -124 L 0 -96 Z" fill={RED} stroke="#fff" strokeWidth="3" strokeLinejoin="round" />
+    </svg>
   );
 }
 
@@ -859,7 +863,7 @@ function Fade({ len, first, children }) {
 }
 
 const SCENES = { story: Story, tour: Tour, chat: Chat, rapid: Rapid, split: Split, spot: Spot, title: Title, rule: Rule, trick: Trick, pick: Pick, punch: Punch, cta: Cta };
-const SECTION = { story: "story", tour: "story", chat: "story", rapid: "spot", split: "rule", spot: "spot", title: "rule", rule: "rule", punch: "rule", trick: "trick", pick: "quiz" };
+const SECTION = { story: "story", tour: "story", chat: "story", rapid: "rule", split: "rule", spot: "spot", title: "rule", rule: "rule", punch: "rule", trick: "trick", pick: "quiz" };
 
 /** n of total among the scenes of the same kind (spot, pick) in this cut. */
 const countOf = (times, s) => {

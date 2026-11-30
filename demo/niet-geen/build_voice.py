@@ -68,7 +68,8 @@ for s in [s for s in C["scenes"] if not s.get("cut")] if cut == "full" else [byI
         if s["kind"] == "rule":
             for row, t in zip(s["rows"], c["rows"]): row["at"] = at(t)
         if s["kind"] == "rapid":
-            s["spinAt"] = at(c["spin"]); s["faceAt"] = at(c["face"])
+            for line, t in zip(s["lines"], c["rows"]): line["at"] = at(t)
+            s["lineAt"] = at(c["line"])
         if s["kind"] == "trick":
             s["rowsAt"] = [at(t) for t in c["rows"]]
         beats = s["kind"] in ("story", "tour", "chat")
