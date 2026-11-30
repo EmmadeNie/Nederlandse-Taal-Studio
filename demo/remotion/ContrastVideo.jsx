@@ -762,8 +762,12 @@ function Bubble({ b, at, typingAt, still, crossed, f }) {
  *  The first card is complete on frame 0 (its wheel starts spinning right away). */
 function Rapid({ s, first }) {
   const z = useFmt();
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
   const end = sec(s.lineAt);
-  const line = useIn(end);
+  // The punchline pops up big (overshoots, then settles).
+  const pop = spring({ frame: f - end, fps, config: { damping: 7, stiffness: 120 } });
+  const line = { opacity: Math.min(1, pop * 3), transform: `scale(${interpolate(pop, [0, 1], [0.2, 1])})` };
   const sub = useIn(end + 18);
   return (
     <Body>
@@ -772,7 +776,7 @@ function Rapid({ s, first }) {
           <RapidRow key={i} s={s} l={l} at={sec(l.at ?? i * s.step)} still={first && i === 0} />
         ))}
       </div>
-      <div style={{ ...line, fontSize: z.v ? 76 : 80, fontWeight: 800, letterSpacing: -2, marginTop: 40, textAlign: "center" }}>
+      <div style={{ ...line, fontSize: z.v ? 86 : 92, fontWeight: 800, letterSpacing: -2.5, marginTop: 50, textAlign: "center", whiteSpace: "nowrap" }}>
         <Text text={s.line} italic />
       </div>
       {s.sub && (
