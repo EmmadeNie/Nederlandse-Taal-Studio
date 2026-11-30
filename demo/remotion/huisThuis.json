@@ -1,5 +1,5 @@
 {
-  "_": "Huis or thuis? English only, music only (no voice yet). Read by ContrastVideo.jsx. dur and reveal are in seconds. {word} = one of the topic words, in its colour; *x* = a Dutch word inside English text (italic). A scene with cut is only in that cut; cuts lists the scenes of the teasers.",
+  "_": "Huis or thuis? English only. Read by ContrastVideo.jsx. dur, card, reveal and the other times are in seconds. {word} = one of the topic words, in its colour; *x* = a Dutch word inside English text (italic); **x** = bold; [x] = a marker highlight. A scene with cut is not in the full lesson; cuts lists the scenes of the other cuts. Full lesson: opens with a house tour (kind tour, a drawn Dutch house, HouseArt.jsx), Emma's voice on the tour. Reel: a ~40 s Short of its own, a chat (kind chat) where 'Ik ben huis' means 'I am a house'. Teaser (YouTube), story (link sticker) and insta (Reel, CTA to the profile): three sentences that are all 'home' in English, fast from frame 0, then a translate box that can't choose and a confused face (kind rapid), then a 3-question quiz with a ding (ding: true), the rule in one picture, a CTA per platform. cover.mistake is the crossed-out sentence on the cover. Once Emma has recorded, huis-thuis/build_voice.py sets the timing from her recording and adds voice[cut] = {file, talk}.",
   "series": "Huis or thuis?",
   "level": "A1",
   "words": {
@@ -8,6 +8,7 @@
     "naar huis": "orange"
   },
   "chips": {
+    "story": "Story",
     "spot": "Spot it",
     "rule": "Rule",
     "trick": "Trick",
@@ -15,46 +16,43 @@
   },
   "scenes": [
     {
-      "id": "spot1",
-      "kind": "spot",
-      "dur": 6,
-      "reveal": 3,
-      "wrong": "Ik ga naar thuis.",
-      "right": "Ik ga {naar huis}.",
-      "en": "I'm going home.",
-      "why": "On your way? Then it's {naar huis}"
-    },
-    {
-      "id": "spot2",
-      "kind": "spot",
-      "dur": 6,
-      "reveal": 3,
-      "wrong": "Ik ben huis.",
-      "right": "Ik ben {thuis}.",
-      "en": "I'm home.",
-      "why": "Already there? Then it's {thuis}"
-    },
-    {
-      "id": "spot3",
-      "kind": "spot",
-      "dur": 6,
-      "reveal": 3,
-      "wrong": "Ons thuis heeft een tuin.",
-      "right": "Ons {huis} heeft een tuin.",
-      "en": "Our house has a garden.",
-      "why": "The building? Then it's {huis}"
-    },
-    {
-      "id": "title",
-      "kind": "title",
-      "dur": 4.5,
-      "kicker": "One word in English…",
-      "big": "English says “home”.",
-      "sub": "Dutch uses three different words. 🏠",
-      "words": [
-        "huis",
-        "thuis",
-        "naar huis"
+      "id": "tour",
+      "kind": "tour",
+      "kicker": "A Dutch house tour 🏠",
+      "beats": [
+        {
+          "dur": 7.5,
+          "shot": "facade",
+          "say": "English has one word: *home*. Dutch has three. Come, I'll show you around!",
+          "nl": "Dit is een typisch Nederlands {huis}.",
+          "en": "This is a typical Dutch house."
+        },
+        {
+          "dur": 6.5,
+          "card": 2.6,
+          "shot": "door",
+          "say": "Knock knock… 🚪",
+          "nl": "Is er iemand {thuis}?",
+          "en": "Is anyone home?"
+        },
+        {
+          "dur": 5.5,
+          "shot": "stairs",
+          "say": "Inside: the famous Dutch stairs. So steep! 😅"
+        },
+        {
+          "dur": 7.0,
+          "card": 3.2,
+          "shot": "bikes",
+          "say": "Five o'clock. The whole street gets on their bikes… 🚲",
+          "nl": "Iedereen fietst {naar huis}.",
+          "en": "Everyone cycles home."
+        },
+        {
+          "dur": 7.0,
+          "shot": "wrap",
+          "say": "{huis}, {thuis}, {naar huis}: one English word, three Dutch ones. Let's see how it works! 👇"
+        }
       ]
     },
     {
@@ -228,13 +226,193 @@
       ]
     },
     {
+      "id": "hookReel",
+      "kind": "punch",
+      "cut": "reel",
+      "dur": 5.5,
+      "kicker": "Huis or thuis? 🏠",
+      "big": "Ik ben {huis}.\n= “I am a house.” 😳",
+      "sub": "Oops. So what do you say? 👇"
+    },
+    {
+      "id": "chatReel",
+      "kind": "chat",
+      "cut": "reel",
+      "kicker": "A little chat 💬",
+      "name": "Noor",
+      "beats": [
+        {
+          "dur": 2.6,
+          "from": "them",
+          "nl": "Waar ben je? 🍻",
+          "en": "Where are you?"
+        },
+        {
+          "dur": 2.4,
+          "from": "me",
+          "nl": "Ik ben huis.",
+          "en": "I am house.",
+          "wrong": true
+        },
+        {
+          "dur": 2.8,
+          "from": "them",
+          "nl": "Je bent een huis?? 🏠😂",
+          "en": "You're a house??"
+        },
+        {
+          "dur": 3.0,
+          "from": "me",
+          "nl": "Haha nee! Ik ben {thuis}. 🙈",
+          "en": "Haha no! I'm home.",
+          "fixes": 1
+        },
+        {
+          "dur": 2.4,
+          "from": "them",
+          "nl": "Kom je nog?",
+          "en": "Are you still coming?"
+        },
+        {
+          "dur": 3.0,
+          "from": "me",
+          "nl": "Nee, het regent. Ik blijf {thuis}. ☔",
+          "en": "No, it's raining. I'm staying home."
+        },
+        {
+          "dur": 3.4,
+          "from": "them",
+          "nl": "Oké, ik ga ook {naar huis}! 🚲",
+          "en": "OK, I'm going home too!"
+        }
+      ]
+    },
+    {
+      "id": "quizReel",
+      "kind": "pick",
+      "cut": "reel",
+      "dur": 7.2,
+      "reveal": 4.2,
+      "nl": "Om zes uur loop ik ___.",
+      "options": [
+        "thuis",
+        "naar huis",
+        "huis"
+      ],
+      "answer": "naar huis",
+      "en": "At six I walk home.",
+      "why": "On your way? → {naar huis}"
+    },
+    {
+      "id": "ctaReel",
+      "kind": "cta",
+      "cut": "reel",
+      "dur": 5.5,
+      "title": "Want the full lesson? 😉",
+      "rows": [
+        [
+          "*Voel je thuis!* and more",
+          "→ in the full lesson 👇"
+        ],
+        [
+          "Subscribe for more Dutch lessons 🔔",
+          "youtube.com/@mijntaalstudio"
+        ]
+      ]
+    },
+    {
+      "id": "homeHook",
+      "kind": "rapid",
+      "cut": "teaser",
+      "dur": 6.8,
+      "lines": [
+        {
+          "nl": "Ik ga {naar huis}.",
+          "en": "I'm going **home**."
+        },
+        {
+          "nl": "Ik ben {thuis}.",
+          "en": "I'm **home**."
+        },
+        {
+          "nl": "Dit is mijn {huis}.",
+          "en": "This is my **home**."
+        }
+      ],
+      "flash": 0.7,
+      "glitchAt": 2.3,
+      "glitch": [
+        "huis",
+        "thuis",
+        "naar huis"
+      ],
+      "faceAt": 3.5,
+      "face": "😵‍💫",
+      "line": "English: 1 word. Dutch: 3. 🤯",
+      "sub": "Your turn! ✏️ 👇"
+    },
+    {
+      "id": "pickA",
+      "kind": "pick",
+      "cut": "teaser",
+      "ding": true,
+      "label": "Your turn! ✏️",
+      "dur": 6,
+      "reveal": 3.2,
+      "nl": "Ik eet vanavond ___.",
+      "options": [
+        "huis",
+        "thuis",
+        "naar huis"
+      ],
+      "answer": "thuis",
+      "en": "I'm eating at home tonight.",
+      "why": "You're there → {thuis}"
+    },
+    {
+      "id": "pickB",
+      "kind": "pick",
+      "cut": "teaser",
+      "ding": true,
+      "label": "Your turn! ✏️",
+      "dur": 6,
+      "reveal": 3.2,
+      "nl": "Ik loop ___.",
+      "options": [
+        "thuis",
+        "naar huis",
+        "huis"
+      ],
+      "answer": "naar huis",
+      "en": "I'm walking home.",
+      "why": "On your way → {naar huis}"
+    },
+    {
+      "id": "pickC",
+      "kind": "pick",
+      "cut": "teaser",
+      "ding": true,
+      "label": "Your turn! ✏️",
+      "dur": 6,
+      "reveal": 3.2,
+      "nl": "Hoe laat kom je ___?",
+      "options": [
+        "naar huis",
+        "huis",
+        "thuis"
+      ],
+      "answer": "thuis",
+      "en": "What time do you get home?",
+      "why": "Arriving: *thuiskomen* → {thuis}"
+    },
+    {
       "id": "punch",
       "kind": "punch",
-      "dur": 5,
+      "dur": 4.5,
       "cut": "teaser",
       "kicker": "The rule",
-      "big": "There? {thuis}.\nOn your way? {naar huis}.\nThe building? {huis}.",
-      "sub": "Full lesson with a quiz 👇"
+      "big": "There? 🛋️ {thuis}.\nOn your way? 🚲 {naar huis}.\nThe building? 🏠 {huis}.",
+      "sub": "Easy, right? 😎"
     },
     {
       "id": "ytCta",
@@ -269,22 +447,56 @@
           "mijntaalstudio.nl"
         ]
       ]
+    },
+    {
+      "id": "ctaInsta",
+      "kind": "cta",
+      "cut": "insta",
+      "dur": 4,
+      "title": "Made a lot of mistakes? 🙈",
+      "rows": [
+        [
+          "Check my profile for the explanation 👉",
+          "@mijntaalstudio"
+        ],
+        [
+          "The full lesson is on YouTube 🔔",
+          "youtube.com/@mijntaalstudio"
+        ]
+      ]
     }
   ],
   "cuts": {
     "teaser": [
-      "spot1",
-      "spot2",
-      "spot3",
+      "homeHook",
+      "pickA",
+      "pickB",
+      "pickC",
       "punch",
       "ytCta"
     ],
     "story": [
-      "spot1",
-      "spot2",
-      "spot3",
+      "homeHook",
+      "pickA",
+      "pickB",
+      "pickC",
       "punch",
       "storyCta"
+    ],
+    "reel": [
+      "hookReel",
+      "chatReel",
+      "trick",
+      "quizReel",
+      "ctaReel"
+    ],
+    "insta": [
+      "homeHook",
+      "pickA",
+      "pickB",
+      "pickC",
+      "punch",
+      "ctaInsta"
     ]
   },
   "cover": {
@@ -292,6 +504,11 @@
       "Huis or thuis?",
       "English has one word."
     ],
-    "sub": "Dutch has three."
-  }
+    "sub": "Dutch has three.",
+    "mistake": {
+      "wrong": "Ik ben huis.",
+      "right": "Ik ben {thuis}."
+    }
+  },
+  "music": "music/a-stroll.mp3"
 }

@@ -1,4 +1,4 @@
-// "Which word?" lessons, in English: niet or geen, huis or thuis. Same build as the
+// "Which word?" lessons, in English: niet or geen, huis or thuis (its tour, chat and "home, home, home" scenes below). Same build as the
 // inversion short (white, "spot the mistake" from frame 0), music only for now.
 // One lesson per topic: a short lesson (9:16 for Shorts/Reels, 16:9 for YouTube), a ~25 s
 // teaser (9:16) that sends viewers to the full lesson, and the same teaser as an Instagram
@@ -9,6 +9,7 @@ import { AbsoluteFill, Audio, Sequence, interpolate, spring, staticFile, useCurr
 import { LogoMark, fontFamily } from "./Demo";
 import { L } from "./Carousel";
 import { RED, GOLD } from "./Sinterklaas";
+import { HouseArt } from "./HouseArt";
 import NIET_GEEN from "./nietGeen.json";
 import HUIS_THUIS from "./huisThuis.json";
 
@@ -89,7 +90,7 @@ function Text({ text, italic = false }) {
       if (p.startsWith("{") && p.endsWith("}")) {
         const w = p.slice(1, -1);
         return (
-          <span key={i} style={{ color: colourOf(C, w), fontWeight: 800, fontStyle: italic ? "italic" : "normal" }}>
+          <span key={i} style={{ color: colourOf(C, w), fontWeight: 800, fontStyle: italic ? "italic" : "normal", whiteSpace: "nowrap" }}>
             {w}
           </span>
         );
@@ -346,24 +347,31 @@ function Pick({ s, quiz }) {
   const after = useIn(reveal + 10);
   const left = Math.max(0, Math.ceil((reveal - f) / fps));
   const [before, rest] = s.nl.split("___");
-  const size = 78;
-  const gap = Math.max(...s.options.map((o) => o.length)) * size * 0.55;
+  const longest = Math.max(...s.options.map((o) => o.length));
+  // Long sentences ("Na het werk fiets ik naar huis.") a size smaller, so the answer doesn't break the line.
+  const size = before.length + longest + rest.length > 24 ? 66 : 78;
+  const gap = longest * size * 0.55;
   return (
     <Body>
       <Kicker style={{ ...a, display: "flex", justifyContent: "space-between" }}>
         <span>
-          {quiz.total > 1 ? `Quiz ${quiz.n}/${quiz.total}` : "Your turn ✏️"} · Fill the gap
+          {s.label ? `${s.label} ${quiz.n}/${quiz.total}` : quiz.total > 1 ? `Quiz ${quiz.n}/${quiz.total} · Fill the gap` : "Your turn ✏️ · Fill the gap"}
         </span>
         {!shown && <span style={{ color: RED, fontSize: 48 }}>{left}</span>}
       </Kicker>
       <div style={{ ...a, ...card, padding: "44px 48px", fontSize: size, fontWeight: 800, letterSpacing: -1.2, lineHeight: 1.3, border: `3px solid ${shown ? GREEN : L.line}` }}>
         {before}
         {shown ? (
-          <span style={{ display: "inline-block", color: colourOf(C, s.answer), transform: `scale(${interpolate(pop, [0, 1], [0.4, 1])})` }}>{s.answer}</span>
+          <span style={{ whiteSpace: "nowrap" }}>
+            <span style={{ display: "inline-block", color: colourOf(C, s.answer), transform: `scale(${interpolate(pop, [0, 1], [0.4, 1])})` }}>{s.answer}</span>
+            {rest}
+          </span>
         ) : (
-          <span style={{ display: "inline-block", width: gap, borderBottom: `8px dashed ${L.dim}`, transform: "translateY(-8px)" }}>&nbsp;</span>
+          <span style={{ whiteSpace: "nowrap" }}>
+            <span style={{ display: "inline-block", width: gap, borderBottom: `8px dashed ${L.dim}`, transform: "translateY(-8px)" }}>&nbsp;</span>
+            {rest}
+          </span>
         )}
-        {rest}
       </div>
       <div style={{ ...b, display: "flex", flexDirection: z.v && s.options.length > 2 ? "column" : "row", alignItems: "flex-start", flexWrap: "wrap", gap: 20, marginTop: 34 }}>
         {s.options.map((o, i) => {
@@ -612,6 +620,200 @@ function SplitCol({ col, at }) {
   );
 }
 
+/** The beats of a story-like scene (story, tour, chat), each with its start and length in frames. */
+const beatTimes = (beats) => {
+  let at = 0;
+  return beats.map((b) => {
+    const t = { b, from: sec(at), len: sec(b.dur) };
+    at += b.dur;
+    return t;
+  });
+};
+
+/** huis/thuis: a tour of a drawn Dutch house. The drawing stays (the camera moves from shot to
+ *  shot); per beat Emma's line and, from `card` seconds on, the Dutch sentence of it. 9:16: line on
+ *  top, drawing, sentence; 16:9: drawing left, text right. The first beat is complete on frame 0. */
+function Tour({ s, first }) {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const C = useTopic();
+  const z = useFmt();
+  const beats = beatTimes(s.beats);
+  const i = Math.max(0, beats.findLastIndex((t) => f >= t.from));
+  const colours = Object.fromEntries(Object.keys(C.words).map((w) => [w, colourOf(C, w)]));
+  const art = z.v ? { left: z.body.left, right: z.body.right, top: 590, height: 690 } : { left: z.body.left, top: z.body.top + 20, width: 880, height: 760 };
+  return (
+    <>
+      <div style={{ position: "absolute", ...art, ...card, overflow: "hidden", padding: 0 }}>
+        <HouseArt shot={beats[i].b.shot} prev={i ? beats[i - 1].b.shot : null} t={f - beats[i].from} fps={fps} colours={colours} />
+      </div>
+      {beats.map(({ b, from, len }, j) => (
+        <Sequence key={j} from={from} durationInFrames={len}>
+          <Fade len={len} first={first && j === 0}>
+            <TourText s={s} b={b} still={first && j === 0} />
+          </Fade>
+        </Sequence>
+      ))}
+    </>
+  );
+}
+
+function TourText({ s, b, still }) {
+  const z = useFmt();
+  const a = useIn(still ? -60 : 0);
+  const c = useIn(still ? -60 : sec(b.card ?? 1.6));
+  const say = (
+    <div style={{ ...a, fontSize: z.v ? 54 : 56, fontWeight: 800, letterSpacing: -1.2, lineHeight: 1.2 }}>
+      <Text text={b.say} italic />
+    </div>
+  );
+  const nl = b.nl && (
+    <div style={{ ...c, ...card, padding: "30px 40px 26px", marginTop: z.v ? 0 : 40 }}>
+      <div style={{ fontSize: z.v ? 72 : 66, fontWeight: 800, letterSpacing: -1.5, lineHeight: 1.2 }}>
+        <Text text={b.nl} />
+      </div>
+      <Gloss style={{ fontSize: 40 }}>
+        <Text text={b.en} />
+      </Gloss>
+    </div>
+  );
+  if (!z.v)
+    return (
+      <div style={{ position: "absolute", left: z.body.left + 940, right: z.body.right, top: z.body.top, bottom: z.body.bottom, display: "flex", flexDirection: "column", justifyContent: "center" }}>
+        <Kicker style={a}>{s.kicker}</Kicker>
+        {say}
+        {nl}
+      </div>
+    );
+  return (
+    <>
+      <div style={{ position: "absolute", left: z.body.left, right: z.body.right, top: z.body.top - 10, height: 260 }}>
+        <Kicker style={{ ...a, marginBottom: 16, fontSize: 32 }}>{s.kicker}</Kicker>
+        {say}
+      </div>
+      <div style={{ position: "absolute", left: z.body.left + 30, right: z.body.right + 30, top: 1220, boxShadow: "0 16px 40px rgba(11,13,17,0.12)", borderRadius: 32 }}>{nl}</div>
+    </>
+  );
+}
+
+/** huis/thuis Reel: a chat on a phone. Bubbles come in one by one (theirs after a moment of
+ *  "typing…"); a bubble with `fixes` crosses out the wrong one it corrects. 9:16 only. */
+function Chat({ s, first }) {
+  const f = useCurrentFrame();
+  const z = useFmt();
+  const beats = beatTimes(s.beats);
+  const fixedAt = {};
+  beats.forEach((t) => t.b.fixes != null && (fixedAt[t.b.fixes] = t.from + sec(0.4)));
+  const a = useIn(first ? -60 : 0);
+  return (
+    <div style={{ position: "absolute", left: z.body.left + 20, right: z.body.right + 20, top: z.body.top - 20, bottom: z.body.bottom - 40, display: "flex", flexDirection: "column" }}>
+      <Kicker style={{ ...a, fontSize: 32, marginBottom: 18 }}>{s.kicker}</Kicker>
+      <div style={{ ...a, ...card, flex: 1, borderRadius: 48, overflow: "hidden", display: "flex", flexDirection: "column", background: "#fbfaf7" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 20, padding: "24px 34px", borderBottom: `2px solid ${L.line}`, background: L.card }}>
+          <span style={{ width: 72, height: 72, borderRadius: 36, background: L.accent, color: "#fff", fontSize: 38, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center" }}>{s.name[0]}</span>
+          <div>
+            <div style={{ fontSize: 40, fontWeight: 800 }}>{s.name}</div>
+            <div style={{ fontSize: 26, color: L.dim }}>online</div>
+          </div>
+        </div>
+        <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "flex-end", gap: 22, padding: "26px 30px", overflow: "hidden" }}>
+          {beats.map(({ b, from }, j) => (
+            <Bubble key={j} b={b} at={from + (b.from === "them" && j ? sec(0.6) : 0)} typingAt={b.from === "them" && j ? from : null} still={first && j === 0} crossed={fixedAt[j]} f={f} />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Bubble({ b, at, typingAt, still, crossed, f }) {
+  const { fps } = useVideoConfig();
+  const me = b.from === "me";
+  const p = still ? 1 : spring({ frame: f - at, fps, config: { damping: 14, stiffness: 160 } });
+  const typing = typingAt != null && f >= typingAt && f < at;
+  const x = crossed != null ? interpolate(f, [crossed, crossed + 8], [0, 1], clamp) : 0;
+  if (f < (typingAt ?? at) && !still) return null;
+  const bubble = { maxWidth: "82%", alignSelf: me ? "flex-end" : "flex-start", borderRadius: 36, borderBottomRightRadius: me ? 10 : 36, borderBottomLeftRadius: me ? 36 : 10, background: me ? "#dbe9fb" : L.card, border: `2px solid ${me ? "#c4dbf6" : L.line}` };
+  if (typing)
+    return (
+      <div style={{ ...bubble, padding: "22px 30px", fontSize: 44, color: L.dim, letterSpacing: 6 }}>
+        {".".repeat(1 + (Math.floor((f - typingAt) / 6) % 3))}
+      </div>
+    );
+  return (
+    <div style={{ ...bubble, padding: "20px 30px 18px", transform: `scale(${interpolate(p, [0, 1], [0.6, 1])})`, transformOrigin: me ? "100% 100%" : "0% 100%", opacity: Math.min(1, p * 2), maxHeight: interpolate(p, [0, 1], [60, 400]), overflow: "hidden" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+        <span style={{ fontSize: 54, fontWeight: 800, letterSpacing: -0.8, lineHeight: 1.2, textDecoration: x > 0 ? "line-through" : "none", textDecorationColor: RED, textDecorationThickness: 6, opacity: 1 - 0.45 * x }}>
+          <Text text={b.nl} />
+        </span>
+        {x > 0 && <span style={{ fontSize: 50, opacity: x }}>❌</span>}
+      </div>
+      <div style={{ fontSize: 30, color: L.dim, fontStyle: "italic", marginTop: 4 }}>
+        <Text text={b.en} />
+      </div>
+    </div>
+  );
+}
+
+/** huis/thuis teaser hook: three sentences, fast one after the other from frame 0, that are all
+ *  "home" in English; then a translate box that can't choose (huis? thuis? naar huis?) and a
+ *  confused face, and the line "English: 1 word. Dutch: 3." */
+function Rapid({ s, first }) {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const z = useFmt();
+  const g = sec(s.glitchAt);
+  const face = spring({ frame: f - sec(s.faceAt), fps, config: { damping: 9, stiffness: 140 } });
+  const box = useIn(g);
+  const line = useIn(sec(s.faceAt) + 6);
+  const sub = useIn(sec(s.faceAt) + 24);
+  // The box flips between the three words, faster and faster, then gives up: "???".
+  const k = f - g;
+  const stopped = k > sec(1.2);
+  const word = stopped ? null : s.glitch[Math.floor(k / Math.max(2, 6 - k / 8)) % s.glitch.length];
+  const shake = k > 0 && !stopped ? Math.sin(k * 2.3) * 8 : 0;
+  const dim = interpolate(f, [g, g + 10], [1, 0.7], clamp);
+  return (
+    <Body>
+      <div style={{ display: "flex", flexDirection: "column", gap: 16, opacity: dim }}>
+        {s.lines.map((l, i) => (
+          <RapidLine key={i} l={l} at={first && i === 0 ? -60 : sec(i * s.flash)} />
+        ))}
+      </div>
+      <div style={{ ...box, ...card, marginTop: 30, padding: "24px 36px", display: "flex", alignItems: "center", gap: 24, transform: `${box.transform} translateX(${shake}px)`, border: `3px solid ${stopped ? RED : L.line}` }}>
+        <span style={{ fontSize: 40, fontWeight: 800, color: L.dim }}>🇬🇧 home</span>
+        <span style={{ fontSize: 44, fontWeight: 800, color: L.dim }}>→</span>
+        <span style={{ fontSize: 40, fontWeight: 800, color: L.dim }}>🇳🇱</span>
+        {word ? <Word w={word} size={52} /> : <span style={{ fontSize: 56, fontWeight: 800, color: RED }}>???</span>}
+        <span style={{ marginLeft: "auto", fontSize: 120, lineHeight: 1, transform: `scale(${face}) rotate(${(1 - face) * -40}deg)`, opacity: Math.min(1, face * 2) }}>{s.face}</span>
+      </div>
+      <div style={{ ...line, fontSize: z.v ? 68 : 80, fontWeight: 800, letterSpacing: -2, marginTop: 40, textAlign: "center" }}>
+        <Text text={s.line} italic />
+      </div>
+      <div style={{ ...sub, fontSize: 50, fontWeight: 700, color: L.dim, marginTop: 20, textAlign: "center" }}>
+        <Text text={s.sub} italic />
+      </div>
+    </Body>
+  );
+}
+
+function RapidLine({ l, at }) {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const p = spring({ frame: f - at, fps, config: { damping: 13, stiffness: 180 } });
+  const z = useFmt();
+  return (
+    <div style={{ ...card, padding: "20px 36px 18px", opacity: Math.min(1, p * 2), transform: `scale(${interpolate(p, [0, 1], [0.7, 1])})`, transformOrigin: "0% 50%" }}>
+      <div style={{ fontSize: z.v ? 70 : 66, fontWeight: 800, letterSpacing: -1.5, lineHeight: 1.15 }}>
+        <Text text={l.nl} />
+      </div>
+      <div style={{ fontSize: 40, color: L.dim, fontStyle: "italic", marginTop: 4 }}>
+        <Text text={l.en} />
+      </div>
+    </div>
+  );
+}
+
 /** Every scene fades in and out quickly; the very first one is complete on frame 0. */
 function Fade({ len, first, children }) {
   const f = useCurrentFrame();
@@ -619,8 +821,8 @@ function Fade({ len, first, children }) {
   return <AbsoluteFill style={{ opacity: o }}>{children}</AbsoluteFill>;
 }
 
-const SCENES = { story: Story, split: Split, spot: Spot, title: Title, rule: Rule, trick: Trick, pick: Pick, punch: Punch, cta: Cta };
-const SECTION = { story: "story", split: "rule", spot: "spot", title: "rule", rule: "rule", punch: "rule", trick: "trick", pick: "quiz" };
+const SCENES = { story: Story, tour: Tour, chat: Chat, rapid: Rapid, split: Split, spot: Spot, title: Title, rule: Rule, trick: Trick, pick: Pick, punch: Punch, cta: Cta };
+const SECTION = { story: "story", tour: "story", chat: "story", rapid: "spot", split: "rule", spot: "spot", title: "rule", rule: "rule", punch: "rule", trick: "trick", pick: "quiz" };
 
 /** n of total among the scenes of the same kind (spot, pick) in this cut. */
 const countOf = (times, s) => {
@@ -661,6 +863,11 @@ export function ContrastVideo({ topic, cut = "full" }) {
                   <Fade len={len} first={from === 0}>
                     <Scene s={s} pos={n} quiz={n} first={from === 0} />
                   </Fade>
+                  {s.ding && (
+                    <Sequence from={sec(s.reveal)}>
+                      <Audio src={staticFile("teaser_ding.wav")} volume={0.9} />
+                    </Sequence>
+                  )}
                 </Sequence>
               );
             })}
@@ -675,7 +882,8 @@ export function ContrastVideo({ topic, cut = "full" }) {
 
 /** The first mistake, crossed out, with the right sentence under it. */
 function MistakeCard({ size, style }) {
-  const s = useTopic().scenes[0];
+  const C = useTopic();
+  const s = C.cover.mistake ?? C.scenes.find((x) => x.kind === "spot");
   return (
     <div style={{ ...card, padding: `${size * 0.55}px ${size * 0.7}px`, ...style }}>
       <div style={{ display: "flex", alignItems: "center", gap: size * 0.35, marginBottom: size * 0.2 }}>

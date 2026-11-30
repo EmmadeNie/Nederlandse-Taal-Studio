@@ -114,6 +114,8 @@ function Root() {
         <Composition key={`${topic}-story`} id={`story-${topic}-en`} component={ContrastVideo} defaultProps={{ topic, cut: "story" }} durationInFrames={contrastDuration(topic, "story")} fps={CON_FPS} {...CON_SIZE} />,
         // A ~45 s Reel / Short of its own (niet/geen: the phone story), where the topic has one.
         ...(CONTRAST_TOPICS[topic].cuts.reel ? [<Composition key={`${topic}-reel`} id={`reel-${topic}-en`} component={ContrastVideo} defaultProps={{ topic, cut: "reel" }} durationInFrames={contrastDuration(topic, "reel")} fps={CON_FPS} {...CON_SIZE} />] : []),
+        // The teaser as an Instagram Reel: no link under a Reel, so its end sends people to the profile.
+        ...(CONTRAST_TOPICS[topic].cuts.insta ? [<Composition key={`${topic}-insta`} id={`insta-${topic}-en`} component={ContrastVideo} defaultProps={{ topic, cut: "insta" }} durationInFrames={contrastDuration(topic, "insta")} fps={CON_FPS} {...CON_SIZE} />] : []),
         <Still key={`${topic}-cover`} id={`cover-${topic}-en`} component={ContrastCover} defaultProps={{ topic }} {...CON_SIZE} />,
         <Still key={`${topic}-thumb`} id={`thumb-${topic}-en`} component={ContrastThumb} defaultProps={{ topic }} width={1280} height={720} />,
       ])}

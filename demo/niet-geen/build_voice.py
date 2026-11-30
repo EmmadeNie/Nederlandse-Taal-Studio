@@ -1,5 +1,7 @@
-# Time the niet/geen lesson on Emma's recording: writes the voice track (raw/niet-geen/voice.wav)
-# and the timing into remotion/nietGeen.json (scene dur, story beats, split, row times, quiz reveal).
+# Time a "which word?" lesson (niet/geen, huis/thuis) on Emma's recording: writes the voice track
+# (raw/<topic>/voice*.wav) and the timing into the topic's json (scene dur, story/tour/chat beats,
+# split, rapid, row times, quiz reveal). The voice file is looked up under raw/, so it is saved
+# as <folder of out_wav>/<name>, e.g. huis-thuis/voice_reel.wav for raw/huis-thuis/voice_reel.wav.
 #
 #   python3 -I niet-geen/build_voice.py remotion/nietGeen.json niet-geen/clips.json raw/niet-geen/rec.wav raw/niet-geen/voice.wav
 #   python3 -I niet-geen/build_voice.py remotion/nietGeen.json niet-geen/clips_reel.json raw/niet-geen/rec_reel.wav raw/niet-geen/voice_reel.wav reel
@@ -54,7 +56,7 @@ for s in [s for s in C["scenes"] if not s.get("cut")] if cut == "full" else [byI
         def at(r):  # recording time -> time in the scene
             a, b, t0 = next((p for p in reversed(place) if r >= p[0]), place[0])
             return r3(t0 + r - a)
-        if s["kind"] == "story":
+        if s["kind"] in ("story", "tour", "chat"):
             starts = [0.0] + [at(x["at"]) for x in c["beats"][1:]] + [dur]
             for i, (beat, x) in enumerate(zip(s["beats"], c["beats"])):
                 beat["dur"] = r3(starts[i + 1] - starts[i])
@@ -65,10 +67,13 @@ for s in [s for s in C["scenes"] if not s.get("cut")] if cut == "full" else [byI
             s["punchAt"] = at(c["punch"])
         if s["kind"] == "rule":
             for row, t in zip(s["rows"], c["rows"]): row["at"] = at(t)
+        if s["kind"] == "rapid":
+            s["glitchAt"] = at(c["glitch"]); s["faceAt"] = at(c["face"])
         if s["kind"] == "trick":
             s["rowsAt"] = [at(t) for t in c["rows"]]
-        if s["kind"] != "story": s["dur"] = r3(dur)
-        total += sum(x["dur"] for x in s["beats"]) if s["kind"] == "story" else s["dur"]
+        beats = s["kind"] in ("story", "tour", "chat")
+        if not beats: s["dur"] = r3(dur)
+        total += sum(x["dur"] for x in s["beats"]) if beats else s["dur"]
     elif c and "answer" in c:
         a, b = c["answer"]
         put(total + s["reveal"] - 0.1, a, b)
@@ -85,7 +90,7 @@ for s in [s for s in C["scenes"] if not s.get("cut")] if cut == "full" else [byI
         total += s["dur"]
 out.extend([0] * max(0, int(total * SR) - len(out)))
 
-C.setdefault("voice", {})[cut] = {"file": "niet-geen/" + out_wav.split("/")[-1], "talk": talk}
+C.setdefault("voice", {})[cut] = {"file": "/".join(out_wav.split("/")[-2:]), "talk": talk}
 open(content_path, "w").write(json.dumps(C, ensure_ascii=False, indent=2) + "\n")
 o = wave.open(out_wav, "w"); o.setnchannels(1); o.setsampwidth(2); o.setframerate(SR); o.writeframes(out.tobytes()); o.close()
 print(f"{out_wav}: {total:.1f} s")
