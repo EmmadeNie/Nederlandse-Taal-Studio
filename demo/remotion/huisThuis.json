@@ -21,9 +21,9 @@
       "kicker": "A Dutch house tour 🏠",
       "beats": [
         {
-          "dur": 12.7,
+          "dur": 12.25,
           "shot": "facade",
-          "say": "English has one word: *home*. Dutch has three. Come, I'll show you around!",
+          "say": "English has one word: *home*. Dutch has two: {huis} and {thuis}. Come, I'll show you around!",
           "nl": "Dit is een typisch Nederlands {huis}.",
           "en": "This is a typical Dutch **house**."
         },
@@ -36,12 +36,12 @@
           "en": "Is anyone **home**?"
         },
         {
-          "dur": 4.6,
+          "dur": 4.5,
           "shot": "stairs",
           "say": "Inside: the famous Dutch stairs. So steep! 😅"
         },
         {
-          "dur": 6.65,
+          "dur": 6.5,
           "card": 3.86,
           "shot": "bikes",
           "say": "Five o'clock. The whole street gets on their bikes… 🚲",
@@ -49,9 +49,9 @@
           "en": "Everyone cycles **home**."
         },
         {
-          "dur": 9.9,
+          "dur": 10.85,
           "shot": "wrap",
-          "say": "{huis}, {thuis}, {naar huis}: one English word, three Dutch ones. Let's see how it works! 👇"
+          "say": "{huis}, {thuis}, {naar huis}: two words, but three different ways to say *home*. Let's see how it works! 👇"
         }
       ]
     },
@@ -776,7 +776,7 @@
       "Huis or thuis?",
       "English has one word."
     ],
-    "sub": "Dutch has three.",
+    "sub": "Dutch has two.",
     "mistake": {
       "wrong": "Ik ben huis.",
       "right": "Ik ben {thuis}."
@@ -1143,43 +1143,55 @@
       "talk": [
         [
           0.2,
-          20.45
+          8.75
         ],
         [
-          21.25,
-          36.6
+          9.45,
+          20.0
         ],
         [
-          37.95,
-          39.15
+          20.7,
+          26.5
         ],
         [
-          39.4,
-          40.3
+          27.2,
+          34.25
         ],
         [
-          40.55,
-          41.42
+          34.95,
+          36.85
         ],
         [
-          41.67,
-          42.57
+          38.2,
+          39.4
         ],
         [
-          42.82,
-          43.57
+          39.65,
+          40.55
         ],
         [
-          43.82,
-          44.82
+          40.8,
+          41.67
         ],
         [
-          45.07,
-          45.84
+          41.92,
+          42.82
         ],
         [
-          46.09,
-          47.24
+          43.07,
+          43.82
+        ],
+        [
+          44.07,
+          45.07
+        ],
+        [
+          45.32,
+          46.09
+        ],
+        [
+          46.34,
+          47.49
         ]
       ]
     },
@@ -1217,63 +1229,75 @@
       "talk": [
         [
           0.2,
-          20.45
+          8.75
         ],
         [
-          21.25,
-          36.6
+          9.45,
+          20.0
         ],
         [
-          38.1,
-          47.4
+          20.7,
+          26.5
         ],
         [
-          48.7,
-          59.8
+          27.2,
+          34.25
         ],
         [
-          61.1,
-          67.55
+          34.95,
+          36.85
         ],
         [
-          68.25,
-          70.1
+          38.35,
+          47.65
         ],
         [
-          71.4,
-          86.45
+          48.95,
+          60.05
         ],
         [
-          88.35,
-          97.2
+          61.35,
+          67.8
         ],
         [
-          98.5,
-          106.3
+          68.5,
+          70.35
         ],
         [
-          107.1,
-          109.05
+          71.65,
+          86.7
         ],
         [
-          109.85,
-          111.3
+          88.6,
+          97.45
         ],
         [
-          115.9,
-          117.8
+          98.75,
+          106.55
         ],
         [
-          123.3,
-          125.5
+          107.35,
+          109.3
         ],
         [
-          131.0,
-          132.7
+          110.1,
+          111.55
         ],
         [
-          134.4,
-          137.7
+          116.15,
+          118.05
+        ],
+        [
+          123.55,
+          125.75
+        ],
+        [
+          131.25,
+          132.95
+        ],
+        [
+          134.65,
+          137.95
         ]
       ]
     }

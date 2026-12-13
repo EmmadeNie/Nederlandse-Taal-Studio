@@ -1,22 +1,34 @@
 {
-  "_": "Emma's recording of the huis/thuis full lesson (13 Dec 2026), raw/huis-thuis/rec_full.wav = rec_pickup.wav (Drive '13 Dec at 18-03.m4a': the start of the tour, English has one word / Knock knock / the stairs) padded to 25 s + rec_lesson.wav (Drive '13 Dec at 18-04.m4a', from 'Five o'clock' to the end of the lesson, then the chat Short). Times are seconds in rec_full.wav, found with silencedetect. tour: beats at = when each beat starts, card = when its Dutch sentence comes (the first card is there from frame 0). 'Ik fiets naar huis' is said twice: the second take is used. In the lesson take she said 'Utrecht is mijn huis'; 'Utrecht is nu mijn thuis' comes from a third take (Drive '13 Dec at 18-44.m4a', rec_utrecht.wav), appended to rec_full.wav at 170 s.",
+  "_": "Emma's recording of the huis/thuis full lesson (13 Dec 2026), raw/huis-thuis/rec_full.wav = rec_pickup.wav (Drive '13 Dec at 18-03.m4a': the start of the tour, English has one word / Knock knock / the stairs) padded to 25 s + rec_lesson.wav (Drive '13 Dec at 18-04.m4a', from 'Five o'clock' to the end of the lesson, then the chat Short). Times are seconds in rec_full.wav, found with silencedetect. tour: beats at = when each beat starts, card = when its Dutch sentence comes (the first card is there from frame 0). 'Ik fiets naar huis' is said twice: the second take is used. In the lesson take she said 'Utrecht is mijn huis'; 'Utrecht is nu mijn thuis' comes from a third take (Drive '13 Dec at 18-44.m4a', rec_utrecht.wav), appended to rec_full.wav at 170 s. The tour's first and last lines come from a fourth take (Drive '13 Dec at 19-16.m4a', rec_two.wav, appended to rec_full.wav at 180 s): 'Dutch has two: huis and thuis' and 'two words, but three different ways to say home', since naar huis is huis with naar; 'Let's see how it works' is still from the lesson take.",
   "tour": {
     "chunk": [
       [
-        1.05,
+        181.05,
+        189.6
+      ],
+      [
+        10.75,
         21.3
       ],
       [
         25.7,
+        31.5
+      ],
+      [
+        190.4,
+        197.45
+      ],
+      [
+        39.15,
         41.05
       ]
     ],
-    "gap": 0.8,
+    "gap": 0.7,
     "lead": 0.2,
     "tail": 1.2,
     "beats": [
       {
-        "at": 1.05
+        "at": 181.05
       },
       {
         "at": 13.55,
@@ -30,7 +42,7 @@
         "card": 29.56
       },
       {
-        "at": 32.35
+        "at": 190.4
       }
     ]
   },
