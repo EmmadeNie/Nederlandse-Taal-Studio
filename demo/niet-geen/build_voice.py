@@ -54,7 +54,7 @@ for s in [s for s in C["scenes"] if not s.get("cut")] if cut == "full" else [byI
             place.append((a, b, t)); put(total + t, a, b); t += b - a + c.get("gap", 0.5)
         dur = t - c.get("gap", 0.5) + c["tail"]
         def at(r):  # recording time -> time in the scene
-            a, b, t0 = next((p for p in reversed(place) if r >= p[0]), place[0])
+            a, b, t0 = next((p for p in place if p[0] <= r <= p[1]), None) or next((p for p in reversed(place) if r >= p[0]), place[0])
             return r3(t0 + r - a)
         if s["kind"] in ("story", "tour", "chat"):
             starts = [0.0] + [at(x["at"]) for x in c["beats"][1:]] + [dur]

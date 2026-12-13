@@ -1,5 +1,5 @@
 {
-  "_": "Emma's recording of the huis/thuis full lesson (13 Dec 2026), raw/huis-thuis/rec_full.wav = rec_pickup.wav (Drive '13 Dec at 18-03.m4a': the start of the tour, English has one word / Knock knock / the stairs) padded to 25 s + rec_lesson.wav (Drive '13 Dec at 18-04.m4a', from 'Five o'clock' to the end of the lesson, then the chat Short). Times are seconds in rec_full.wav, found with silencedetect. tour: beats at = when each beat starts, card = when its Dutch sentence comes (the first card is there from frame 0). 'Ik fiets naar huis' is said twice: the second take is used. She said 'Utrecht is mijn huis' instead of 'Utrecht is nu mijn thuis', so that sentence is left out of the voice: the row shows without voice in the 2 s gap before 'Now it's your turn'.",
+  "_": "Emma's recording of the huis/thuis full lesson (13 Dec 2026), raw/huis-thuis/rec_full.wav = rec_pickup.wav (Drive '13 Dec at 18-03.m4a': the start of the tour, English has one word / Knock knock / the stairs) padded to 25 s + rec_lesson.wav (Drive '13 Dec at 18-04.m4a', from 'Five o'clock' to the end of the lesson, then the chat Short). Times are seconds in rec_full.wav, found with silencedetect. tour: beats at = when each beat starts, card = when its Dutch sentence comes (the first card is there from frame 0). 'Ik fiets naar huis' is said twice: the second take is used. In the lesson take she said 'Utrecht is mijn huis'; 'Utrecht is nu mijn thuis' comes from a third take (Drive '13 Dec at 18-44.m4a', rec_utrecht.wav), appended to rec_full.wav at 170 s.",
   "tour": {
     "chunk": [
       [
@@ -110,17 +110,21 @@
         112.25
       ],
       [
+        170.85,
+        172.8
+      ],
+      [
         115.85,
         117.3
       ]
     ],
-    "gap": 2.0,
+    "gap": 0.8,
     "lead": 0.3,
     "tail": 0.5,
     "rows": [
       108.08,
       110.87,
-      112.25
+      170.94
     ]
   },
   "quiz1": {
