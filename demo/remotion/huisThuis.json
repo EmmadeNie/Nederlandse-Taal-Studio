@@ -265,45 +265,45 @@
       "name": "Noor",
       "beats": [
         {
-          "dur": 2.6,
+          "dur": 1.7,
           "from": "them",
           "nl": "Waar ben je? 🍻",
           "en": "Where are you?"
         },
         {
-          "dur": 2.4,
+          "dur": 1.51,
           "from": "me",
           "nl": "Ik ben huis.",
           "en": "I am **a** house. 😳",
           "wrong": true
         },
         {
-          "dur": 2.8,
+          "dur": 2.26,
           "from": "them",
-          "nl": "Je bent een huis?? 🏠😂",
+          "nl": "Jij bent een huis?? 🏠😂",
           "en": "You're a house??"
         },
         {
-          "dur": 3.0,
+          "dur": 2.02,
           "from": "me",
           "nl": "Haha nee! Ik ben {thuis}. 🙈",
           "en": "Haha no! I'm **home**.",
           "fixes": 1
         },
         {
-          "dur": 2.4,
+          "dur": 2.16,
           "from": "them",
           "nl": "Kom je nog?",
           "en": "Are you still coming?"
         },
         {
-          "dur": 3.0,
+          "dur": 3.2,
           "from": "me",
           "nl": "Nee, het regent. Ik blijf {thuis}. ☔",
           "en": "No, it's raining. I'm staying **home**."
         },
         {
-          "dur": 3.4,
+          "dur": 4.2,
           "from": "them",
           "nl": "Oké, ik ga ook [{naar huis}]! 🚲",
           "en": "OK, I'm going **home** too!"
@@ -311,10 +311,37 @@
       ]
     },
     {
+      "id": "trickReel",
+      "kind": "trick",
+      "dur": 11.05,
+      "kicker": "The trick 💡",
+      "q": "Ask yourself:",
+      "rows": [
+        [
+          "Are you there?",
+          "thuis"
+        ],
+        [
+          "On your way?",
+          "naar huis"
+        ],
+        [
+          "The building?",
+          "huis"
+        ]
+      ],
+      "cut": "reel",
+      "rowsAt": [
+        1.86,
+        5.05,
+        7.24
+      ]
+    },
+    {
       "id": "quizReel",
       "kind": "pick",
       "cut": "reel",
-      "dur": 7.2,
+      "dur": 7.7,
       "reveal": 4.2,
       "nl": "Om zes uur loop ik ___.",
       "options": [
@@ -330,7 +357,7 @@
       "id": "ctaReel",
       "kind": "cta",
       "cut": "reel",
-      "dur": 5.5,
+      "dur": 5.9,
       "title": "Want the full lesson? 😉",
       "rows": [
         [
@@ -688,7 +715,7 @@
     ],
     "reel": [
       "chatReel",
-      "trick",
+      "trickReel",
       "quizReel",
       "ctaReel"
     ],
@@ -1130,6 +1157,35 @@
         [
           41.79,
           42.94
+        ]
+      ]
+    },
+    "reel": {
+      "file": "huis-thuis/voice_reel.wav",
+      "talk": [
+        [
+          0.15,
+          15.75
+        ],
+        [
+          17.25,
+          25.75
+        ],
+        [
+          26.35,
+          27.6
+        ],
+        [
+          32.2,
+          34.4
+        ],
+        [
+          36.1,
+          38.95
+        ],
+        [
+          39.35,
+          40.5
         ]
       ]
     }

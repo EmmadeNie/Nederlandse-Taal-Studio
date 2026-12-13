@@ -1,0 +1,7 @@
+{
+  "_": "Emma's recording of the huis/thuis chat Short (13 Dec 2026, Drive '13 Dec at 18-04.m4a', raw/huis-thuis/rec_lesson.wav, part B from 106 s; part A, the full lesson, is before it). Times in the recording, found with silencedetect. chatReel: one chunk, her own pauses; beats = when each beat starts (Noor's bubbles show typing dots 0.6 s before she speaks). trickReel: 'Ask yourself', the three questions (rows), 'Now it's your turn'. quizReel: she reads the answer as it drops in. ctaReel: 'Want to see the full lesson? Tap the link below. Bye!'",
+  "chatReel": { "chunk": [106.3, 121.9], "lead": 0.15, "tail": 1.3, "beats": [{ "at": 106.3 }, { "at": 107.85 }, { "at": 109.36 }, { "at": 111.62 }, { "at": 113.64 }, { "at": 115.8 }, { "at": 119.0 }] },
+  "trickReel": { "chunk": [[122.35, 130.85], [131.45, 132.7]], "gap": 0.6, "lead": 0.2, "tail": 0.5, "rows": [124.01, 127.2, 129.39] },
+  "quizReel": { "answer": [133.0, 135.2], "tail": 1.4 },
+  "ctaReel": { "chunk": [[136.05, 138.9], [139.2, 140.35]], "gap": 0.4, "lead": 0.3, "tail": 1.2 }
+}
