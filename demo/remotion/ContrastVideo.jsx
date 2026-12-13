@@ -72,13 +72,19 @@ function useIn(at = 0) {
 function Text({ text, italic = false }) {
   const C = useTopic();
   return text
-    .split(/(\{[^}]+\}|\[[^\]]+\]|\*\*[^*]+\*\*|\*[^*]+\*)/)
+    .split(/(\{[^}]+\}|\[[^\]]+\]|~[^~]+~|\*\*[^*]+\*\*|\*[^*]+\*)/)
     .filter(Boolean)
     .map((p, i) => {
       if (p.startsWith("[") && p.endsWith("]"))
         return (
           <span key={i} style={{ background: "#ffe7a3", borderRadius: 12, padding: "0 10px", margin: "0 -4px", boxDecorationBreak: "clone", WebkitBoxDecorationBreak: "clone" }}>
             <Text text={p.slice(1, -1)} italic={italic} />
+          </span>
+        );
+      if (p.length > 2 && p.startsWith("~") && p.endsWith("~"))
+        return (
+          <span key={i} style={{ textDecoration: "line-through", textDecorationColor: RED, textDecorationThickness: 6 }}>
+            {p.slice(1, -1)}
           </span>
         );
       if (p.length > 4 && p.startsWith("**") && p.endsWith("**"))
@@ -861,6 +867,54 @@ function Wheel({ words, target, k, spinFor, size }) {
   );
 }
 
+/** Lines that appear one by one as Emma says them (huis/thuis teaser 2): an English line said
+ *  out loud ("say"), a sentence card with ✓ / ✗ and its English under it, or a note. Every item
+ *  is laid out from the start (invisible until its time), so nothing jumps; in the first scene the
+ *  first item, and any marked still, are there on frame 0. */
+function Lines({ s, first }) {
+  const a = useIn(first ? -60 : 0);
+  return (
+    <Body>
+      <Kicker style={a}>
+        <Text text={s.kicker} italic />
+      </Kicker>
+      <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+        {s.items.map((it, i) => (
+          <LineItem key={i} it={it} still={first && (i === 0 || it.still)} />
+        ))}
+      </div>
+    </Body>
+  );
+}
+
+function LineItem({ it, still }) {
+  const z = useFmt();
+  const a = useIn(still ? -60 : sec(it.at ?? 0));
+  if (it.kind === "say" || it.kind === "note")
+    return (
+      <div style={{ ...a, fontSize: it.kind === "say" ? (z.v ? 76 : 70) : z.v ? 52 : 48, fontWeight: 800, letterSpacing: it.kind === "say" ? -1.8 : -0.8, lineHeight: 1.2 }}>
+        <Text text={it.text} italic />
+      </div>
+    );
+  const border = it.mark === "✓" ? GREEN : it.mark === "✗" ? RED : L.line;
+  const icon = { "✓": "✅", "✗": "❌" }[it.mark] ?? it.mark;
+  return (
+    <div style={{ ...a, ...card, padding: "26px 36px 22px", display: "flex", alignItems: "flex-start", gap: 22, border: `3px solid ${border}` }}>
+      {icon && <span style={{ fontSize: 52, lineHeight: 1.3 }}>{icon}</span>}
+      <div>
+        <div style={{ fontSize: z.v ? 70 : 64, fontWeight: 800, letterSpacing: -1.2, lineHeight: 1.2 }}>
+          <Text text={it.text} />
+        </div>
+        {it.en && (
+          <Gloss style={{ marginTop: 6 }}>
+            <Text text={it.en} />
+          </Gloss>
+        )}
+      </div>
+    </div>
+  );
+}
+
 /** Every scene fades in and out quickly; the very first one is complete on frame 0. */
 function Fade({ len, first, children }) {
   const f = useCurrentFrame();
@@ -868,8 +922,8 @@ function Fade({ len, first, children }) {
   return <AbsoluteFill style={{ opacity: o }}>{children}</AbsoluteFill>;
 }
 
-const SCENES = { story: Story, tour: Tour, chat: Chat, rapid: Rapid, split: Split, spot: Spot, title: Title, rule: Rule, trick: Trick, pick: Pick, punch: Punch, cta: Cta };
-const SECTION = { story: "story", tour: "story", chat: "story", rapid: "rule", split: "rule", spot: "spot", title: "rule", rule: "rule", punch: "rule", trick: "trick", pick: "quiz" };
+const SCENES = { lines: Lines, story: Story, tour: Tour, chat: Chat, rapid: Rapid, split: Split, spot: Spot, title: Title, rule: Rule, trick: Trick, pick: Pick, punch: Punch, cta: Cta };
+const SECTION = { lines: "rule", story: "story", tour: "story", chat: "story", rapid: "rule", split: "rule", spot: "spot", title: "rule", rule: "rule", punch: "rule", trick: "trick", pick: "quiz" };
 
 /** n of total among the scenes of the same kind (spot, pick) in this cut. */
 const countOf = (times, s) => {
@@ -881,7 +935,7 @@ export function ContrastVideo({ topic, cut = "full" }) {
   const f = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const C = CONTRAST_TOPICS[topic];
-  const fmt = FORMATS[width > height ? "wide" : cut === "story" ? "story" : "short"];
+  const fmt = FORMATS[width > height ? "wide" : cut.startsWith("story") ? "story" : "short"];
   const times = planOf(topic, cut);
   const total = contrastDuration(topic, cut);
   const now = times.find((t) => f >= t.from && f < t.from + t.len) ?? times[times.length - 1];

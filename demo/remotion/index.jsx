@@ -116,6 +116,8 @@ function Root() {
         ...(CONTRAST_TOPICS[topic].cuts.reel ? [<Composition key={`${topic}-reel`} id={`reel-${topic}-en`} component={ContrastVideo} defaultProps={{ topic, cut: "reel" }} durationInFrames={contrastDuration(topic, "reel")} fps={CON_FPS} {...CON_SIZE} />] : []),
         // The teaser as an Instagram Reel: no link under a Reel, so its end sends people to the profile.
         ...(CONTRAST_TOPICS[topic].cuts.insta ? [<Composition key={`${topic}-insta`} id={`insta-${topic}-en`} component={ContrastVideo} defaultProps={{ topic, cut: "insta" }} durationInFrames={contrastDuration(topic, "insta")} fps={CON_FPS} {...CON_SIZE} />] : []),
+        // A second teaser, where the topic has one (huis/thuis: "where did the to go?"): YouTube, Story, Instagram.
+        ...["teaser2", "story2", "insta2"].filter((c) => CONTRAST_TOPICS[topic].cuts[c]).map((c) => <Composition key={`${topic}-${c}`} id={`${c}-${topic}-en`} component={ContrastVideo} defaultProps={{ topic, cut: c }} durationInFrames={contrastDuration(topic, c)} fps={CON_FPS} {...CON_SIZE} />),
         <Still key={`${topic}-cover`} id={`cover-${topic}-en`} component={ContrastCover} defaultProps={{ topic }} {...CON_SIZE} />,
         <Still key={`${topic}-thumb`} id={`thumb-${topic}-en`} component={ContrastThumb} defaultProps={{ topic }} width={1280} height={720} />,
       ])}

@@ -507,6 +507,148 @@
           "mijntaalstudio.nl"
         ]
       ]
+    },
+    {
+      "id": "hook2",
+      "kind": "lines",
+      "cut": "teaser2",
+      "dur": 16.85,
+      "kicker": "Where did the *to* go? 🤔",
+      "items": [
+        {
+          "kind": "say",
+          "text": "I'm going **home**. 🚲",
+          "at": 0.2
+        },
+        {
+          "text": "Ik ga ___ huis?",
+          "mark": "🤔",
+          "at": 2.3,
+          "still": true
+        },
+        {
+          "text": "I'm going ~to~ home.",
+          "mark": "✗",
+          "en": "In English, you don't say *to*.",
+          "at": 7.1
+        },
+        {
+          "text": "Ik ga [naar] huis.",
+          "mark": "✓",
+          "en": "But in Dutch, you need it!",
+          "at": 14.3
+        }
+      ]
+    },
+    {
+      "id": "thuis2",
+      "kind": "lines",
+      "cut": "teaser2",
+      "dur": 11.85,
+      "kicker": "Already there? 🛋️",
+      "items": [
+        {
+          "kind": "say",
+          "text": "I'm **home**.",
+          "at": 0.2
+        },
+        {
+          "text": "Ik ben {thuis}.",
+          "mark": "✓",
+          "en": "No *in*, no *at*: just *thuis*.",
+          "at": 2.0
+        },
+        {
+          "kind": "note",
+          "text": "💡 No preposition: the *at* is already inside {thuis}. It's included!",
+          "at": 3.95
+        }
+      ]
+    },
+    {
+      "id": "quizT2a",
+      "kind": "pick",
+      "cut": "teaser2",
+      "ding": true,
+      "label": "Your turn! ✏️",
+      "dur": 6.5,
+      "reveal": 4.2,
+      "nl": "Ik blijf ___.",
+      "options": [
+        "naar huis",
+        "thuis"
+      ],
+      "answer": "thuis",
+      "en": "I'm staying **home**.",
+      "why": "Already there → {thuis}"
+    },
+    {
+      "id": "quizT2b",
+      "kind": "pick",
+      "cut": "teaser2",
+      "ding": true,
+      "label": "Your turn! ✏️",
+      "dur": 5.5,
+      "reveal": 3.0,
+      "nl": "Na het werk fiets ik ___.",
+      "options": [
+        "thuis",
+        "naar huis"
+      ],
+      "answer": "naar huis",
+      "en": "After work I cycle **home**.",
+      "why": "On your way → {naar huis}"
+    },
+    {
+      "id": "ytCta2",
+      "kind": "cta",
+      "cut": "teaser2",
+      "dur": 4.5,
+      "title": "Never forget the *naar* again? 😉",
+      "rows": [
+        [
+          "Full lesson: tap the video link below 👇",
+          "Huis or thuis?"
+        ],
+        [
+          "Subscribe for more Dutch lessons 🔔",
+          "youtube.com/@mijntaalstudio"
+        ]
+      ]
+    },
+    {
+      "id": "storyCta2",
+      "kind": "cta",
+      "cut": "teaser2",
+      "dur": 5,
+      "title": "Never forget the *naar* again? 😉",
+      "rows": [
+        [
+          "Full lesson on YouTube: tap the link 👇",
+          "YouTube · Taal Studio"
+        ],
+        [
+          "Practise Dutch in the app 📱",
+          "mijntaalstudio.nl"
+        ]
+      ]
+    },
+    {
+      "id": "ctaInsta2",
+      "kind": "cta",
+      "cut": "teaser2",
+      "dur": 4.5,
+      "title": "Never forget the *naar* again? 😉",
+      "rows": [
+        [
+          "Full lesson on YouTube: link in bio 🔗",
+          "@mijntaalstudio"
+        ],
+        [
+          "Practise Dutch in the app 📱",
+          "mijntaalstudio.nl"
+        ]
+      ]
     }
   ],
   "cuts": {
@@ -540,6 +682,27 @@
       "pickB",
       "pickC",
       "ctaInsta"
+    ],
+    "teaser2": [
+      "hook2",
+      "thuis2",
+      "quizT2a",
+      "quizT2b",
+      "ytCta2"
+    ],
+    "story2": [
+      "hook2",
+      "thuis2",
+      "quizT2a",
+      "quizT2b",
+      "storyCta2"
+    ],
+    "insta2": [
+      "hook2",
+      "thuis2",
+      "quizT2a",
+      "quizT2b",
+      "ctaInsta2"
     ]
   },
   "cover": {
@@ -735,6 +898,177 @@
         [
           21.49,
           22.64
+        ]
+      ]
+    },
+    "teaser2": {
+      "file": "huis-thuis/voice_teaser2.wav",
+      "talk": [
+        [
+          0.2,
+          2.0
+        ],
+        [
+          2.3,
+          4.65
+        ],
+        [
+          4.95,
+          6.8
+        ],
+        [
+          7.1,
+          9.35
+        ],
+        [
+          9.65,
+          11.3
+        ],
+        [
+          11.6,
+          13.95
+        ],
+        [
+          14.25,
+          15.95
+        ],
+        [
+          17.05,
+          18.55
+        ],
+        [
+          18.85,
+          20.5
+        ],
+        [
+          20.8,
+          23.3
+        ],
+        [
+          23.6,
+          26.4
+        ],
+        [
+          26.7,
+          27.7
+        ],
+        [
+          28.9,
+          30.8
+        ]
+      ]
+    },
+    "story2": {
+      "file": "huis-thuis/voice_story2.wav",
+      "talk": [
+        [
+          0.2,
+          2.0
+        ],
+        [
+          2.3,
+          4.65
+        ],
+        [
+          4.95,
+          6.8
+        ],
+        [
+          7.1,
+          9.35
+        ],
+        [
+          9.65,
+          11.3
+        ],
+        [
+          11.6,
+          13.95
+        ],
+        [
+          14.25,
+          15.95
+        ],
+        [
+          17.05,
+          18.55
+        ],
+        [
+          18.85,
+          20.5
+        ],
+        [
+          20.8,
+          23.3
+        ],
+        [
+          23.6,
+          26.4
+        ],
+        [
+          26.7,
+          27.7
+        ],
+        [
+          28.9,
+          30.8
+        ]
+      ]
+    },
+    "insta2": {
+      "file": "huis-thuis/voice_insta2.wav",
+      "talk": [
+        [
+          0.2,
+          2.0
+        ],
+        [
+          2.3,
+          4.65
+        ],
+        [
+          4.95,
+          6.8
+        ],
+        [
+          7.1,
+          9.35
+        ],
+        [
+          9.65,
+          11.3
+        ],
+        [
+          11.6,
+          13.95
+        ],
+        [
+          14.25,
+          15.95
+        ],
+        [
+          17.05,
+          18.55
+        ],
+        [
+          18.85,
+          20.5
+        ],
+        [
+          20.8,
+          23.3
+        ],
+        [
+          23.6,
+          26.4
+        ],
+        [
+          26.7,
+          27.7
+        ],
+        [
+          28.9,
+          30.8
         ]
       ]
     }
