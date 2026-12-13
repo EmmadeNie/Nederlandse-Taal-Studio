@@ -1,0 +1,10 @@
+{
+  "_": "huis/thuis Short for Instagram (13 Dec 2026): the house tour from the full lesson, then the trick and two quiz questions from teaser 1. The tour has no voice yet (Emma records it with the full lesson); the trick is her teaser take, raw/huis-thuis/rec_teaser_v2.wav, same cut as clips_teaser.json. Once the lesson is recorded, join both recordings into one wav and add the tour's chunk and beats here.",
+  "ruleTeaser": {
+    "chunk": [[14.55, 15.75], [16.6, 17.5], [17.95, 18.82], [19.6, 20.5], [21.3, 22.05], [23.2, 24.2], [24.65, 25.42], [26.3, 27.45]],
+    "gap": 0.25,
+    "lead": 0.15,
+    "tail": 0.6,
+    "rows": [16.6, 19.6, 23.2]
+  }
+}

@@ -89,8 +89,8 @@ for s in [s for s in C["scenes"] if not s.get("cut")] if cut == "full" else [byI
             s["wow"]["at"] = r3(end + 0.3); end += 0.3 + 1.2
         s["dur"] = r3(end + c.get("tail", 1.4))
         total += s["dur"]
-    else:
-        total += s["dur"]
+    else:  # no voice here (yet): keep the scene's own timing
+        total += sum(x["dur"] for x in s["beats"]) if s["kind"] in ("story", "tour", "chat") else s["dur"]
 out.extend([0] * max(0, int(total * SR) - len(out)))
 
 C.setdefault("voice", {})[cut] = {"file": "/".join(out_wav.split("/")[-2:]), "talk": talk}

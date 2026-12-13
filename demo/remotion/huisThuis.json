@@ -137,18 +137,15 @@
           "text": "Ik ga [naar] huis.",
           "mark": "✓",
           "en": "…but Dutch needs **naar**!",
-          "at": 2.4
+          "at": 2.4,
+          "wrong": "Ik ga huis."
         },
         {
           "text": "Ik ben {thuis}.",
           "mark": "✓",
           "en": "I'm **home**: no preposition. The **at** is already inside **thuis**.",
-          "at": 5.0
-        },
-        {
-          "kind": "note",
-          "text": "❌ *Ik ga huis* · ❌ *Ik ga naar thuis*",
-          "at": 8.2
+          "at": 5.0,
+          "wrong": "Ik ga naar thuis."
         }
       ]
     },
@@ -734,6 +731,13 @@
       "quizT2a",
       "quizT2b",
       "ctaInsta2"
+    ],
+    "tourShort": [
+      "tour",
+      "ruleTeaser",
+      "pickA",
+      "pickB",
+      "ctaInsta"
     ]
   },
   "cover": {
@@ -1100,6 +1104,43 @@
         [
           35.0,
           36.9
+        ]
+      ]
+    },
+    "tourShort": {
+      "file": "huis-thuis/voice_tourShort.wav",
+      "talk": [
+        [
+          33.65,
+          34.85
+        ],
+        [
+          35.1,
+          36.0
+        ],
+        [
+          36.25,
+          37.12
+        ],
+        [
+          37.37,
+          38.27
+        ],
+        [
+          38.52,
+          39.27
+        ],
+        [
+          39.52,
+          40.52
+        ],
+        [
+          40.77,
+          41.54
+        ],
+        [
+          41.79,
+          42.94
         ]
       ]
     }

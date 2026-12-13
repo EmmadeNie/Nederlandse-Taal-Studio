@@ -911,7 +911,22 @@ function LineItem({ it, still }) {
             <Text text={it.en} />
           </Gloss>
         )}
+        {it.wrong && <Wrong text={it.wrong} at={sec(it.at ?? 0) + sec(1.2)} still={still} />}
       </div>
+    </div>
+  );
+}
+
+/** The wrong version inside a ✓ card ("❌ Ik ga huis."), shown just after the card itself. */
+function Wrong({ text, at, still }) {
+  const z = useFmt();
+  const a = useIn(still ? -60 : at);
+  return (
+    <div style={{ ...a, marginTop: 14, paddingTop: 12, borderTop: `2px dashed ${L.line}`, display: "flex", alignItems: "center", gap: 14, fontSize: z.v ? 50 : 46, fontWeight: 700, color: L.dim }}>
+      <span style={{ fontSize: z.v ? 38 : 34 }}>❌</span>
+      <span style={{ textDecoration: "line-through", textDecorationColor: RED, textDecorationThickness: 4 }}>
+        <Text text={text} />
+      </span>
     </div>
   );
 }
