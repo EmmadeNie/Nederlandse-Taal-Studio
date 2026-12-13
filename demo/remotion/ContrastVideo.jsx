@@ -703,7 +703,8 @@ function TourText({ s, b, still }) {
 }
 
 /** huis/thuis Reel: a chat on a phone. Bubbles come in one by one (theirs after a moment of
- *  "typing…"); a bubble with `fixes` crosses out the wrong one it corrects. 9:16 only. */
+ *  "typing…"); a bubble with `fixes` crosses out the wrong one it corrects. The chat window grows
+ *  with its bubbles (no empty phone at the start); once full, the oldest scroll off the top. 9:16 only. */
 function Chat({ s, first }) {
   const f = useCurrentFrame();
   const z = useFmt();
@@ -714,7 +715,7 @@ function Chat({ s, first }) {
   return (
     <div style={{ position: "absolute", left: z.body.left + 20, right: z.body.right + 20, top: z.body.top - 20, bottom: z.body.bottom - 40, display: "flex", flexDirection: "column" }}>
       <Kicker style={{ ...a, fontSize: 32, marginBottom: 18 }}>{s.kicker}</Kicker>
-      <div style={{ ...a, ...card, flex: 1, borderRadius: 48, overflow: "hidden", display: "flex", flexDirection: "column", background: "#fbfaf7" }}>
+      <div style={{ ...a, ...card, flex: "0 1 auto", minHeight: 0, borderRadius: 48, overflow: "hidden", display: "flex", flexDirection: "column", background: "#fbfaf7" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 20, padding: "24px 34px", borderBottom: `2px solid ${L.line}`, background: L.card }}>
           <span style={{ width: 72, height: 72, borderRadius: 36, background: L.accent, color: "#fff", fontSize: 38, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center" }}>{s.name[0]}</span>
           <div>
@@ -722,7 +723,7 @@ function Chat({ s, first }) {
             <div style={{ fontSize: 26, color: L.dim }}>online</div>
           </div>
         </div>
-        <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "flex-end", gap: 22, padding: "26px 30px", overflow: "hidden" }}>
+        <div style={{ flex: "1 1 auto", minHeight: 0, display: "flex", flexDirection: "column", justifyContent: "flex-end", gap: 22, padding: "26px 30px", overflow: "hidden" }}>
           {beats.map(({ b, from }, j) => (
             <Bubble key={j} b={b} at={from + (b.from === "them" && j ? sec(0.6) : 0)} typingAt={b.from === "them" && j ? from : null} still={first && j === 0} crossed={fixedAt[j]} f={f} />
           ))}
@@ -739,7 +740,7 @@ function Bubble({ b, at, typingAt, still, crossed, f }) {
   const typing = typingAt != null && f >= typingAt && f < at;
   const x = crossed != null ? interpolate(f, [crossed, crossed + 8], [0, 1], clamp) : 0;
   if (f < (typingAt ?? at) && !still) return null;
-  const bubble = { maxWidth: "82%", alignSelf: me ? "flex-end" : "flex-start", borderRadius: 36, borderBottomRightRadius: me ? 10 : 36, borderBottomLeftRadius: me ? 36 : 10, background: me ? "#dbe9fb" : L.card, border: `2px solid ${me ? "#c4dbf6" : L.line}` };
+  const bubble = { flexShrink: 0, maxWidth: "82%", alignSelf: me ? "flex-end" : "flex-start", borderRadius: 36, borderBottomRightRadius: me ? 10 : 36, borderBottomLeftRadius: me ? 36 : 10, background: me ? "#dbe9fb" : L.card, border: `2px solid ${me ? "#c4dbf6" : L.line}` };
   if (typing)
     return (
       <div style={{ ...bubble, padding: "22px 30px", fontSize: 44, color: L.dim, letterSpacing: 6 }}>
@@ -949,12 +950,12 @@ export function ContrastVideo({ topic, cut = "full" }) {
     const d = Math.min(...talk.map(([a, b]) => (x < a ? a - x : x > b ? x - b : 0))) / CON_FPS;
     return interpolate(d, [0.15, 0.6], [0.08, 0.28], clamp) * e;
   };
-  const present = new Set(times.map((t) => SECTION[t.s.kind]));
+  const present = new Set(times.map((t) => t.s.section ?? SECTION[t.s.kind]));
   return (
     <Topic.Provider value={C}>
       <Fmt.Provider value={fmt}>
         <AbsoluteFill style={{ background: L.bg, fontFamily, color: L.text }}>
-          <Header section={SECTION[now.s.kind]} present={present} />
+          <Header section={(now.s.section ?? SECTION[now.s.kind])} present={present} />
           <AbsoluteFill style={fmt.scale ? { transform: `scale(${fmt.scale})`, transformOrigin: `50% ${fmt.body.top}px` } : undefined}>
             {times.map(({ s, from, len }) => {
               const Scene = SCENES[s.kind];

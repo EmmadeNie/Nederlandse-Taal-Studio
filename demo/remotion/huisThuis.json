@@ -25,7 +25,7 @@
           "shot": "facade",
           "say": "English has one word: *home*. Dutch has three. Come, I'll show you around!",
           "nl": "Dit is een typisch Nederlands {huis}.",
-          "en": "This is a typical Dutch house."
+          "en": "This is a typical Dutch **house**."
         },
         {
           "dur": 6.5,
@@ -33,7 +33,7 @@
           "shot": "door",
           "say": "Knock knock… 🚪",
           "nl": "Is er iemand {thuis}?",
-          "en": "Is anyone home?"
+          "en": "Is anyone **home**?"
         },
         {
           "dur": 5.5,
@@ -46,7 +46,7 @@
           "shot": "bikes",
           "say": "Five o'clock. The whole street gets on their bikes… 🚲",
           "nl": "Iedereen fietst {naar huis}.",
-          "en": "Everyone cycles home."
+          "en": "Everyone cycles **home**."
         },
         {
           "dur": 7.0,
@@ -66,12 +66,12 @@
         {
           "label": "the building",
           "nl": "Mijn {huis} is klein.",
-          "en": "My house is small."
+          "en": "My **house** is small."
         },
         {
           "label": "the building",
           "nl": "Ze kopen een {huis}.",
-          "en": "They're buying a house."
+          "en": "They're buying a **house**."
         }
       ]
     },
@@ -93,12 +93,12 @@
         {
           "label": "being there",
           "nl": "Ik ben {thuis}.",
-          "en": "I'm home."
+          "en": "I'm **home**."
         },
         {
           "label": "being there",
           "nl": "Ik werk vandaag {thuis}.",
-          "en": "I'm working from home today."
+          "en": "I'm working from **home** today."
         }
       ]
     },
@@ -113,12 +113,42 @@
         {
           "label": "going there",
           "nl": "Ik ga {naar huis}.",
-          "en": "I'm going home."
+          "en": "I'm going **home**."
         },
         {
           "label": "going there",
           "nl": "Ik fiets {naar huis}.",
-          "en": "I'm cycling home."
+          "en": "I'm cycling **home**."
+        }
+      ]
+    },
+    {
+      "id": "prep",
+      "kind": "lines",
+      "dur": 11,
+      "kicker": "Watch out ⚠️",
+      "items": [
+        {
+          "kind": "say",
+          "text": "I'm going **home**: no *to* in English…",
+          "at": 0.3
+        },
+        {
+          "text": "Ik ga [naar] huis.",
+          "mark": "✓",
+          "en": "…but Dutch needs **naar**!",
+          "at": 2.4
+        },
+        {
+          "text": "Ik ben {thuis}.",
+          "mark": "✓",
+          "en": "I'm **home**: no preposition. The **at** is already inside **thuis**.",
+          "at": 5.0
+        },
+        {
+          "kind": "note",
+          "text": "❌ *Ik ga huis* · ❌ *Ik ga naar thuis*",
+          "at": 8.2
         }
       ]
     },
@@ -154,17 +184,17 @@
         {
           "label": "arriving: *thuiskomen*",
           "nl": "Ik kom om zes uur {thuis}.",
-          "en": "I get home at six."
+          "en": "I get **home** at six."
         },
         {
           "label": "a classic",
           "nl": "Voel je {thuis}!",
-          "en": "Make yourself at home!"
+          "en": "Make yourself at **home**!"
         },
         {
           "label": "the feeling: *een thuis*",
           "nl": "Utrecht is nu mijn {thuis}.",
-          "en": "Utrecht is my home now."
+          "en": "Utrecht is my **home** now."
         }
       ]
     },
@@ -180,7 +210,7 @@
         "naar huis"
       ],
       "answer": "thuis",
-      "en": "I'm staying home today."
+      "en": "I'm staying **home** today."
     },
     {
       "id": "quiz2",
@@ -194,7 +224,7 @@
         "huis"
       ],
       "answer": "naar huis",
-      "en": "After work I cycle home."
+      "en": "After work I cycle **home**."
     },
     {
       "id": "quiz3",
@@ -208,7 +238,7 @@
         "thuis"
       ],
       "answer": "huis",
-      "en": "Their house is very old."
+      "en": "Their **house** is very old."
     },
     {
       "id": "cta",
@@ -237,7 +267,8 @@
       "dur": 5.5,
       "kicker": "Huis or thuis? 🏠",
       "big": "Ik ben {huis}.\n= “I am a house.” 😳",
-      "sub": "Oops. So what do you say? 👇"
+      "sub": "Oops. So what do you say? 👇",
+      "section": "story"
     },
     {
       "id": "chatReel",
@@ -256,7 +287,7 @@
           "dur": 2.4,
           "from": "me",
           "nl": "Ik ben huis.",
-          "en": "I am house.",
+          "en": "I am **a** house. 😳",
           "wrong": true
         },
         {
@@ -269,7 +300,7 @@
           "dur": 3.0,
           "from": "me",
           "nl": "Haha nee! Ik ben {thuis}. 🙈",
-          "en": "Haha no! I'm home.",
+          "en": "Haha no! I'm **home**.",
           "fixes": 1
         },
         {
@@ -282,13 +313,13 @@
           "dur": 3.0,
           "from": "me",
           "nl": "Nee, het regent. Ik blijf {thuis}. ☔",
-          "en": "No, it's raining. I'm staying home."
+          "en": "No, it's raining. I'm staying **home**."
         },
         {
           "dur": 3.4,
           "from": "them",
-          "nl": "Oké, ik ga ook {naar huis}! 🚲",
-          "en": "OK, I'm going home too!"
+          "nl": "Oké, ik ga ook [{naar huis}]! 🚲",
+          "en": "OK, I'm going **home** too!"
         }
       ]
     },
@@ -316,7 +347,7 @@
       "title": "Want the full lesson? 😉",
       "rows": [
         [
-          "*Voel je thuis!* and more",
+          "*Ik kom thuis*, *Voel je thuis!* and more",
           "→ in the full lesson 👇"
         ],
         [
