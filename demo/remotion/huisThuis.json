@@ -258,16 +258,6 @@
       ]
     },
     {
-      "id": "hookReel",
-      "kind": "punch",
-      "cut": "reel",
-      "dur": 5.5,
-      "kicker": "Huis or thuis? 🏠",
-      "big": "Ik ben {huis}.\n= “I am a house.” 😳",
-      "sub": "Oops. So what do you say? 👇",
-      "section": "story"
-    },
-    {
       "id": "chatReel",
       "kind": "chat",
       "cut": "reel",
@@ -697,7 +687,6 @@
       "storyCta"
     ],
     "reel": [
-      "hookReel",
       "chatReel",
       "trick",
       "quizReel",
