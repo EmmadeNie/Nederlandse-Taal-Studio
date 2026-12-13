@@ -1,10 +1,81 @@
 {
-  "_": "huis/thuis Short for Instagram (13 Dec 2026): the house tour from the full lesson, then the trick and two quiz questions from teaser 1. The tour has no voice yet (Emma records it with the full lesson); the trick is her teaser take, raw/huis-thuis/rec_teaser_v2.wav, same cut as clips_teaser.json. Once the lesson is recorded, join both recordings into one wav and add the tour's chunk and beats here.",
+  "_": "huis/thuis Short for Instagram (13 Dec 2026): the house tour from the full lesson, then the trick and two quiz questions from teaser 1. raw/huis-thuis/rec_tourShort.wav = rec_full.wav (see clips.json; the tour is timed the same) padded to 200 s + rec_teaser_v2.wav (the trick, same cut as clips_teaser.json, times +200). Quiz and CTA have no voice.",
+  "tour": {
+    "chunk": [
+      [
+        1.05,
+        21.3
+      ],
+      [
+        25.7,
+        41.05
+      ]
+    ],
+    "gap": 0.8,
+    "lead": 0.2,
+    "tail": 1.2,
+    "beats": [
+      {
+        "at": 1.05
+      },
+      {
+        "at": 13.55,
+        "card": 15.2
+      },
+      {
+        "at": 17.5
+      },
+      {
+        "at": 25.7,
+        "card": 29.56
+      },
+      {
+        "at": 32.35
+      }
+    ]
+  },
   "ruleTeaser": {
-    "chunk": [[14.55, 15.75], [16.6, 17.5], [17.95, 18.82], [19.6, 20.5], [21.3, 22.05], [23.2, 24.2], [24.65, 25.42], [26.3, 27.45]],
+    "chunk": [
+      [
+        214.55,
+        215.75
+      ],
+      [
+        216.6,
+        217.5
+      ],
+      [
+        217.95,
+        218.82
+      ],
+      [
+        219.6,
+        220.5
+      ],
+      [
+        221.3,
+        222.05
+      ],
+      [
+        223.2,
+        224.2
+      ],
+      [
+        224.65,
+        225.42
+      ],
+      [
+        226.3,
+        227.45
+      ]
+    ],
     "gap": 0.25,
     "lead": 0.15,
     "tail": 0.6,
-    "rows": [16.6, 19.6, 23.2]
+    "rows": [
+      216.6,
+      219.6,
+      223.2
+    ]
   }
 }

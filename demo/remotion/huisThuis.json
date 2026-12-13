@@ -21,35 +21,35 @@
       "kicker": "A Dutch house tour 🏠",
       "beats": [
         {
-          "dur": 7.5,
+          "dur": 12.7,
           "shot": "facade",
           "say": "English has one word: *home*. Dutch has three. Come, I'll show you around!",
           "nl": "Dit is een typisch Nederlands {huis}.",
           "en": "This is a typical Dutch **house**."
         },
         {
-          "dur": 6.5,
-          "card": 2.6,
+          "dur": 3.95,
+          "card": 1.65,
           "shot": "door",
           "say": "Knock knock… 🚪",
           "nl": "Is er iemand {thuis}?",
           "en": "Is anyone **home**?"
         },
         {
-          "dur": 5.5,
+          "dur": 4.6,
           "shot": "stairs",
           "say": "Inside: the famous Dutch stairs. So steep! 😅"
         },
         {
-          "dur": 7.0,
-          "card": 3.2,
+          "dur": 6.65,
+          "card": 3.86,
           "shot": "bikes",
           "say": "Five o'clock. The whole street gets on their bikes… 🚲",
           "nl": "Iedereen fietst {naar huis}.",
           "en": "Everyone cycles **home**."
         },
         {
-          "dur": 7.0,
+          "dur": 9.9,
           "shot": "wrap",
           "say": "{huis}, {thuis}, {naar huis}: one English word, three Dutch ones. Let's see how it works! 👇"
         }
@@ -58,7 +58,7 @@
     {
       "id": "huis",
       "kind": "rule",
-      "dur": 7.5,
+      "dur": 10.6,
       "kicker": "1 · The building 🏠",
       "title": "{huis} = a house",
       "step": 1.6,
@@ -66,19 +66,21 @@
         {
           "label": "the building",
           "nl": "Mijn {huis} is klein.",
-          "en": "My **house** is small."
+          "en": "My **house** is small.",
+          "at": 4.9
         },
         {
           "label": "the building",
           "nl": "Ze kopen een {huis}.",
-          "en": "They're buying a **house**."
+          "en": "They're buying a **house**.",
+          "at": 7.75
         }
       ]
     },
     {
       "id": "thuis",
       "kind": "rule",
-      "dur": 10,
+      "dur": 12.4,
       "kicker": "2 · You're there 🛋️",
       "title": "{thuis} = at home",
       "morph": {
@@ -93,19 +95,22 @@
         {
           "label": "being there",
           "nl": "Ik ben {thuis}.",
-          "en": "I'm **home**."
+          "en": "I'm **home**.",
+          "at": 7.4
         },
         {
           "label": "being there",
           "nl": "Ik werk vandaag {thuis}.",
-          "en": "I'm working from **home** today."
+          "en": "I'm working from **home** today.",
+          "at": 9.54
         }
-      ]
+      ],
+      "morphAt": 2.7
     },
     {
       "id": "naarHuis",
       "kind": "rule",
-      "dur": 7.5,
+      "dur": 10.3,
       "kicker": "3 · On your way 🚲",
       "title": "{naar huis} = going home",
       "step": 1.6,
@@ -113,38 +118,40 @@
         {
           "label": "going there",
           "nl": "Ik ga {naar huis}.",
-          "en": "I'm going **home**."
+          "en": "I'm going **home**.",
+          "at": 5.04
         },
         {
           "label": "going there",
           "nl": "Ik fiets {naar huis}.",
-          "en": "I'm cycling **home**."
+          "en": "I'm cycling **home**.",
+          "at": 7.54
         }
       ]
     },
     {
       "id": "prep",
       "kind": "lines",
-      "dur": 11,
+      "dur": 16.95,
       "kicker": "Watch out ⚠️",
       "items": [
         {
           "kind": "say",
           "text": "I'm going **home**: no *to* in English…",
-          "at": 0.3
+          "at": 0.37
         },
         {
           "text": "Ik ga [naar] huis.",
           "mark": "✓",
           "en": "…but Dutch needs **naar**!",
-          "at": 2.4,
+          "at": 5.47,
           "wrong": "Ik ga huis."
         },
         {
           "text": "Ik ben {thuis}.",
           "mark": "✓",
           "en": "I'm **home**: no preposition. The **at** is already inside **thuis**.",
-          "at": 5.0,
+          "at": 9.77,
           "wrong": "Ik ga naar thuis."
         }
       ]
@@ -152,7 +159,7 @@
     {
       "id": "trick",
       "kind": "trick",
-      "dur": 8,
+      "dur": 10.15,
       "kicker": "The trick 💡",
       "q": "Ask yourself:",
       "rows": [
@@ -168,12 +175,17 @@
           "The building?",
           "huis"
         ]
+      ],
+      "rowsAt": [
+        2.43,
+        4.68,
+        7.57
       ]
     },
     {
       "id": "more",
       "kind": "rule",
-      "dur": 10,
+      "dur": 12.05,
       "kicker": "Good to know 💡",
       "title": "Three more with {thuis}",
       "step": 1.8,
@@ -181,24 +193,27 @@
         {
           "label": "arriving: *thuiskomen*",
           "nl": "Ik kom om zes uur {thuis}.",
-          "en": "I get **home** at six."
+          "en": "I get **home** at six.",
+          "at": 3.93
         },
         {
           "label": "a classic",
           "nl": "Voel je {thuis}!",
-          "en": "Make yourself at **home**!"
+          "en": "Make yourself at **home**!",
+          "at": 6.72
         },
         {
           "label": "the feeling: *een thuis*",
           "nl": "Utrecht is nu mijn {thuis}.",
-          "en": "Utrecht is my **home** now."
+          "en": "Utrecht is my **home** now.",
+          "at": 8.1
         }
       ]
     },
     {
       "id": "quiz1",
       "kind": "pick",
-      "dur": 7,
+      "dur": 7.4,
       "reveal": 4.2,
       "nl": "Ik blijf vandaag ___.",
       "options": [
@@ -212,7 +227,7 @@
     {
       "id": "quiz2",
       "kind": "pick",
-      "dur": 7,
+      "dur": 7.7,
       "reveal": 4.2,
       "nl": "Na het werk fiets ik ___.",
       "options": [
@@ -226,7 +241,7 @@
     {
       "id": "quiz3",
       "kind": "pick",
-      "dur": 7,
+      "dur": 7.2,
       "reveal": 4.2,
       "nl": "Hun ___ is heel oud.",
       "options": [
@@ -240,7 +255,7 @@
     {
       "id": "cta",
       "kind": "cta",
-      "dur": 6,
+      "dur": 5.6,
       "title": "Feel at home in Dutch! 💛",
       "rows": [
         [
@@ -1127,36 +1142,44 @@
       "file": "huis-thuis/voice_tourShort.wav",
       "talk": [
         [
-          33.65,
-          34.85
+          0.2,
+          20.45
         ],
         [
-          35.1,
-          36.0
+          21.25,
+          36.6
         ],
         [
-          36.25,
-          37.12
+          37.95,
+          39.15
         ],
         [
-          37.37,
-          38.27
+          39.4,
+          40.3
         ],
         [
-          38.52,
-          39.27
+          40.55,
+          41.42
         ],
         [
-          39.52,
-          40.52
+          41.67,
+          42.57
         ],
         [
-          40.77,
-          41.54
+          42.82,
+          43.57
         ],
         [
-          41.79,
-          42.94
+          43.82,
+          44.82
+        ],
+        [
+          45.07,
+          45.84
+        ],
+        [
+          46.09,
+          47.24
         ]
       ]
     },
@@ -1186,6 +1209,67 @@
         [
           39.35,
           40.5
+        ]
+      ]
+    },
+    "full": {
+      "file": "huis-thuis/voice.wav",
+      "talk": [
+        [
+          0.2,
+          20.45
+        ],
+        [
+          21.25,
+          36.6
+        ],
+        [
+          38.1,
+          47.4
+        ],
+        [
+          48.7,
+          59.8
+        ],
+        [
+          61.1,
+          67.55
+        ],
+        [
+          68.25,
+          70.1
+        ],
+        [
+          71.4,
+          86.45
+        ],
+        [
+          88.35,
+          97.2
+        ],
+        [
+          98.5,
+          106.3
+        ],
+        [
+          108.3,
+          109.75
+        ],
+        [
+          114.35,
+          116.25
+        ],
+        [
+          121.75,
+          123.95
+        ],
+        [
+          129.45,
+          131.15
+        ],
+        [
+          132.85,
+          136.15
         ]
       ]
     }

@@ -298,7 +298,7 @@ function Rule({ s }) {
       <div style={{ ...b, fontSize: z.v ? 76 : 70, fontWeight: 800, letterSpacing: -2.5, lineHeight: 1.1 }}>
         <Text text={s.title} italic />
       </div>
-      {s.morph && <Morph m={s.morph} at={sec(0.6)} />}
+      {s.morph && <Morph m={s.morph} at={sec(s.morphAt ?? 0.6)} />}
       <div style={{ display: "grid", gridTemplateColumns: cols, gap: 18, marginTop: 34 }}>
         {s.rows.map((r, i) => (
           <Row key={i} r={r} at={r.at != null ? sec(r.at) : rowsAt + i * sec(s.step ?? 1.5)} />
