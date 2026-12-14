@@ -1,12 +1,28 @@
 import { useState } from "react";
 import { useI18n } from "../i18n/context";
-import { getItem, topics, words, sentences, exercises } from "../data";
+import { getItem, topics, words, sentences, exercises, videos } from "../data";
 import { LevelBadge } from "../components/Badges";
-import { X } from "../icons";
+import { ArrowDown, ArrowUp, X } from "../icons";
+import { thumbnailUrl, youTubeId } from "../editor/videoCards";
 import { itemLabel } from "./fields";
 import RichEditor from "../editor/RichEditor";
 
-const LISTS = { word: words, sentence: sentences, topic: topics, exercise: exercises };
+const LISTS = { word: words, sentence: sentences, topic: topics, exercise: exercises, video: videos };
+
+/** A pasted YouTube link (any form) or a bare id → the id; anything else stays as typed. */
+const toYouTubeId = (text) => {
+  const v = text.trim();
+  return youTubeId(v) || youTubeId(`https://youtu.be/${v}`) || v;
+};
+
+/** ISO time ↔ the value of <input type="datetime-local"> (local time, minutes). */
+const pad = (n) => String(n).padStart(2, "0");
+const toLocalInput = (iso) => {
+  const d = iso ? new Date(iso) : null;
+  if (!d || Number.isNaN(d.getTime())) return "";
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+};
+const fromLocalInput = (value) => (value ? new Date(value).toISOString() : "");
 
 /**
  * One field of the item editor. onChange(value) updates the draft; onCommit(value)
@@ -98,15 +114,68 @@ export default function FieldInput({ field, value, onChange, onCommit, errors = 
       );
       break;
     }
+    case "youtube": {
+      const id = value || "";
+      control = (
+        <span className="ie-youtube">
+          <input
+            value={id}
+            spellCheck={false}
+            placeholder={t("f.youtubePlaceholder")}
+            onChange={(e) => onChange(toYouTubeId(e.target.value))}
+            onBlur={() => onCommit()}
+          />
+          {/^[\w-]{11}$/.test(id) && <img src={thumbnailUrl(id)} alt="" className="ie-youtube-thumb" />}
+        </span>
+      );
+      break;
+    }
+    case "datetime":
+      control = (
+        <input
+          type="datetime-local"
+          value={toLocalInput(value)}
+          onChange={(e) => onChange(fromLocalInput(e.target.value))}
+          onBlur={() => onCommit()}
+        />
+      );
+      break;
     case "refs": {
       const list = value || [];
+      const move = (i, step) => {
+        const next = [...list];
+        [next[i], next[i + step]] = [next[i + step], next[i]];
+        choose(next);
+      };
       control = (
         <div className="ie-refs" role="group" aria-label={label}>
           {list.length > 0 && (
             <ul>
-              {list.map((id) => (
+              {list.map((id, i) => (
                 <li key={id}>
                   <span>{itemLabel(getItem(id)) || id}</span>
+                  {field.ordered && (
+                    <>
+                      <button
+                        type="button"
+                        className="board-icon-btn"
+                        disabled={i === 0}
+                        aria-label={t("ie.moveUp", { name: itemLabel(getItem(id)) || id })}
+                        onClick={() => move(i, -1)}
+                      >
+                        <ArrowUp />
+                      </button>
+                      <button
+                        type="button"
+                        className="board-icon-btn"
+                        disabled={i === list.length - 1}
+                        aria-label={t("ie.moveDown", { name: itemLabel(getItem(id)) || id })}
+                        onClick={() => move(i, 1)}
+                      >
+                        <ArrowDown />
+                      </button>
+                    </>
+                  )}
                   <button
                     type="button"
                     className="board-icon-btn"
@@ -137,6 +206,7 @@ export default function FieldInput({ field, value, onChange, onCommit, errors = 
     <Wrapper className={`fb-field ie-field ie-${field.kind}`}>
       <span>{label}</span>
       {control}
+      {field.hint && <span className="dim ie-hint">{t(field.hint)}</span>}
       {errors.map((msg, i) => (
         <span key={i} className="ie-error" role="alert">
           {msg}
@@ -235,6 +305,7 @@ export function ItemPicker({ type, exclude = [], onPick, label, filter }) {
                 <span>
                   {itemLabel(item)} {item.en && <span className="dim">· {item.en}</span>}
                 </span>
+                {item.youtubeId && <span className="dim">{t(`video.kind.${item.kind}`)}</span>}
                 {(item.introducedAtLevel || item.level) && <LevelBadge level={item.introducedAtLevel || item.level} />}
               </button>
             </li>

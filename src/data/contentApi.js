@@ -45,6 +45,35 @@ export async function updateItem(item) {
   return row;
 }
 
+/**
+ * Keep videos and topics pointing at each other after an edit (before → after):
+ * - a video that gets a topic is added at the end of that topic's videoIds, and
+ *   leaves the videoIds of a topic it no longer has;
+ * - a video added to a topic's videoIds gets that topic in its topicIds.
+ * A topic's videoIds stays a selection: taking a video off a topic's list does
+ * not take the topic off the video.
+ */
+export async function syncTopicVideoLinks(type, before, after) {
+  const added = (field) => (after[field] || []).filter((id) => !(before[field] || []).includes(id));
+  const removed = (field) => (before[field] || []).filter((id) => !(after[field] || []).includes(id));
+  const byId = (id) => allItems().find((item) => item.id === id);
+  if (type === "video") {
+    for (const topic of added("topicIds").map(byId).filter(Boolean)) {
+      if (!(topic.videoIds || []).includes(after.id)) await updateItem({ ...topic, videoIds: [...(topic.videoIds || []), after.id] });
+    }
+    for (const topic of removed("topicIds").map(byId).filter(Boolean)) {
+      if (!(topic.videoIds || []).includes(after.id)) continue;
+      const rest = topic.videoIds.filter((x) => x !== after.id);
+      await updateItem({ ...topic, videoIds: rest.length ? rest : undefined });
+    }
+  }
+  if (type === "topic") {
+    for (const video of added("videoIds").map(byId).filter(Boolean)) {
+      if (!(video.topicIds || []).includes(after.id)) await updateItem({ ...video, topicIds: [...(video.topicIds || []), after.id] });
+    }
+  }
+}
+
 /** Delete an item and take it out of whatever refers to it (sets do that in the database). */
 export async function deleteItem(id) {
   check(await supabase.from("content_items").delete().eq("id", id));
@@ -53,7 +82,7 @@ export async function deleteItem(id) {
 }
 
 // Fields of other items that refer to an item by id.
-const REF_FIELDS = ["wordIds", "focusWordIds", "relatedWordIds", "exampleSentenceIds"];
+const REF_FIELDS = ["wordIds", "focusWordIds", "relatedWordIds", "exampleSentenceIds", "videoIds", "topicIds"];
 
 async function removeItemReferences(id) {
   for (const item of allItems()) {

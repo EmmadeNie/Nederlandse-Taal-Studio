@@ -12,7 +12,7 @@ import { LIBRARY_TAB_IDS } from "./components/libraryTabs";
 import FeedbackOverview from "./feedback/FeedbackOverview";
 import FeedbackDialog from "./feedback/FeedbackDialog";
 import { useAllFeedback } from "./feedback/useFeedback";
-import { getStats } from "./data";
+import { getStats, videos } from "./data";
 import { navigate, useRoute } from "./hooks/useRoute";
 import { PATHS } from "./routes";
 import { ICONS, Lightbulb, List } from "./icons";
@@ -182,6 +182,7 @@ function Studio() {
     sentences: stats.totalSentences,
     topics: stats.totalTopics,
     exercises: stats.totalExercises,
+    videos: videos.length,
   };
   const badges = {
     feedback: allFeedback.length || undefined,

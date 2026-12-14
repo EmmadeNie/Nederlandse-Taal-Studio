@@ -1,7 +1,8 @@
 /**
  * The fields of each content type in the editor, in display order.
  *
- * kind: text | textarea | markdown | select | multi | number | refs | topic | json
+ * kind: text | textarea | markdown | select | multi | number | refs | topic | json | youtube | datetime
+ * (refs with `ordered`: the order counts, with buttons to move an item up/down)
  * path: where the value lives in the item ("conjugation.present.ik")
  * label: i18n key; options: allowed values (select/multi);
  * optionLabel: (t, value) => text; when: (item) => shown?; group: heading above it.
@@ -10,6 +11,7 @@ import { LEVELS, PARTS_OF_SPEECH, REVIEW_STATUSES, SENTENCE_TYPES, TENSES, WORD_
 import { GRAMMAR_TAGS, TAGS, THEMES } from "../data/index.js";
 import { EXERCISE_TYPES } from "../data/validate.js";
 import { DEFAULT_TOPIC_CATEGORY, TOPIC_CATEGORIES } from "../data/topicCategory.js";
+import { VIDEO_KINDS, VIDEO_LANGS } from "../data/videos.js";
 
 const slugText = (t, v) => v.replace(/-/g, " ");
 const isNoun = (item) => item.partOfSpeech === "noun";
@@ -95,8 +97,20 @@ export const FIELDS = {
     { path: "explanationEn", label: "f.explanationEn", kind: "rich" },
     { path: "relatedWordIds", label: "f.relatedWordIds", kind: "refs", refType: "word", group: "f.links" },
     { path: "exampleSentenceIds", label: "f.exampleSentenceIds", kind: "refs", refType: "sentence" },
+    // Which of its videos the topic shows, in this order (the Video's tab has all of them).
+    { path: "videoIds", label: "f.videoIds", kind: "refs", refType: "video", ordered: true },
     { ...review[0], group: "f.review" },
     { path: "reviewNotes", label: "f.reviewNotes", kind: "textarea" },
+  ],
+  video: [
+    { path: "youtubeId", label: "f.youtube", kind: "youtube" },
+    { path: "kind", label: "f.videoKind", kind: "select", options: VIDEO_KINDS, default: "short", optionLabel: (t, v) => t(`video.kind.${v}`) },
+    { path: "lang", label: "f.videoLang", kind: "select", options: VIDEO_LANGS, default: "en", optionLabel: (t, v) => t(`video.lang.${v}`) },
+    { path: "title", label: "f.title", kind: "text" },
+    { path: "titleEn", label: "f.titleEn", kind: "text" },
+    { path: "topicIds", label: "f.topics", kind: "refs", refType: "topic" },
+    { ...level("level"), hint: "f.videoLevelHint" },
+    { path: "publishedAt", label: "f.publishedAt", kind: "datetime", hint: "f.publishedAtHint" },
   ],
   exercise: [
     { path: "title", label: "f.title", kind: "text" },
@@ -114,6 +128,7 @@ export function newItem(type, extra = {}) {
     sentence: { nl: "", en: "", introducedAtLevel: "A0", themes: [], grammarTags: [], wordIds: [], focusWordIds: [], reviewStatus: "human-verified" },
     topic: { title: "", category: DEFAULT_TOPIC_CATEGORY, introducedAtLevel: "A0", summary: "", explanation: "", grammarTags: [], themes: [], docLinks: [], reviewStatus: "human-verified" },
     exercise: { title: "", type: "fill-in", level: "A0", query: { maxLevel: "A0", limit: 10 } },
+    video: { youtubeId: "", kind: "short", title: "", topicIds: [] },
   }[type];
   return { id: "", ...base, ...extra };
 }

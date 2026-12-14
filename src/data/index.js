@@ -12,9 +12,11 @@ export const words = [];
 export const sentences = [];
 export const topics = [];
 export const exercises = [];
+/** YouTube videos (type "video"), see src/data/videos.js. */
+export const videos = [];
 export const sets = [];
 
-const BY_TYPE = { word: words, sentence: sentences, topic: topics, exercise: exercises };
+const BY_TYPE = { word: words, sentence: sentences, topic: topics, exercise: exercises, video: videos };
 
 /** Replace all content: rows from content_items and sets. */
 export function setContent(itemRows, setRows) {
@@ -60,7 +62,7 @@ export const subscribeContent = (fn) => {
 };
 export const getContentVersion = () => version;
 
-export const allItems = () => [...words, ...sentences, ...topics, ...exercises];
+export const allItems = () => [...words, ...sentences, ...topics, ...exercises, ...videos];
 export const getItem = (id) => allItems().find((item) => item.id === id) || null;
 export const typeOfId = (id) => id.split(".")[0];
 

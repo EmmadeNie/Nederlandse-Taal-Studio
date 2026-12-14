@@ -9,12 +9,13 @@ import { LEVELS, PARTS_OF_SPEECH, REVIEW_STATUSES, SENTENCE_TYPES, TENSES, WORD_
 import { GRAMMAR_TAGS, MARK_KINDS, TAGS, THEMES } from "./index.js";
 import { PERFECT_FIELDS, hasNoPerfect } from "./verbForms.js";
 import { TOPIC_CATEGORIES } from "./topicCategory.js";
+import { VIDEO_KINDS, VIDEO_LANGS, YOUTUBE_ID } from "./videos.js";
 import { CLAUSES, PART_ROLES, PERSONS, PRONOUN_TYPES, VERB_ROLES, locateParts } from "./sentenceParts.js";
 
 /** Allowed value of a vocabulary (theme, tag, grammar tag): lower case, digits, single hyphens. */
 export const VOCAB_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
-export const ID_PATTERN = /^(word|sentence|topic|exercise)\.[a-z0-9][a-z0-9._-]*$/;
+export const ID_PATTERN = /^(word|sentence|topic|exercise|video)\.[a-z0-9][a-z0-9._-]*$/;
 export const SET_ID_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 export const EXERCISE_TYPES = ["flashcards", "fill-in", "translate", "multiple-choice"];
 
@@ -38,7 +39,7 @@ export function validateItem(type, item, ctx, { isNew = false } = {}) {
     else if (ctx.has(item.id)) add("id", "duplicateId", { id: item.id });
   }
 
-  if (type !== "exercise") oneOf("reviewStatus", item.reviewStatus, REVIEW_STATUSES);
+  if (type !== "exercise" && type !== "video") oneOf("reviewStatus", item.reviewStatus, REVIEW_STATUSES);
 
   if (type === "word") {
     ["nl", "en", "partOfSpeech", "introducedAtLevel"].forEach(required);
@@ -95,6 +96,17 @@ export function validateItem(type, item, ctx, { isNew = false } = {}) {
     allOf("grammarTags", item.grammarTags, GRAMMAR_TAGS);
     refs("relatedWordIds", item.relatedWordIds, "word");
     refs("exampleSentenceIds", item.exampleSentenceIds, "sentence");
+    refs("videoIds", item.videoIds, "video");
+  }
+
+  if (type === "video") {
+    ["youtubeId", "kind", "title"].forEach(required);
+    if (!blank(item.youtubeId) && !YOUTUBE_ID.test(item.youtubeId)) add("youtubeId", "youtubeId");
+    oneOf("kind", item.kind, VIDEO_KINDS);
+    oneOf("lang", item.lang, VIDEO_LANGS);
+    oneOf("level", item.level, LEVELS);
+    refs("topicIds", item.topicIds, "topic");
+    if (!blank(item.publishedAt) && Number.isNaN(Date.parse(item.publishedAt))) add("publishedAt", "date");
   }
 
   if (type === "exercise") {
