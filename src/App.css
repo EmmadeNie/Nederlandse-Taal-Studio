@@ -1441,6 +1441,29 @@ svg[class^="ph"], button svg, h4 svg, .board-meta-item svg {
   font-size: 0.82rem;
 }
 
+/* A chosen video: its kind in front of its title (Short / Teaser / Les). */
+.ie-ref-kind {
+  flex: none;
+  margin-right: 0.25rem;
+  padding: 0 0.4rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.6;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.ie-ref-kind.is-teaser {
+  background: rgba(217, 119, 6, 0.16);
+  color: #d97706;
+}
+
+.ie-ref-kind.is-lesson {
+  background: rgba(22, 163, 74, 0.16);
+  color: #16a34a;
+}
+
 .ie-picker {
   position: relative;
 }
