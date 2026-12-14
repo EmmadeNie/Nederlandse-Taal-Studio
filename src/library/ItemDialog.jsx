@@ -20,7 +20,8 @@ const EN_TEXT = { title: "titleEn", summary: "summaryEn", short: "shortEn", expl
  * saves as you go, like the lesson window; a new one is created with
  * "Aanmaken" once it is valid and then saves as you go too.
  */
-export default function ItemDialog({ item: initial, type: newType, onClose }) {
+/** `focusField`: the path of a field to scroll to when the dialog opens ("videoIds" from a lesson's Video's tab). */
+export default function ItemDialog({ item: initial, type: newType, onClose, focusField }) {
   const { t, lang } = useI18n();
   const type = initial.id ? typeOfId(initial.id) : newType;
   const [isNew, setIsNew] = useState(!initial.id);
@@ -34,6 +35,10 @@ export default function ItemDialog({ item: initial, type: newType, onClose }) {
   const [usage, setUsage] = useState(null);
   const [error, setError] = useState(null);
   const autosave = useAutosave();
+  const focusRef = useRef(null);
+  useEffect(() => {
+    focusRef.current?.scrollIntoView({ block: "center" });
+  }, []);
 
   const message = (p) => t(p.key, p.vars);
   const fieldErrors = (path) => problems.filter((p) => p.field === path).map(message);
@@ -151,7 +156,7 @@ export default function ItemDialog({ item: initial, type: newType, onClose }) {
         )}
 
         {fields.map((field) => (
-          <div key={field.path} className="ie-row">
+          <div key={field.path} className="ie-row" ref={field.path === focusField ? focusRef : undefined}>
             {field.group && <h4 className="ie-group">{t(field.group)}</h4>}
             <FieldInput
               field={field}

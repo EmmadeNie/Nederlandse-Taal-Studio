@@ -30,7 +30,11 @@ import { BoardFilters, CardBody, Chips, Dialog, MetaItem } from "./shared";
 import { CheckSquare, Eye, ICONS } from "../icons";
 import { LEVELS, matchesFilter } from "./util";
 import { hasEnglishLesson } from "./LessonExplanation";
-import LessonContent from "./LessonContent";
+import LessonContent, { Tabs } from "./LessonContent";
+import { wordsForLists } from "./wordLists";
+import { sentencesForLists } from "./sentenceLists";
+import { LessonVideos } from "../videos/VideoThumbs";
+import { useTopicsVideos } from "../videos/util";
 import { PlanLocked, usePlan } from "../auth/plan";
 
 /**
@@ -403,6 +407,7 @@ function LessonDialog({ lesson, lessons, lanes, canEdit, isStudent, onClose, onS
     verb_ids: lesson.verb_ids || [],
   });
   const [preview, setPreview] = useState(!canEdit);
+  const topicVideos = useTopicsVideos(form.topic_ids); // the Video's tab while editing
   // The switch top right (visible above the open lesson) sets the language; editing in EN edits the English fields.
   const { lang } = useI18n();
   // Docent: see the lesson exactly as a student does (no editors, no staff info).
@@ -585,110 +590,161 @@ function LessonDialog({ lesson, lessons, lanes, canEdit, isStudent, onClose, onS
           />
         </InternalLinkContext.Provider>
       ) : (
-        <>
-          <div className="lp-section">
-            <h4>
-              {t(editEn ? "lp.explanationEn" : "lp.explanation")}{" "}
-              <button type="button" className="fb-link" onClick={() => setPreview((p) => !p)}>
-                {preview ? t("lp.edit") : t("lp.preview")}
-              </button>
-            </h4>
-            {preview ? (
-              form[explanationKey].trim() ? (
-                <InternalLinkContext.Provider value={followLink}>
-                  <Markdown className="lp-explanation">{form[explanationKey]}</Markdown>
-                </InternalLinkContext.Provider>
-              ) : (
-                <p className="dim lp-empty">{t("lp.noExplanation")}</p>
-              )
-            ) : (
-              <RichEditor
-                key={explanationKey}
-                value={form[explanationKey]}
-                onChange={set(explanationKey)}
-                onBlur={saveText}
-                lessons={lessons}
-                excludeLessonId={lesson.id}
-                label={t(editEn ? "lp.explanationEn" : "lp.explanation")}
-              />
-            )}
-          </div>
-
-          <div className="lp-section">
-            <h4>{t("lg.title")}</h4>
-            <GrammarPicker value={form.topic_ids} onChange={choose("topic_ids")} />
-            <GrammarView ids={form.topic_ids} />
-          </div>
-
-          <div className="lp-section">
-            <ListHeading lesson={lesson} practiseOnly part="verbs">{t("lv.title")}</ListHeading>
-            <VerbsPicker value={form.verb_ids} onChange={choose("verb_ids")} />
-            <VerbsView ids={form.verb_ids} />
-          </div>
-
-          <div className="lp-section">
-            <ListHeading lesson={lesson} practiseOnly part="words">{t("wl.title")}</ListHeading>
-            <ListsEditor
-              value={form.word_list}
-              onChange={choose("word_list")}
-              Editor={WordListEditor}
-              has={hasWordList}
-              addLabel="wl.add"
-              removeLabel="wl.remove"
-            />
-            <WordListsView value={form.word_list} />
-          </div>
-
-          <div className="lp-section">
-            <ListHeading lesson={lesson} practiseOnly part="sentences">{t("sl.title")}</ListHeading>
-            <ListsEditor
-              value={form.sentence_list}
-              onChange={choose("sentence_list")}
-              Editor={SentenceListEditor}
-              has={hasSentenceList}
-              addLabel="sl.add"
-              removeLabel="sl.remove"
-            />
-            <SentenceListsView value={form.sentence_list} />
-          </div>
-
-          <div className="lp-section">
-            <h4>{t("files.title")}</h4>
-            <LessonFiles
-              lessonId={lesson.id}
-              attachments={lesson.attachments}
-              canEdit
-              onChange={(attachments) => onSaved({ ...lesson, attachments })}
-            />
-          </div>
-        </>
-      )}
-
-      {editing && (
-        <div className="lp-section">
-          <h4>{t("lp.plan")}</h4>
-          {allStudents.length ? (
-            <div className="lp-row">
-              <select value={planFor} onChange={(e) => setPlanFor(e.target.value)} aria-label={t("lp.student")}>
-                <option value="">{t("lp.chooseStudent")}</option>
-                {allStudents.map((s) => (
-                  <option key={s.id} value={s.id} disabled={planned.has(s.id)}>
-                    {s.display_name || s.email}
-                    {planned.has(s.id) ? t("lp.alreadyOn") : ""}
-                  </option>
-                ))}
-              </select>
-              <button type="button" className="fb-btn-secondary" onClick={plan} disabled={!planFor}>
-                {t("lp.planButton")}
-              </button>
-            </div>
-          ) : (
-            <p className="dim lp-empty">
-              {t("lp.noStudents")}
-            </p>
-          )}
-          {message && <div className="note-ok">{message}</div>}
-        </div>
+        <Tabs
+          label={t("lc.tabsLabel")}
+          tabs={[
+            {
+              key: "uitleg",
+              label: t(editEn ? "lp.explanationEn" : "lp.explanation"),
+              body: () => (
+                <div className="lp-section">
+                  <h4>
+                    {t(editEn ? "lp.explanationEn" : "lp.explanation")}{" "}
+                    <button type="button" className="fb-link" onClick={() => setPreview((p) => !p)}>
+                      {preview ? t("lp.edit") : t("lp.preview")}
+                    </button>
+                  </h4>
+                  {preview ? (
+                    form[explanationKey].trim() ? (
+                      <InternalLinkContext.Provider value={followLink}>
+                        <Markdown className="lp-explanation">{form[explanationKey]}</Markdown>
+                      </InternalLinkContext.Provider>
+                    ) : (
+                      <p className="dim lp-empty">{t("lp.noExplanation")}</p>
+                    )
+                  ) : (
+                    <RichEditor
+                      key={explanationKey}
+                      value={form[explanationKey]}
+                      onChange={set(explanationKey)}
+                      onBlur={saveText}
+                      lessons={lessons}
+                      excludeLessonId={lesson.id}
+                      label={t(editEn ? "lp.explanationEn" : "lp.explanation")}
+                    />
+                  )}
+                </div>
+              ),
+            },
+            {
+              key: "grammar",
+              label: t("lc.tabGrammar"),
+              count: form.topic_ids.length,
+              body: () => (
+                <div className="lp-section">
+                  <h4>{t("lg.title")}</h4>
+                  <GrammarPicker value={form.topic_ids} onChange={choose("topic_ids")} />
+                  <GrammarView ids={form.topic_ids} />
+                </div>
+              ),
+            },
+            form.topic_ids.length > 0 && {
+              key: "videos",
+              label: t("videos.onTopic"),
+              count: topicVideos.length,
+              body: () => (
+                <div className="lp-section">
+                  <LessonVideos list={topicVideos} topicIds={form.topic_ids} />
+                </div>
+              ),
+            },
+            {
+              key: "verbs",
+              label: t("lv.title"),
+              count: form.verb_ids.length,
+              body: () => (
+                <div className="lp-section">
+                  <ListHeading lesson={lesson} practiseOnly part="verbs">{t("lv.title")}</ListHeading>
+                  <VerbsPicker value={form.verb_ids} onChange={choose("verb_ids")} />
+                  <VerbsView ids={form.verb_ids} />
+                </div>
+              ),
+            },
+            {
+              key: "words",
+              label: t("lc.tabWords"),
+              count: wordsForLists(form.word_list).length,
+              body: () => (
+                <div className="lp-section">
+                  <ListHeading lesson={lesson} practiseOnly part="words">{t("wl.title")}</ListHeading>
+                  <ListsEditor
+                    value={form.word_list}
+                    onChange={choose("word_list")}
+                    Editor={WordListEditor}
+                    has={hasWordList}
+                    addLabel="wl.add"
+                    removeLabel="wl.remove"
+                  />
+                  <WordListsView value={form.word_list} />
+                </div>
+              ),
+            },
+            {
+              key: "sentences",
+              label: t("sl.title"),
+              count: sentencesForLists(form.sentence_list).length,
+              body: () => (
+                <div className="lp-section">
+                  <ListHeading lesson={lesson} practiseOnly part="sentences">{t("sl.title")}</ListHeading>
+                  <ListsEditor
+                    value={form.sentence_list}
+                    onChange={choose("sentence_list")}
+                    Editor={SentenceListEditor}
+                    has={hasSentenceList}
+                    addLabel="sl.add"
+                    removeLabel="sl.remove"
+                  />
+                  <SentenceListsView value={form.sentence_list} />
+                </div>
+              ),
+            },
+            {
+              key: "files",
+              label: t("files.title"),
+              count: (lesson.attachments || []).length,
+              body: () => (
+                <div className="lp-section">
+                  <h4>{t("files.title")}</h4>
+                  <LessonFiles
+                    lessonId={lesson.id}
+                    attachments={lesson.attachments}
+                    canEdit
+                    onChange={(attachments) => onSaved({ ...lesson, attachments })}
+                  />
+                </div>
+              ),
+            },
+            {
+              key: "plan",
+              label: t("lc.tabPlan"),
+              count: (students || []).length,
+              body: () => (
+                <div className="lp-section">
+                  <h4>{t("lp.plan")}</h4>
+                  {allStudents.length ? (
+                    <div className="lp-row">
+                      <select value={planFor} onChange={(e) => setPlanFor(e.target.value)} aria-label={t("lp.student")}>
+                        <option value="">{t("lp.chooseStudent")}</option>
+                        {allStudents.map((s) => (
+                          <option key={s.id} value={s.id} disabled={planned.has(s.id)}>
+                            {s.display_name || s.email}
+                            {planned.has(s.id) ? t("lp.alreadyOn") : ""}
+                          </option>
+                        ))}
+                      </select>
+                      <button type="button" className="fb-btn-secondary" onClick={plan} disabled={!planFor}>
+                        {t("lp.planButton")}
+                      </button>
+                    </div>
+                  ) : (
+                    <p className="dim lp-empty">{t("lp.noStudents")}</p>
+                  )}
+                  {message && <div className="note-ok">{message}</div>}
+                </div>
+              ),
+            },
+          ].filter(Boolean)}
+        />
       )}
 
       {error && <div className="auth-error">{error}</div>}

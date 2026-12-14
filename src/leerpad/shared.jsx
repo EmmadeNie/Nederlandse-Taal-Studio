@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { LevelBadge, Tag } from "../components/Badges";
 
 import { LEVELS } from "./util";
@@ -56,14 +56,26 @@ export function CardBody({ title, altTitle, level, labelIds, categories, kind, m
   );
 }
 
+// Open dialogs, newest last: Escape closes only the top one (a topic opened from a lesson).
+const openDialogs = [];
+
 /** Modal dialog in the same style as the feedback dialog. */
 export function Dialog({ title, onClose, children, wide }) {
   const { t } = useI18n();
+  const closeRef = useRef(onClose);
   useEffect(() => {
-    const onKey = (e) => e.key === "Escape" && onClose();
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    closeRef.current = onClose;
   }, [onClose]);
+  useEffect(() => {
+    const me = {};
+    openDialogs.push(me);
+    const onKey = (e) => e.key === "Escape" && openDialogs.at(-1) === me && closeRef.current();
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      openDialogs.splice(openDialogs.indexOf(me), 1);
+    };
+  }, []);
   return (
     <div className="fb-overlay" onClick={onClose}>
       <div

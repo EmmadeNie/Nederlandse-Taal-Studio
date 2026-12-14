@@ -8,7 +8,8 @@ import { newItem } from "./fields";
 const useIsDocent = () => useAuth().role === "docent";
 
 /** "Bewerken" on a library card (docent only). */
-export function EditItemButton({ item }) {
+/** `label`: shown next to the pencil; `focusField`: the field the dialog scrolls to. */
+export function EditItemButton({ item, label, focusField }) {
   const { t } = useI18n();
   const isDocent = useIsDocent();
   const [open, setOpen] = useState(false);
@@ -17,17 +18,18 @@ export function EditItemButton({ item }) {
     <>
       <button
         type="button"
-        className="board-icon-btn ie-edit"
+        className={label ? "fb-link ie-edit-label" : "board-icon-btn ie-edit"}
         title={t("ie.edit")}
-        aria-label={t("ie.editAria", { id: item.id })}
+        aria-label={label ? undefined : t("ie.editAria", { id: item.id })}
         onClick={(e) => {
           e.stopPropagation();
           setOpen(true);
         }}
       >
-        <PencilSimple />
+        <PencilSimple aria-hidden="true" />
+        {label}
       </button>
-      {open && <ItemDialog item={item} onClose={() => setOpen(false)} />}
+      {open && <ItemDialog item={item} focusField={focusField} onClose={() => setOpen(false)} />}
     </>
   );
 }

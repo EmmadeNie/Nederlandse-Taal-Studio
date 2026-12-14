@@ -142,6 +142,19 @@
 }
 
 /* A lesson's Video's tab: thumbnails that wrap */
+.lesson-videos-edit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.ie-edit-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
 .lesson-videos {
   display: flex;
   flex-wrap: wrap;
