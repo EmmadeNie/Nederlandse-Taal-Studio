@@ -273,6 +273,16 @@ const LESSON_VIDEOS = {
       chapters: ["0:00 Intro", "0:24 The stem", "1:12 The ending", "1:39 Stem ending in -t", "1:54 Jij after the verb", "2:17 Summary", "2:29 Quiz"],
     },
   },
+  "huis-en-thuis": {
+    en: {
+      id: "gfF97z6taMw",
+      name: "Huis or thuis? Dutch has two words for home (A1)",
+      description: "Dutch has two words for home: huis (the building), thuis (at home) and naar huis (going home). A Dutch house tour, when Dutch needs naar, a trick to choose, and a quiz.",
+      uploadDate: "2026-12-13T10:58:30-08:00",
+      seconds: 136,
+      chapters: ["0:00 A Dutch house tour", "0:38 huis = a house", "0:48 thuis = at home", "0:56 naar huis = going home", "1:06 Watch out: naar", "1:23 The trick", "1:33 Good to know", "1:47 Quiz"],
+    },
+  },
   "scheidbare-werkwoorden": {
     en: {
       id: "pLESqV-gUz0",
