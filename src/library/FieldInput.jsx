@@ -153,6 +153,13 @@ export default function FieldInput({ field, value, onChange, onCommit, errors = 
             <ul>
               {list.map((id, i) => (
                 <li key={id}>
+                  {/* A video says what it is: Short, Teaser or Les (and NL for a Dutch one). */}
+                  {getItem(id)?.youtubeId && (
+                    <span className={`ie-ref-kind is-${getItem(id).kind}`}>
+                      {t(`video.kind.${getItem(id).kind}`)}
+                      {getItem(id).lang === "nl" && " · NL"}
+                    </span>
+                  )}
                   <span>{itemLabel(getItem(id)) || id}</span>
                   {field.ordered && (
                     <>
