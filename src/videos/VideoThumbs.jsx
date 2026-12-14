@@ -1,10 +1,9 @@
 import { useState } from "react";
 import { useI18n } from "../i18n/context";
-import { getItem } from "../data";
-import { isPublished, isUpright, topicVideos, videoThumb, videoTitle } from "../data/videos";
-import { Clock } from "../icons";
+import { isPublished, isUpright, videoThumb, videoTitle } from "../data/videos";
+import { Clock, Play } from "../icons";
 import VideoPlayer from "./VideoPlayer";
-import { scheduledLabel, useSeesScheduled } from "./util";
+import { scheduledLabel, useTopicsVideos } from "./util";
 import "./videos.css";
 
 /** One thumbnail: upright for Shorts and teasers, 16:9 for lessons. */
@@ -42,25 +41,42 @@ export function VideoThumb({ video, onPlay, children }) {
 }
 
 /**
- * The videos of a grammar topic (its `videoIds`, in order), as a row of
- * thumbnails. A click opens the player; next/previous go through this row.
+ * "▶ 4 video's" on a topic card: opens the player on the topic's videos
+ * (its `videoIds`, in order), so the explanation itself stays text only.
  */
-export default function TopicVideos({ topic }) {
+export function TopicVideoButton({ topic }) {
   const { t } = useI18n();
-  const all = useSeesScheduled();
-  const [playing, setPlaying] = useState(null);
-  const list = topicVideos(topic, getItem, { all });
+  const [open, setOpen] = useState(false);
+  const list = useTopicsVideos([topic.id]);
   if (!list.length) return null;
   return (
-    // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- keeps clicks in the row from folding the topic card
-    <div className="topic-videos" onClick={(e) => e.stopPropagation()}>
-      <h4 className="topic-videos-title">{t("videos.onTopic")}</h4>
-      <div className="vt-row">
+    <>
+      <button
+        type="button"
+        className="topic-video-button"
+        onClick={(e) => {
+          e.stopPropagation(); // the topic card folds on a click
+          setOpen(true);
+        }}
+      >
+        <Play weight="fill" aria-hidden="true" /> {list.length === 1 ? t("videos.one") : t("videos.count", { n: list.length })}
+      </button>
+      {open && <VideoPlayer list={list} start={0} from="topic" onClose={() => setOpen(false)} />}
+    </>
+  );
+}
+
+/** The Video's tab of a lesson: the videos of its grammar topics as thumbnails. */
+export function LessonVideos({ list }) {
+  const [playing, setPlaying] = useState(null);
+  return (
+    <>
+      <div className="vt-grid lesson-videos">
         {list.map((video, i) => (
           <VideoThumb key={video.id} video={video} onPlay={() => setPlaying(i)} />
         ))}
       </div>
-      {playing !== null && <VideoPlayer list={list} start={playing} from="topic" onClose={() => setPlaying(null)} />}
-    </div>
+      {playing !== null && <VideoPlayer list={list} start={playing} from="lesson" onClose={() => setPlaying(null)} />}
+    </>
   );
 }
