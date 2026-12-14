@@ -144,8 +144,8 @@ function PanelHead({ text, tools }) {
   );
 }
 
-/** Tabs (one panel at a time); arrow keys move between them. One tab needs no tab bar. */
-function Tabs({ tabs, label, onSelect }) {
+/** Tabs (one panel at a time); arrow keys move between them. One tab needs no tab bar. Also the lesson editor's. */
+export function Tabs({ tabs, label, onSelect }) {
   const [current, setCurrent] = useState(tabs[0]?.key);
   const choose = (key) => {
     if (key === current) return;

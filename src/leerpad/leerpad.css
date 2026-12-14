@@ -1751,6 +1751,7 @@ span.step-important {
 /* Tabs in a lesson: one part at a time (Uitleg, Werkwoorden, Woorden, …). */
 .lc-tabs {
   display: flex;
+  flex: none; /* in the lesson editor it sits straight in the dialog's column, which would squash it */
   gap: 0.15rem;
   border-bottom: 1px solid var(--border);
   overflow-x: auto;

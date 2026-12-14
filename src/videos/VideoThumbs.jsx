@@ -1,5 +1,8 @@
 import { useState } from "react";
 import { useI18n } from "../i18n/context";
+import { getItem } from "../data";
+import { topicText } from "../components/topicLang";
+import { EditItemButton } from "../library/ItemEditing";
 import { isPublished, isUpright, videoThumb, videoTitle } from "../data/videos";
 import { Clock, Play } from "../icons";
 import VideoPlayer from "./VideoPlayer";
@@ -67,10 +70,25 @@ export function TopicVideoButton({ topic }) {
 }
 
 /** The Video's tab of a lesson: the videos of its grammar topics as thumbnails. */
-export function LessonVideos({ list }) {
+export function LessonVideos({ list, topicIds = [] }) {
+  const { t, lang } = useI18n();
   const [playing, setPlaying] = useState(null);
+  const topics = topicIds.map(getItem).filter(Boolean);
   return (
     <>
+      {/* Docent: change a topic's videos (which, in what order) right from the lesson. */}
+      {topics.length > 0 && (
+        <div className="lesson-videos-edit">
+          {topics.map((topic) => (
+            <EditItemButton
+              key={topic.id}
+              item={topic}
+              focusField="videoIds"
+              label={topics.length > 1 ? t("videos.editOf", { topic: topicText(topic, lang).title }) : t("videos.edit")}
+            />
+          ))}
+        </div>
+      )}
       <div className="vt-grid lesson-videos">
         {list.map((video, i) => (
           <VideoThumb key={video.id} video={video} onPlay={() => setPlaying(i)} />
