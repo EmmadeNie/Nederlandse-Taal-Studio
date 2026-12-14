@@ -161,14 +161,33 @@
   gap: 14px 12px;
 }
 
-@media (max-width: 640px) {
-  /* three Shorts per row */
-  .lesson-videos .vt {
-    --vt-h: calc((100vw - 104px) / 3 * 16 / 9);
+/* Phone: three Shorts side by side and a lesson the full width of the tab, sized from
+   the tab itself (not the screen), so nothing sticks out. */
+@media (max-width: 700px) {
+  .lesson-videos {
+    gap: 14px 10px;
+  }
+
+  .lesson-videos .vt.is-upright {
+    width: calc((100% - 20px) / 3);
+  }
+
+  .lesson-videos .vt-title {
+    font-size: 0.78rem;
+  }
+
+  .lesson-videos .vt.is-upright .vt-thumb {
+    height: auto;
+    aspect-ratio: 9 / 16;
   }
 
   .lesson-videos .vt.is-wide {
-    --vt-h: calc((100vw - 64px) * 9 / 16);
+    width: 100%;
+  }
+
+  .lesson-videos .vt.is-wide .vt-thumb {
+    height: auto;
+    aspect-ratio: 16 / 9;
   }
 }
 
