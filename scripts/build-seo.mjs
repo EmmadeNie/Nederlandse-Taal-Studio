@@ -17,6 +17,12 @@
  *
  * The topics come from the public_topics() function in Supabase (anon key, the
  * same env vars as the app). SEO_TOPICS_JSON=<file> uses a saved list instead.
+ * The videos of the app's video library (content items of type video, already
+ * published) come from public_videos() (SEO_VIDEOS_JSON=<file> instead): a
+ * topic's page embeds its lesson video and links its Shorts. A lesson video
+ * only gets its own watch page (for Google's video results) with an entry in
+ * LESSON_VIDEOS, which has what YouTube knows and the app doesn't: upload date,
+ * length, chapters.
  * Without either, only robots.txt and the sitemap of the home page are written:
  * the build never fails over SEO.
  */
@@ -50,24 +56,39 @@ const hosted = SUPABASE_URL && SUPABASE_KEY && !SUPABASE_URL.includes("127.0.0.1
 
 async function loadTopics() {
   if (process.env.SEO_TOPICS_JSON) return JSON.parse(readFileSync(process.env.SEO_TOPICS_JSON, "utf8"));
-  const url = SUPABASE_URL;
-  const key = SUPABASE_KEY;
   if (!hosted) {
     console.warn("build-seo: no hosted Supabase in the env; skipping the grammar pages.");
     return [];
   }
   try {
-    const res = await fetch(`${url}/rest/v1/rpc/public_topics`, {
-      method: "POST",
-      headers: { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: "{}",
-    });
-    if (!res.ok) throw new Error(`${res.status} ${await res.text()}`);
-    return await res.json();
+    return await rpc("public_topics");
   } catch (e) {
     console.warn(`build-seo: could not load the topics (${e.message}); skipping the grammar pages.`);
     return [];
   }
+}
+
+/** The app's published videos ({ id, youtube_id, kind, level, title, title_en, topic_slugs }). */
+async function loadVideos() {
+  if (process.env.SEO_VIDEOS_JSON) return JSON.parse(readFileSync(process.env.SEO_VIDEOS_JSON, "utf8"));
+  if (!hosted) return [];
+  try {
+    return await rpc("public_videos");
+  } catch (e) {
+    console.warn(`build-seo: could not load the videos (${e.message}); topic pages without the app's videos.`);
+    return [];
+  }
+}
+
+/** Call a public (anon) function in Supabase. */
+async function rpc(name) {
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${name}`, {
+    method: "POST",
+    headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}`, "Content-Type": "application/json" },
+    body: "{}",
+  });
+  if (!res.ok) throw new Error(`${res.status} ${await res.text()}`);
+  return await res.json();
 }
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -146,6 +167,10 @@ form.contact button{justify-self:start;border:0;cursor:pointer;font:inherit}
 .yt .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:2.6rem;color:#fff;background:rgba(0,0,0,.25);text-shadow:0 4px 20px rgba(0,0,0,.6)}
 a.yt:hover .play{background:rgba(0,0,0,.1)}
 .yt-meta{color:var(--dim);font-size:.9rem;margin:.6rem 0 0}
+ul.shorts{list-style:none;padding:0;margin:0;display:flex;gap:.8rem;overflow-x:auto}
+ul.shorts li{flex:none;width:150px}
+ul.shorts a{display:block;color:var(--text);text-decoration:none;font-size:.85rem;font-weight:600}
+ul.shorts img{display:block;width:150px;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:12px;border:1px solid var(--border);background:#000;margin-bottom:.35rem}
 .chapters{list-style:none;padding:0;margin:.6rem 0 1.2rem;display:grid;gap:.15rem}
 .chapters a{display:flex;gap:.8rem;padding:.35rem .5rem;border-radius:8px;text-decoration:none;color:var(--text)}
 .chapters a:hover{background:var(--surface)}
@@ -341,6 +366,7 @@ const T = {
     chaptersH2: "Hoofdstukken",
     readTopic: (title, href) => `De uitleg om na te lezen: <a href="${href}">${esc(title)}</a>.`,
     topicVideoH2: "Uitleg in een video",
+    topicShortsH2: "Korte video's",
     topicVideoMeta: (v) => `Video · ${Math.floor(v.seconds / 60)}:${String(v.seconds % 60).padStart(2, "0")} min · <a href="${v.path}">Met hoofdstukken</a> · <a href="${STUDIO_CHANNEL}" rel="noopener" target="_blank">Meer lesvideo's op YouTube</a>`,
     howH2: "Zo werkt Taal Studio",
     how: [
@@ -435,6 +461,7 @@ const T = {
     chaptersH2: "Chapters",
     readTopic: (title, href) => `The written explanation: <a href="${href}">${esc(title)}</a>.`,
     topicVideoH2: "Video explanation",
+    topicShortsH2: "Short videos",
     topicVideoMeta: (v) => `Video · ${Math.floor(v.seconds / 60)}:${String(v.seconds % 60).padStart(2, "0")} min · <a href="${v.path}">With chapters</a> · <a href="${STUDIO_CHANNEL}" rel="noopener" target="_blank">More lesson videos on YouTube</a>`,
     howH2: "How Taal Studio works",
     how: [
@@ -565,7 +592,26 @@ function inLang(t, lang) {
   return { title: t.title_en, summary: t.summary_en, short: t.short_en, otherTitle: t.title, otherSummary: t.summary, otherShort: t.short };
 }
 
-function topicPage(t, all, lang) {
+/** The app's videos of a topic: its lesson video(s) and its Shorts and teasers. */
+function topicVideos(slug, videos) {
+  const mine = videos.filter((v) => /^[\w-]{11}$/.test(v.youtube_id || "") && (v.topic_slugs || []).includes(slug));
+  return { lessons: mine.filter((v) => v.kind === "lesson"), shorts: mine.filter((v) => v.kind !== "lesson") };
+}
+
+/** A lesson video from the app without a LESSON_VIDEOS entry: embedded, with YouTube as its page. */
+const appVideo = (v, lang) => ({ id: v.youtube_id, name: (lang === "en" && v.title_en) || v.title, path: `https://www.youtube.com/watch?v=${v.youtube_id}` });
+
+/** The Shorts of a topic: thumbnails that open them on YouTube. */
+function shortsList(shorts, lang) {
+  return `<ul class="shorts">${shorts
+    .map((v) => {
+      const name = (lang === "en" && v.title_en) || v.title;
+      return `<li><a href="https://www.youtube.com/shorts/${v.youtube_id}" rel="noopener" target="_blank"><img src="https://i.ytimg.com/vi/${v.youtube_id}/hqdefault.jpg" alt="" width="180" height="320" loading="lazy" /><span>${esc(name)}</span></a></li>`;
+    })
+    .join("")}</ul>`;
+}
+
+function topicPage(t, all, lang, videos = []) {
   const L = T[lang];
   const c = inLang(t, lang);
   const level = levelOf(t);
@@ -573,8 +619,11 @@ function topicPage(t, all, lang) {
   const alt = inLang(t, other(lang)) ? `${PATHS[other(lang)].grammar}${t.slug}/` : null;
   const description = (c.summary || plain(c.short)).slice(0, 155);
   const related = all.filter((o) => o.slug !== t.slug && levelOf(o) === level && inLang(o, lang)).slice(0, 6);
-  // The lesson video for users; its VideoObject is on its own watch page.
+  // The lesson video for users; its VideoObject is on its own watch page. Without
+  // one in LESSON_VIDEOS: the first lesson video the app has for this topic.
+  const fromApp = topicVideos(t.slug, videos);
   const video = LESSON_VIDEOS[t.slug]?.[lang];
+  const plainVideo = !video && fromApp.lessons[0] ? appVideo(fromApp.lessons[0], lang) : null;
   const body = `
 <nav class="crumbs"><a href="/">Taal Studio</a> › <a href="${PATHS[lang].grammar}">${L.grammar}</a> › ${esc(c.title)}</nav>
 <article>
@@ -583,6 +632,8 @@ function topicPage(t, all, lang) {
   ${c.summary ? `<p class="lead">${esc(c.summary)}</p>` : ""}
   <div class="rich">${richHtml(c.short)}</div>
   ${video ? `<h2>${L.topicVideoH2}</h2>\n${liteEmbed(video, lang)}\n<p class="yt-meta">${L.topicVideoMeta(video)}</p>` : ""}
+  ${plainVideo ? `<h2>${L.topicVideoH2}</h2>\n${liteEmbed(plainVideo, lang)}\n<p class="yt-meta">${L.lessonVideoLinks(plainVideo)}</p>` : ""}
+  ${fromApp.shorts.length ? `<h2>${L.topicShortsH2}</h2>\n${shortsList(fromApp.shorts, lang)}` : ""}
   <div class="cta">
     <p>${L.topicCta}</p>
     <a class="btn" href="/bibliotheek/grammatica/${encodeURIComponent(t.slug)}">${L.topicButton}</a>
@@ -1009,6 +1060,13 @@ const write = (rel, content) => {
 
 if (!existsSync(DIST)) throw new Error("build-seo: run vite build first (no dist/)");
 const topics = (await loadTopics()).filter((t) => t.slug && /^[a-z0-9-]+$/.test(t.slug));
+const appVideos = topics.length ? await loadVideos() : [];
+// A lesson video in the app without a watch page: say so (it is embedded, but Google won't list it as a video).
+for (const v of appVideos.filter((v) => v.kind === "lesson")) {
+  for (const slug of v.topic_slugs || []) {
+    if (!LESSON_VIDEOS[slug]) console.warn(`build-seo: ${v.id} (${v.youtube_id}) on ${slug} has no LESSON_VIDEOS entry: no watch page.`);
+  }
+}
 
 const today = new Date().toISOString().slice(0, 10);
 const urls = [{ loc: `${SITE}/`, lastmod: today, priority: "1.0" }];
@@ -1034,7 +1092,7 @@ for (const lang of ["nl", "en"]) {
     add(PATHS[lang].grammar, "0.7");
     for (const t of topics) {
       if (!inLang(t, lang)) continue;
-      write(`${PATHS[lang].grammar}${t.slug}/index.html`, topicPage(t, topics, lang));
+      write(`${PATHS[lang].grammar}${t.slug}/index.html`, topicPage(t, topics, lang, appVideos));
       add(`${PATHS[lang].grammar}${t.slug}/`, "0.6", (t.updated_at || today).slice(0, 10));
       grammarPages++;
     }

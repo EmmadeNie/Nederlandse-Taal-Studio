@@ -7,6 +7,7 @@ import SentenceBrowser from "./SentenceBrowser";
 import TopicBrowser from "./TopicBrowser";
 import ExerciseBrowser from "./ExerciseBrowser";
 import SetBrowser from "../library/SetBrowser";
+import VideoBrowser from "../videos/VideoBrowser";
 
 const PANELS = {
   words: WordBrowser,
@@ -15,6 +16,7 @@ const PANELS = {
   topics: TopicBrowser,
   exercises: ExerciseBrowser,
   sets: SetBrowser,
+  videos: VideoBrowser,
 };
 
 /**

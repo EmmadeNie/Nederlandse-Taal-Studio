@@ -6,7 +6,7 @@
  *   /dashboard
  *   /lesprogramma
  *   /leerpaden, /leerpaden/<leerling>
- *   /bibliotheek/<tab>, /bibliotheek/grammatica/<onderwerp>
+ *   /bibliotheek/<tab>, /bibliotheek/grammatica/<onderwerp>, /bibliotheek/videos?level=A1
  *   /feedback, /voorstellen, /voorstellen/<id>, /gebruikers
  *   /abonnement                      the plans (Gratis, Onderweg, Compleet, Partner)
  *
@@ -24,6 +24,7 @@ export const PATHS = {
   topics: "/bibliotheek/grammatica",
   exercises: "/bibliotheek/oefeningen",
   sets: "/bibliotheek/sets",
+  videos: "/bibliotheek/videos",
   feedback: "/feedback",
   flashcards: "/flashcards",
   nakijken: "/nakijken",

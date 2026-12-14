@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useI18n } from "../i18n/context";
 import { getItem, setsWithItem, typeOfId } from "../data";
 import { validateItem } from "../data/validate";
-import { createItem, deleteItem, lessonsUsing, updateItem } from "../data/contentApi";
+import { createItem, deleteItem, lessonsUsing, syncTopicVideoLinks, updateItem } from "../data/contentApi";
 import { Dialog } from "../leerpad/shared";
 import SaveStatus from "../leerpad/SaveStatus";
 import { useAutosave } from "../leerpad/useAutosave";
@@ -24,8 +24,10 @@ export default function ItemDialog({ item: initial, type: newType, onClose }) {
   const { t, lang } = useI18n();
   const type = initial.id ? typeOfId(initial.id) : newType;
   const [isNew, setIsNew] = useState(!initial.id);
-  const [draft, setDraft] = useState(initial);
-  const draftRef = useRef(initial);
+  // A new item that comes with a title (a pasted video) gets its id suggested right away.
+  const [start] = useState(() => (initial.id || !initial.title ? initial : { ...initial, id: suggestId(type, initial) }));
+  const [draft, setDraft] = useState(start);
+  const draftRef = useRef(start);
   const savedRef = useRef(JSON.stringify(initial));
   const [idTouched, setIdTouched] = useState(false);
   const [problems, setProblems] = useState([]);
@@ -57,8 +59,9 @@ export default function ItemDialog({ item: initial, type: newType, onClose }) {
     const found = validateItem(type, current, ctx);
     setProblems(found);
     if (found.length) return Promise.resolve(false);
+    const before = JSON.parse(savedRef.current);
     savedRef.current = json;
-    return autosave.save(() => updateItem(current));
+    return autosave.save(() => updateItem(current).then(() => syncTopicVideoLinks(type, before, current)));
   };
 
   const create = async () => {
@@ -69,6 +72,7 @@ export default function ItemDialog({ item: initial, type: newType, onClose }) {
     setError(null);
     try {
       await createItem(current);
+      await syncTopicVideoLinks(type, { id: current.id }, current);
       savedRef.current = JSON.stringify(current);
       setIsNew(false);
     } catch (e) {

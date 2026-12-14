@@ -4,6 +4,12 @@
  * IconContext in main.jsx (1.15em, regular); active nav items use weight="fill".
  */
 import {
+  ArrowDown,
+  ArrowUp,
+  FilmStrip,
+  Play,
+  Clock,
+  YoutubeLogo,
   SpeakerHigh,
   SpeakerSlash,
   Star,
@@ -112,6 +118,7 @@ export const ICONS = {
   topics: TextT,
   exercises: PencilSimpleLine,
   sets: Stack,
+  videos: FilmStrip,
   dashboard: SquaresFour,
   feedback: ChatCircleDots,
   flashcards: Cards,
@@ -170,6 +177,11 @@ export {
   X,
   SpeakerHigh,
   SpeakerSlash,
+  ArrowDown,
+  ArrowUp,
+  Play,
+  Clock,
+  YoutubeLogo,
 };
 
 /** The rich-text editor's toolbar. */
