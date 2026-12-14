@@ -1,4 +1,6 @@
 import { useAuth } from "../auth/context";
+import { getItem } from "../data";
+import { topicVideos } from "../data/videos";
 
 /** Staff see scheduled videos too (marked); students only what is out. */
 export const useSeesScheduled = () => useAuth().role !== "leerling";
@@ -10,4 +12,16 @@ export function scheduledLabel(video, lang) {
   const day = d.toLocaleDateString(locale, { day: "numeric", month: "short" }).replace(".", "");
   const time = d.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" });
   return `${day} ${time}`;
+}
+
+/** The visible videos of these topics, in topic order, each video once. */
+export function useTopicsVideos(topicIds) {
+  const all = useSeesScheduled();
+  const seen = new Set();
+  return topicIds
+    .flatMap((id) => {
+      const topic = getItem(id);
+      return topic ? topicVideos(topic, getItem, { all }) : [];
+    })
+    .filter((v) => !seen.has(v.id) && seen.add(v.id));
 }

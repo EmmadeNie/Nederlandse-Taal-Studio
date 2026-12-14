@@ -115,25 +115,48 @@
   font-size: 0.75rem;
 }
 
-/* On a topic: one row that scrolls sideways */
-.topic-videos {
-  margin: 0.5rem 0 0.9rem;
-}
-
-.topic-videos-title {
-  margin: 0 0 0.4rem;
+/* On a topic card: one quiet button; the player opens on a click */
+.topic-video-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  padding: 3px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
   font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--text-dim);
+  cursor: pointer;
 }
 
-.vt-row {
+.topic-video-button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.topic-video-button svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* A lesson's Video's tab: thumbnails that wrap */
+.lesson-videos {
   display: flex;
-  gap: 10px;
-  overflow-x: auto;
-  padding-bottom: 4px;
-  scrollbar-width: thin;
+  flex-wrap: wrap;
+  gap: 14px 12px;
+}
+
+@media (max-width: 640px) {
+  /* three Shorts per row */
+  .lesson-videos .vt {
+    --vt-h: calc((100vw - 104px) / 3 * 16 / 9);
+  }
+
+  .lesson-videos .vt.is-wide {
+    --vt-h: calc((100vw - 64px) * 9 / 16);
+  }
 }
 
 /* Video's tab */

@@ -12,6 +12,8 @@ import { SentenceListsView } from "./SentenceList";
 import { VerbTiles } from "../components/RelatedWords";
 import CardPractise from "../flashcards/CardPractise";
 import FlashcardButton from "../flashcards/FlashcardButton";
+import { LessonVideos } from "../videos/VideoThumbs";
+import { useTopicsVideos } from "../videos/util";
 import { deckTitle } from "../flashcards/cards";
 import { track } from "../lib/activity";
 
@@ -45,6 +47,7 @@ export default function LessonContent({
   const canPractise = Boolean(lesson?.id) && !forProfileId;
   const en = hasEn && lang === "en" && Boolean(explanationEn?.trim());
   const hasIntro = Boolean((en ? explanationEn : explanation)?.trim());
+  const videos = useTopicsVideos(topicIds);
 
   // "Add to Mijn flashcards" for one part of the lesson, top right of its tab.
   const flashcards = (part) =>
@@ -62,6 +65,12 @@ export default function LessonContent({
           {grammarCount(topicIds) > 0 && <GrammarView ids={topicIds} lang={lang} />}
         </>
       ),
+    },
+    videos.length > 0 && {
+      key: "videos",
+      label: t("videos.onTopic"),
+      count: videos.length,
+      body: () => <LessonVideos list={videos} />,
     },
     verbs.length > 0 && {
       key: "verbs",

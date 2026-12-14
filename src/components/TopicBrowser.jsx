@@ -5,7 +5,7 @@ import { LEVELS, topics } from "../data";
 import { LevelBadge, ReviewBadge } from "./Badges";
 import FeedbackButton from "../feedback/FeedbackButton";
 import TopicExplanation from "./TopicExplanation";
-import TopicVideos from "../videos/VideoThumbs";
+import { TopicVideoButton } from "../videos/VideoThumbs";
 import { RelatedFolds } from "./RelatedWords";
 import ExampleSentences from "./ExampleSentences";
 import { useUrlParams } from "../hooks/useUrlParams";
@@ -119,6 +119,7 @@ function TopicCard({ topic, isOpen, cardRef, onToggle }) {
         <LevelBadge level={topic.introducedAtLevel} />
         <CategoryBadge topic={topic} />
         {isStaff && <ReviewBadge status={topic.reviewStatus} />}
+        <TopicVideoButton topic={topic} />
       </div>
       {text.summary && (
         <p className="summary" lang={lang}>
@@ -128,7 +129,6 @@ function TopicCard({ topic, isOpen, cardRef, onToggle }) {
 
       {isOpen ? (
         <>
-          <TopicVideos topic={topic} />
           <TopicExplanation text={text} lang={lang} className="explanation" />
           {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- opening a row shouldn't fold the card */}
           <div className="topic-folds" onClick={(e) => e.stopPropagation()}>

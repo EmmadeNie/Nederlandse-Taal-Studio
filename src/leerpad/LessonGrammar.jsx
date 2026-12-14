@@ -4,7 +4,6 @@ import { TOPIC_CATEGORIES, categoryOf } from "../data/topicCategory";
 import { topicText } from "../components/topicLang";
 import { topics } from "../data";
 import TopicExplanation from "../components/TopicExplanation";
-import TopicVideos from "../videos/VideoThumbs";
 import ExampleSentences from "../components/ExampleSentences";
 import { LevelBadge } from "../components/Badges";
 import { ICONS, X } from "../icons";
@@ -52,7 +51,6 @@ function GrammarItem({ topic, lang: lessonLang }) {
         <EditItemButton item={topic} />
       </div>
       <div className="lg-body">
-        <TopicVideos topic={topic} />
         <TopicExplanation text={text} lang={lang} className="lp-explanation" foldWithoutShort />
       </div>
       <ExampleSentences ids={topic.exampleSentenceIds} folded />
