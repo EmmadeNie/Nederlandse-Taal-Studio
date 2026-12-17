@@ -8,8 +8,46 @@ import {
 import { LevelBadge, ReviewBadge, Tag } from "./Badges";
 import { useI18n } from "../i18n/context";
 import { ChartLineDown, CheckCircle, ICONS, LinkBreak, Warning } from "../icons";
+import { useAuth } from "../auth/context";
+import { navigate, useRoute } from "../hooks/useRoute";
+import { pathFor } from "../routes";
+import DecksPerLesson from "./DecksPerLesson";
 
+/**
+ * Dashboard: the content (per level, review, quality) and, for the docent,
+ * "Decks per les" (/dashboard/decks).
+ */
 export default function Dashboard() {
+  const { t } = useI18n();
+  const { role } = useAuth();
+  const { param } = useRoute();
+  const tabs = role === "docent" ? ["content", "decks"] : ["content"];
+  const tab = param === "decks" && tabs.includes("decks") ? "decks" : "content";
+  return (
+    <div>
+      <h2>Dashboard</h2>
+      {tabs.length > 1 && (
+        <div className="fc-tabs" role="tablist">
+          {tabs.map((id) => (
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              aria-selected={tab === id}
+              className={`fc-tab ${tab === id ? "is-on" : ""}`}
+              onClick={() => navigate(pathFor("dashboard", id === "decks" ? "decks" : null), { replace: true })}
+            >
+              {t(`dash.tab.${id}`)}
+            </button>
+          ))}
+        </div>
+      )}
+      {tab === "decks" ? <DecksPerLesson /> : <ContentDashboard />}
+    </div>
+  );
+}
+
+function ContentDashboard() {
   const { t } = useI18n();
   useContentVersion();
   const stats = getStats();
@@ -36,8 +74,6 @@ export default function Dashboard() {
 
   return (
     <div>
-      <h2>Dashboard</h2>
-
       {/* ── Content per niveau (the matrix) ─────────────────────── */}
       <h3>{t("dash.perLevel")}</h3>
       <table className="level-matrix">

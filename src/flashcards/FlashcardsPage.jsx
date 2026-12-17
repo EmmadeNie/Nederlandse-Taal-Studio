@@ -12,7 +12,9 @@ import { ArrowCounterClockwise, Cards, CheckCircle, PencilSimpleLine, Textbox, X
 import FlashcardButton from "./FlashcardButton";
 import Practice from "./Practice";
 import Drill from "./Drill";
-import { drillable, fillCount, fillWordsOf, markSentencesOf, tenseForLesson } from "./conjugate";
+import { fillCount, fillWordsOf, markSentencesOf, tenseForLesson } from "./conjugate";
+import { deckKinds, verbsOf } from "./progress";
+import ProgressTab from "./ProgressTab";
 import { lessonPronounKind, withPronounsOf } from "./pronouns";
 import { cardOf, deckLabel, deckTitle, itemsOf, lessonLists, lessonTitle, parseListKey, partsOf } from "./cards";
 import { loadDecks, removeDeck, setDeckDone, setDeckKindDone, useDecks } from "./store";
@@ -199,8 +201,10 @@ export default function FlashcardsPage() {
     );
   }
 
+  const tab = route.param === "voortgang" ? "progress" : "lists";
+
   // Practising one deck, or all of them.
-  if (route.param && decks && lessons) {
+  if (route.param && tab === "lists" && decks && lessons) {
     const chosen = route.param === "alles" ? decks.filter((d) => !d.done_at) : decks.filter((d) => d.id === route.param);
     const unique = new Map(chosen.flatMap(cardsOf).map((c) => [c.id, c]));
     const title = route.param === "alles" ? t("fc.all") : chosen[0] && labelOf(chosen[0]);
@@ -228,7 +232,7 @@ export default function FlashcardsPage() {
   const sets = [...setsOfType("word"), ...setsOfType("sentence")].filter((s) => setItems(s).length);
 
   return (
-    <div className="fc-page">
+    <div className={`fc-page ${tab === "progress" ? "is-wide" : ""}`}>
       <div className="fc-page-head">
         <h2>{t("nav.flashcards")}</h2>
         {sentences.some((s) => s.pronouns?.length) && (
@@ -239,7 +243,27 @@ export default function FlashcardsPage() {
       </div>
       {error && <div className="lp-error">{error}</div>}
 
-      {decks === null ? (
+      <div className="fc-tabs" role="tablist">
+        {[
+          ["lists", null],
+          ["progress", "voortgang"],
+        ].map(([id, param]) => (
+          <button
+            key={id}
+            type="button"
+            role="tab"
+            aria-selected={tab === id}
+            className={`fc-tab ${tab === id ? "is-on" : ""}`}
+            onClick={() => navigate(pathFor("flashcards", param), { replace: true })}
+          >
+            {t(`fc.tab.${id}`)}
+          </button>
+        ))}
+      </div>
+
+      {tab === "progress" ? (
+        <ProgressTab decks={decks} />
+      ) : decks === null ? (
         <p className="dim">{t("common.loading")}</p>
       ) : decks.length === 0 ? (
         <div className="fc-empty">
@@ -281,7 +305,7 @@ export default function FlashcardsPage() {
         </>
       )}
 
-      {browse && (
+      {browse && tab === "lists" && (
         <section className="fc-browse">
           <h3>{isStudent ? t("fc.fromLeerpad") : t("fc.fromProgram")}</h3>
           {!isStudent && (
@@ -342,22 +366,6 @@ export default function FlashcardsPage() {
       )}
     </div>
   );
-}
-
-/**
- * The kinds of practice a list offers (only those it has material for), each
- * with its count and path: flashcards for every list, Vervoegen when it has
- * verbs with a conjugation, Invullen when its words are marked in sentences.
- */
-function deckKinds(deck, cardsOf) {
-  const cards = cardsOf(deck);
-  const items = cards.map((c) => c.item);
-  return [
-    { kind: "flashcards", n: cards.length, path: deck.id },
-    // Vervoegen only for a lesson's verb list; word and sentence lists get flashcards (and Invullen).
-    { kind: "vervoegen", n: deck.source?.part === "verbs" ? verbsOf(items).length : 0, path: `vervoegen-${deck.id}` },
-    { kind: "invullen", n: fillCount(items), path: `invullen-${deck.id}` },
-  ].filter((k) => k.n > 0);
 }
 
 const KIND_ICONS = { flashcards: Cards, vervoegen: PencilSimpleLine, invullen: Textbox };
@@ -429,12 +437,6 @@ function DeckList({ decks, cardsOf, labelOf, t }) {
     </ul>
   );
 }
-
-/** The verbs (with a present-tense table) among some items, each once. */
-function verbsOf(items) {
-  return drillable([...new Map(items.filter((i) => i?.partOfSpeech === "verb").map((i) => [i.id, i])).values()]);
-}
-
 
 /** "Werkwoorden vervoegen · Woorden", or with one list: "Werkwoorden vervoegen · Dieren A1". */
 function directTitle(lesson, source, t, lang) {
