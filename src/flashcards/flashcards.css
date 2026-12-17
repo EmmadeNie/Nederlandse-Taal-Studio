@@ -876,3 +876,466 @@
 @media (prefers-reduced-motion: reduce) {
   .vd-nudge { animation: none; }
 }
+
+/* ----- Tabs: Mijn lijsten | Voortgang (also Dashboard: Inhoud | Decks per les) ----- */
+.fc-page.is-wide {
+  max-width: 1000px;
+}
+
+.fc-tabs {
+  display: flex;
+  gap: 0.25rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 1.25rem;
+}
+
+.fc-tab {
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  padding: 0.6rem 0.9rem;
+  min-height: 44px;
+  color: var(--text-dim);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.fc-tab:hover {
+  color: var(--text);
+}
+
+.fc-tab.is-on {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+}
+
+/* ----- Voortgang ----- */
+.pg,
+.dl {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.pg-levels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.pg-level {
+  --c: var(--text-dim);
+  flex: 1 1 160px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  text-align: left;
+  padding: 0.85rem 0.95rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.pg-level.lvl-A0 { --c: var(--a0); }
+.pg-level.lvl-A1 { --c: var(--a1); }
+.pg-level.lvl-A2 { --c: var(--a2); }
+.pg-level.lvl-B1 { --c: var(--b1); }
+.pg-level.lvl-B2 { --c: var(--b2); }
+
+.pg-level:hover {
+  border-color: color-mix(in srgb, var(--c) 50%, var(--border));
+}
+
+.pg-level.is-on {
+  border-color: var(--c);
+  background: color-mix(in srgb, var(--c) 8%, var(--surface));
+}
+
+.pg-level-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+}
+
+.pg-level-line {
+  font-weight: 600;
+}
+
+.pg-level-sub {
+  font-size: 0.8rem;
+}
+
+.pg-bar {
+  display: block;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.pg-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--c);
+  border-radius: 3px;
+}
+
+.pg-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.pg-seg {
+  display: flex;
+}
+
+.pg-seg button {
+  min-height: 40px;
+  padding: 0 0.9rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  font: inherit;
+  cursor: pointer;
+}
+
+.pg-seg button + button {
+  margin-left: -1px;
+}
+
+.pg-seg button:first-child {
+  border-radius: 8px 0 0 8px;
+}
+
+.pg-seg button:last-child {
+  border-radius: 0 8px 8px 0;
+}
+
+.pg-seg button.is-on {
+  position: relative;
+  color: var(--text);
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.pg-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.pg-switch input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.pg-switch-track {
+  position: relative;
+  width: 38px;
+  height: 22px;
+  border-radius: 11px;
+  background: var(--border);
+  transition: background 0.15s;
+}
+
+.pg-switch-track::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  transition: left 0.15s;
+}
+
+.pg-switch input:checked + .pg-switch-track {
+  background: var(--accent);
+}
+
+.pg-switch input:checked + .pg-switch-track::after {
+  left: 19px;
+}
+
+.pg-switch input:focus-visible + .pg-switch-track {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.pg-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1.1rem;
+  font-size: 0.85rem;
+}
+
+.pg-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.pg-tick {
+  color: var(--green);
+}
+
+.pg-pips {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.pg-pip {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent);
+}
+
+.pg-pip.is-on {
+  background: var(--accent);
+}
+
+.pg-empty {
+  padding: 2.5rem 1.5rem;
+  border: 1px dashed var(--border);
+  border-radius: 14px;
+  text-align: center;
+  color: var(--text-dim);
+}
+
+.pg-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.pg-group-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.pg-group-count {
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+.pg-dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--lc, var(--text-dim));
+}
+
+.pg-scroll {
+  overflow-x: auto;
+}
+
+.pg-table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  table-layout: fixed; /* the same columns in every group */
+}
+
+.dl-table {
+  min-width: 760px;
+}
+
+.pg-table th {
+  text-align: left;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-dim);
+  padding: 0.45rem 0.6rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.pg-table td {
+  padding: 0.45rem 0.6rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.pg-table th:first-child,
+.pg-table td:first-child {
+  width: 36%;
+}
+
+.pg-col-done {
+  text-align: center !important;
+  width: 80px;
+}
+
+.pg-lesson {
+  display: block;
+}
+
+.pg-lesson.is-done {
+  color: var(--text-dim);
+}
+
+.pg-on-leerpad {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.78rem;
+  margin-top: 0.15rem;
+}
+
+.pg-lesson-done {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--green);
+  color: var(--bg);
+}
+
+.pg-none {
+  color: var(--text-dim);
+  padding-left: 0.75rem;
+}
+
+.pg-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 36px;
+  padding: 0 0.7rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.pg-cell.is-new {
+  border-style: dashed;
+  color: var(--text-dim);
+}
+
+.pg-cell.is-new:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.pg-cell.is-added {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+}
+
+.pg-cell.is-added:hover {
+  background: var(--accent-soft);
+}
+
+.pg-cell.is-done {
+  color: var(--green);
+  border-color: color-mix(in srgb, var(--green) 45%, var(--border));
+  background: color-mix(in srgb, var(--green) 10%, transparent);
+}
+
+.pg-without {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+/* ----- Dashboard: Decks per les ----- */
+.dl-intro {
+  margin: 0;
+}
+
+.dl-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.dl-sort select {
+  min-height: 40px;
+  padding: 0 0.6rem;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: inherit;
+}
+
+.dl-table .num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.dl-table tr.is-empty td {
+  color: var(--text-dim);
+}
+
+.dl-lesson {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.dl-chip {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  vertical-align: 1px;
+}
+
+.pg-legend .dl-chip {
+  margin-left: 0;
+}
+
+.dl-chip.is-small {
+  color: var(--amber);
+  background: color-mix(in srgb, var(--amber) 15%, transparent);
+}
+
+.dl-chip.is-large {
+  color: var(--orange-text, #f3c08a);
+  background: color-mix(in srgb, #f08c3c 15%, transparent);
+}
+
+.dl-chip.is-ai {
+  color: var(--amber);
+  border: 1px solid color-mix(in srgb, var(--amber) 50%, transparent);
+}
+
+.dl-review.is-checked {
+  margin-left: 0.4rem;
+  font-size: 0.75rem;
+  color: var(--green);
+}
+
+.dl-foot {
+  margin: 0;
+  font-size: 0.85rem;
+}
