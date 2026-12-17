@@ -469,3 +469,57 @@ body:has(.tour) .tour-tip {
   border-color: var(--accent);
   color: #fff;
 }
+
+/* ----- "Nieuw": a small card bottom right, once ----- */
+.whats-new {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 4000;
+  width: min(330px, calc(100vw - 24px));
+  display: grid;
+  gap: 0.5rem;
+  padding: 1rem 1.1rem;
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  border-radius: 16px;
+  box-shadow: 0 18px 50px var(--shadow);
+  animation: tour-in 0.25s ease-out;
+}
+
+.whats-new h3 {
+  margin: 0;
+  padding-right: 1.5rem;
+  font-size: 1.05rem;
+}
+
+.whats-new p {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}
+
+.whats-new-tag {
+  justify-self: start;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.whats-new-close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+}
+
+@media (max-width: 700px) {
+  .whats-new {
+    right: 12px;
+    bottom: 12px;
+  }
+}

@@ -1339,3 +1339,75 @@
   margin: 0;
   font-size: 0.85rem;
 }
+
+/* ----- End of a list: tick it off ----- */
+.fc-finish-reminder {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--green) 45%, var(--border));
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--green) 8%, transparent);
+  text-align: left;
+}
+
+.fc-finish-reminder p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.fc-finish-reminder svg {
+  color: var(--green);
+  vertical-align: -2px;
+}
+
+/* Docent: Voortgang as a student sees it */
+.pg-viewas {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.pg-viewas label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pg-viewas select {
+  min-height: 40px;
+  max-width: 100%;
+  padding: 0 0.6rem;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: inherit;
+}
+
+.pg-viewas-note {
+  margin: 0;
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  font-size: 0.9rem;
+}
+
+.pg-cell.is-static {
+  cursor: default;
+}
+
+.pg-cell.is-static.is-new:hover {
+  color: var(--text-dim);
+  border-color: var(--border);
+}
+
+.pg-cell.is-static.is-added:hover {
+  background: none;
+}
+
+.pg-static-new {
+  display: inline-flex;
+  padding-left: 0.7rem;
+  color: var(--text-dim);
+  opacity: 0.6;
+}

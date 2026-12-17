@@ -17,7 +17,7 @@ import { deckKinds, verbsOf } from "./progress";
 import ProgressTab from "./ProgressTab";
 import { lessonPronounKind, withPronounsOf } from "./pronouns";
 import { cardOf, deckLabel, deckTitle, itemsOf, lessonLists, lessonTitle, parseListKey, partsOf } from "./cards";
-import { loadDecks, removeDeck, setDeckDone, setDeckKindDone, useDecks } from "./store";
+import { loadDecks, removeDeck, sameSource, setDeckDone, setDeckKindDone, useDecks } from "./store";
 import { PlanLockedPage, usePlan } from "../auth/plan";
 import "./flashcards.css";
 
@@ -189,6 +189,9 @@ export default function FlashcardsPage() {
     if (!lesson) return <p className="dim">{t("common.loading")}</p>;
     const cards = itemsOf(directSource, lessonMap).map(cardOf);
     if (!cards.length) return <p className="dim">{t("fc.noCards")}</p>;
+    // From a lesson: when this list is in Mijn flashcards, the end of the round can tick it off too.
+    const { index, ...whole } = directSource;
+    const ownDeck = decks.find((d) => sameSource(d.source, index == null ? whole : directSource)) || null;
     if (!canPractise) return <PlanLockedPage onBack={() => navigate(pathFor("flashcards"))} />;
     return (
       <Practice
@@ -197,6 +200,7 @@ export default function FlashcardsPage() {
         cards={cards}
         title={directTitle(lesson, directSource, t, lang)}
         onExit={() => (window.history.length > 1 ? window.history.back() : navigate(pathFor("flashcards")))}
+        {...finishProps(ownDeck, "flashcards")}
       />
     );
   }
@@ -262,7 +266,7 @@ export default function FlashcardsPage() {
       </div>
 
       {tab === "progress" ? (
-        <ProgressTab decks={decks} />
+        <ProgressTab />
       ) : decks === null ? (
         <p className="dim">{t("common.loading")}</p>
       ) : decks.length === 0 ? (
