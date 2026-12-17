@@ -123,7 +123,28 @@ export function makeRound(verbs, size = 20, tense = "present") {
   for (let i = 0; questions.length < want && lines.some((l) => l[i]); i++) {
     lines.forEach((l) => l[i] && questions.length < want && questions.push(l[i]));
   }
-  return shuffle(questions);
+  return spread(questions, (q) => q.verb.id);
+}
+
+/**
+ * Random order, but never the same verb (or word) twice in a row when that can
+ * be avoided: with few verbs a plain shuffle often asks "werken" three times in a row.
+ * The verb with the most questions left goes first when it would otherwise be stuck at the end.
+ */
+export function spread(list, key) {
+  const left = shuffle(list);
+  const out = [];
+  while (left.length) {
+    const last = out.length ? key(out[out.length - 1]) : undefined;
+    const count = new Map();
+    left.forEach((q) => count.set(key(q), (count.get(key(q)) || 0) + 1));
+    const others = left.filter((q) => key(q) !== last);
+    const urgent = others.find((q) => count.get(key(q)) * 2 > left.length);
+    const next = urgent || others[0] || left[0];
+    left.splice(left.indexOf(next), 1);
+    out.push(next);
+  }
+  return out;
 }
 
 /* ----- In zinnen: "Ik ___ elke dag mijn lunch zelf. (maken)" ----- */
@@ -288,7 +309,7 @@ export function gapRound(questions, size = 20) {
   for (let i = 0; out.length < size && lines.some((l) => l[i]); i++) {
     lines.forEach((l) => l[i] && out.length < size && out.push(l[i]));
   }
-  return shuffle(out);
+  return spread(out, key);
 }
 
 /* ----- Invullen: marked words ("Het boek ligt ___ de tafel." → op) ----- */
