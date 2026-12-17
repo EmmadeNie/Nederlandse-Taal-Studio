@@ -16,7 +16,7 @@ import { planByLevel } from "./byLevel";
 import ListHeading from "../flashcards/ListHeading";
 import StepStatus, { StatusLegend, StepImportant } from "./StepStatus";
 import { BoardFilters, CardBody, Chips, Dialog, LinkList, LinksEditor, MetaItem } from "./shared";
-import { ICONS, Star } from "../icons";
+import { ICONS, Plus, Star } from "../icons";
 import { LEVELS, linkCount, matchesFilter, stepContent } from "./util";
 import { hasEnglishLesson } from "./LessonExplanation";
 import LessonContent from "./LessonContent";
@@ -44,7 +44,7 @@ export default function LeerpadBoard({ studentId }) {
   const [level, setLevel] = useState("");
   const [label, setLabel] = useState("");
   const [openId, setOpenId] = useState(null);
-  const [pickerLane, setPickerLane] = useState(null);
+  const [pickerLaneId, setPickerLaneId] = useState(null); // the lesson picker adds to this lane
 
   const load = useCallback(async () => {
     try {
@@ -163,9 +163,9 @@ export default function LeerpadBoard({ studentId }) {
         setLabel={setLabel}
         placeholder={t("lp.searchStep")}
       />
-      {steps.length > 0 && (
+      {(steps.length > 0 || (canArrange && lanes.length > 0)) && (
         <div className="lp-board-tools">
-          <StatusLegend canChange={canArrange} />
+          {steps.length > 0 && <StatusLegend canChange={canArrange} />}
           {steps.some((s) => s.important) && (
             <button
               type="button"
@@ -176,9 +176,19 @@ export default function LeerpadBoard({ studentId }) {
               <Star weight={onlyImportant ? "fill" : "regular"} /> {t("important.filter")}
             </button>
           )}
-          {isDocent && (
+          {isDocent && steps.length > 0 && (
             <button type="button" className="fb-btn-secondary" onClick={organiseByLevel}>
               {t("byLevel.button")}
+            </button>
+          )}
+          {/* Adding a lesson during class: one button in view, not at the bottom of a lane. */}
+          {canArrange && lanes.length > 0 && (
+            <button
+              type="button"
+              className="fb-btn-primary lp-add-lesson"
+              onClick={() => setPickerLaneId((lanes.find((l) => l.is_focus) || lanes[0]).id)}
+            >
+              <Plus aria-hidden="true" /> {t("lp.addFromProgram")}
             </button>
           )}
         </div>
@@ -266,34 +276,29 @@ export default function LeerpadBoard({ studentId }) {
             })
           }
           laneFooter={
-            // The student adds lessons from the lesprogramma too; zijpaden stay with the docent.
-            canArrange &&
+            // Lessons are added with "Les toevoegen" above the board; zijpaden per lane, by the docent.
+            isDocent &&
             ((lane) => (
-              <>
-                <button className="board-add-btn" onClick={() => setPickerLane(lane)}>
-                  {t("lp.fromProgram")}
-                </button>
-                {isDocent && (
-                  <AddCardForm
-                    label={t("lp.addZijpad")}
-                    placeholder={t("lp.zijpadTitle")}
-                    onAdd={(title) => addStep({ lane_id: lane.id, title, position: nextPos(lane.id) })}
-                  />
-                )}
-              </>
+              <AddCardForm
+                label={t("lp.addZijpad")}
+                placeholder={t("lp.zijpadTitle")}
+                onAdd={(title) => addStep({ lane_id: lane.id, title, position: nextPos(lane.id) })}
+              />
             ))
           }
           emptyLaneText={canArrange ? t("board.dropHere") : t("board.empty")}
         />
       )}
 
-      {pickerLane && (
+      {pickerLaneId && (
         <LessonPicker
-          lane={pickerLane}
+          lanes={lanes}
+          laneId={pickerLaneId}
+          onLaneChange={setPickerLaneId}
           plannedIds={new Set(steps.map((s) => s.lesson_id).filter(Boolean))}
-          onClose={() => setPickerLane(null)}
+          onClose={() => setPickerLaneId(null)}
           onPick={(lesson) =>
-            addStep({ lane_id: pickerLane.id, lesson_id: lesson.id, position: nextPos(pickerLane.id) })
+            addStep({ lane_id: pickerLaneId, lesson_id: lesson.id, position: nextPos(pickerLaneId) })
           }
         />
       )}
@@ -330,7 +335,7 @@ export default function LeerpadBoard({ studentId }) {
   );
 }
 
-function LessonPicker({ lane, plannedIds, onClose, onPick }) {
+function LessonPicker({ lanes, laneId, onLaneChange, plannedIds, onClose, onPick }) {
   const { t } = useI18n();
   const [lessons, setLessons] = useState(null);
   const [search, setSearch] = useState("");
@@ -344,7 +349,17 @@ function LessonPicker({ lane, plannedIds, onClose, onPick }) {
   const shown = (lessons || []).filter((l) => matchesFilter({ ...l, labelIds: l.label_ids }, search, level, label)).slice(0, 60);
 
   return (
-    <Dialog title={t("picker.title", { lane: lane.name })} onClose={onClose} wide>
+    <Dialog title={t("picker.titleAny")} onClose={onClose} wide>
+      <label className="lp-picker-lane">
+        {t("picker.toLane")}
+        <select value={laneId} onChange={(e) => onLaneChange(e.target.value)}>
+          {lanes.map((l) => (
+            <option key={l.id} value={l.id}>
+              {l.name}
+            </option>
+          ))}
+        </select>
+      </label>
       <BoardFilters
         search={search}
         setSearch={setSearch}
