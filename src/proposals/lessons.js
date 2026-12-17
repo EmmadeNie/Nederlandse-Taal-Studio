@@ -5,7 +5,8 @@
  *   { "op": "lesson.update", "id": "<lessonId>", "baseVersion": "<updatedAt>",
  *     "data": { …changed fields; null clears }, "lane"?: "<laneId>", "after"?: "<lessonId>|null" }
  *
- * Fields (as in the export): title, titleEn, level, labelIds, explanation (HTML), explanationEn, links [{label, url}],
+ * Fields (as in the export): title, titleEn, level, labelIds, explanation (HTML), explanationEn, exercises (HTML),
+ * exercisesEn, links [{label, url}],
  * wordLists, sentenceLists (recipes, as in the lesson editor), topicIds, verbIds.
  * Lessons keep their database ids (uuid); a new lesson gets one when it is created.
  */
@@ -25,6 +26,8 @@ const COLUMNS = {
   labelIds: "label_ids",
   explanation: "explanation",
   explanationEn: "explanation_en",
+  exercises: "exercises",
+  exercisesEn: "exercises_en",
   links: "links",
   wordLists: "word_list",
   sentenceLists: "sentence_list",
@@ -32,7 +35,7 @@ const COLUMNS = {
   verbIds: "verb_ids",
 };
 export const LESSON_FIELDS = Object.keys(COLUMNS);
-const EMPTY = { titleEn: null, level: null, labelIds: [], explanation: "", explanationEn: null, links: [], wordLists: [], sentenceLists: [], topicIds: [], verbIds: [] };
+const EMPTY = { titleEn: null, level: null, labelIds: [], explanation: "", explanationEn: null, exercises: null, exercisesEn: null, links: [], wordLists: [], sentenceLists: [], topicIds: [], verbIds: [] };
 
 const p = (key, vars) => ({ key: `pr.${key}`, vars });
 
@@ -50,6 +53,8 @@ export function lessonFromRow(row) {
     labelIds: row.label_ids || [],
     explanation: row.explanation || "",
     explanationEn: row.explanation_en || null,
+    exercises: row.exercises || null,
+    exercisesEn: row.exercises_en || null,
     links: row.links || [],
     wordLists: lists(row.word_list),
     sentenceLists: lists(row.sentence_list),
@@ -58,7 +63,7 @@ export function lessonFromRow(row) {
   };
 }
 
-const ROW = "id, lane_id, position, title, title_en, level, label_ids, explanation, explanation_en, links, word_list, sentence_list, topic_ids, verb_ids, updated_at";
+const ROW = "id, lane_id, position, title, title_en, level, label_ids, explanation, explanation_en, exercises, exercises_en, links, word_list, sentence_list, topic_ids, verb_ids, updated_at";
 
 /** Lanes, lessons (sorted per lane) and labels, for checking and the export. */
 export async function loadBoard() {

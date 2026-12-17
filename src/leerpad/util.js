@@ -24,6 +24,8 @@ export function stepContent(step) {
       labelIds: l.label_ids,
       explanation: l.explanation,
       explanationEn: l.explanation_en || "",
+      exercises: l.exercises || "",
+      exercisesEn: l.exercises_en || "",
       links: l.links,
       attachments: l.attachments || [],
       wordList: l.word_list || null,

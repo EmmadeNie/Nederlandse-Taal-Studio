@@ -4,11 +4,11 @@ import { knownTopics } from "./grammarTopics";
 import { hasEnglish } from "../components/topicLang";
 
 /**
- * Whether a lesson has something in English: its own title or explanation, or
- * one of its grammar topics. Then the lesson offers NL | EN.
+ * Whether a lesson has something in English: its own title, explanation or
+ * exercises, or one of its grammar topics. Then the lesson offers NL | EN.
  */
-export const hasEnglishLesson = ({ titleEn, explanationEn, topicIds = [] }) =>
-  Boolean(titleEn?.trim() || explanationEn?.trim() || knownTopics(topicIds).some(hasEnglish));
+export const hasEnglishLesson = ({ titleEn, explanationEn, exercisesEn, topicIds = [] }) =>
+  Boolean(titleEn?.trim() || explanationEn?.trim() || exercisesEn?.trim() || knownTopics(topicIds).some(hasEnglish));
 
 /**
  * The explanation of a lesson as a student reads it: in English when the

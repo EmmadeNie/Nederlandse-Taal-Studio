@@ -561,6 +561,8 @@ function StepDialog({ step, lanes, note, isDocent, canArrange, nextPos, onClose,
           forProfileId={isDocent ? step.student_id : undefined}
           explanation={content.explanation}
           explanationEn={content.explanationEn}
+          exercises={content.exercises}
+          exercisesEn={content.exercisesEn}
           hasEn={hasEn}
           lang={lang}
           topicIds={content.topicIds}

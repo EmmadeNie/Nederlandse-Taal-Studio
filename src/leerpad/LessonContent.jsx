@@ -1,6 +1,7 @@
 import { useId, useRef, useState } from "react";
 import { useI18n } from "../i18n/context";
 import LessonExplanation from "./LessonExplanation";
+import Markdown from "../components/Markdown";
 import LessonFiles from "./LessonFiles";
 import { GrammarView } from "./LessonGrammar";
 import { lessonVerbs } from "./verbIds";
@@ -20,7 +21,8 @@ import { track } from "../lib/activity";
 /**
  * A lesson as a student reads it (lesprogramma and leerpad): the practise
  * buttons, then tabs, one part at a time. Uitleg holds the lesson's own intro
- * and its grammar topics (each folded to its short version); then Werkwoorden,
+ * and its grammar topics (each folded to its short version); Oefeningen the
+ * lesson's exercises (Even oefenen blocks); then Werkwoorden,
  * Woorden, Zinnen and Bestanden, each only when the lesson has them.
  *
  * `lesson`: the lesson row (for practising and Mijn flashcards); null for a zijpad.
@@ -32,6 +34,8 @@ export default function LessonContent({
   forProfileId,
   explanation,
   explanationEn,
+  exercises,
+  exercisesEn,
   hasEn,
   lang,
   topicIds = [],
@@ -47,6 +51,9 @@ export default function LessonContent({
   const canPractise = Boolean(lesson?.id) && !forProfileId;
   const en = hasEn && lang === "en" && Boolean(explanationEn?.trim());
   const hasIntro = Boolean((en ? explanationEn : explanation)?.trim());
+  // Exercises in English when chosen and there are English ones; otherwise the Dutch ones.
+  const exercisesInEn = hasEn && lang === "en" && Boolean(exercisesEn?.trim());
+  const exercisesText = (exercisesInEn ? exercisesEn : exercises) || "";
   const videos = useTopicsVideos(topicIds);
 
   // "Add to Mijn flashcards" for one part of the lesson, top right of its tab.
@@ -71,6 +78,15 @@ export default function LessonContent({
       label: t("videos.onTopic"),
       count: videos.length,
       body: () => <LessonVideos list={videos} />,
+    },
+    exercisesText.trim() && {
+      key: "exercises",
+      label: t("lp.exercises"),
+      body: () => (
+        <div lang={exercisesInEn ? "en" : "nl"}>
+          <Markdown className="lp-explanation">{exercisesText}</Markdown>
+        </div>
+      ),
     },
     verbs.length > 0 && {
       key: "verbs",
