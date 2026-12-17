@@ -3,6 +3,7 @@ import { useI18n } from "../i18n/context";
 import { LevelBadge } from "../components/Badges";
 import { LinkSimple } from "../icons";
 import * as api from "./api";
+import { lessonFilterFields, matchesSearch } from "./util";
 
 /**
  * "Les linken": search a lesson of the lesprogramma and hand it to onPick,
@@ -27,9 +28,8 @@ export default function LessonLinkPicker({ lessons, excludeId, onPick }) {
     setQuery("");
   };
 
-  const q = query.trim().toLowerCase();
   const shown = (all || [])
-    .filter((l) => l.id !== excludeId && (!q || l.title.toLowerCase().includes(q)))
+    .filter((l) => l.id !== excludeId && matchesSearch(lessonFilterFields(l), query))
     .sort((a, b) => a.title.localeCompare(b.title, "nl"))
     .slice(0, 40);
 

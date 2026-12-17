@@ -1,17 +1,39 @@
 /** Plain helpers shared by the lesprogramma and leerpad components. */
+import { knownTopics } from "./grammarTopics";
 
 export const LEVELS = ["A0", "A1", "A2", "B1", "B2"];
 
 /** "3 links" in the current language, or null for none. */
 export const linkCount = (t, n) => (n ? t("board.links", { n }) : null);
 
-export function matchesFilter({ title, level, labelIds }, search, levelFilter, labelFilter) {
+/**
+ * Does a search hit this lesson? It looks at the title (Dutch and English) and at
+ * the titles of the lesson's grammar topics, so "er" also finds a lesson that
+ * only has the topic about er.
+ */
+export function matchesSearch({ title, titleEn, topicIds }, search) {
+  const q = (search || "").trim().toLowerCase();
+  if (!q) return true;
+  const texts = [title, titleEn, ...knownTopics(topicIds || []).flatMap((topic) => [topic.title, topic.titleEn])];
+  return texts.some((x) => x && x.toLowerCase().includes(q));
+}
+
+export function matchesFilter({ title, titleEn, topicIds, level, labelIds }, search, levelFilter, labelFilter) {
   if (labelFilter && !(labelIds || []).includes(labelFilter)) return false;
-  if (search && !title.toLowerCase().includes(search.toLowerCase())) return false;
+  if (!matchesSearch({ title, titleEn, topicIds }, search)) return false;
   if (levelFilter === "none") return !level;
   if (levelFilter && level !== levelFilter) return false;
   return true;
 }
+
+/** A lessons row in the shape matchesFilter reads. */
+export const lessonFilterFields = (l) => ({
+  title: l.title,
+  titleEn: l.title_en,
+  topicIds: l.topic_ids,
+  level: l.level,
+  labelIds: l.label_ids,
+});
 
 /** What a step shows: the lesson's content for a stap, its own content for a zijpad. */
 export function stepContent(step) {
