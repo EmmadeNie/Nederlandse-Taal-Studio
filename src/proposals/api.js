@@ -126,6 +126,8 @@ export async function exportContent() {
         labels: l.labelIds.map((id) => board.labels.find((x) => x.id === id)?.name_nl).filter(Boolean),
         explanation: l.explanation,
         explanationEn: l.explanationEn,
+        exercises: l.exercises,
+        exercisesEn: l.exercisesEn,
         links: l.links,
         wordLists: l.wordLists,
         sentenceLists: l.sentenceLists,

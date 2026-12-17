@@ -36,6 +36,8 @@ export default function LessonValue({ field, value, board }) {
       );
     case "explanation":
     case "explanationEn":
+    case "exercises":
+    case "exercisesEn":
       return (
         <div className="pr-rich">
           <Markdown>{value}</Markdown>

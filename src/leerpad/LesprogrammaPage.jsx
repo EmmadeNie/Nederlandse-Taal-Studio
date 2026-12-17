@@ -400,6 +400,8 @@ function LessonDialog({ lesson, lessons, lanes, canEdit, isStudent, onClose, onS
     label_ids: lesson.label_ids,
     explanation: lesson.explanation,
     explanation_en: lesson.explanation_en || "",
+    exercises: lesson.exercises || "",
+    exercises_en: lesson.exercises_en || "",
     lane_id: lesson.lane_id,
     word_list: lesson.word_list || null,
     sentence_list: lesson.sentence_list || null,
@@ -426,6 +428,8 @@ function LessonDialog({ lesson, lessons, lanes, canEdit, isStudent, onClose, onS
     explanation: lesson.explanation,
     title_en: lesson.title_en || "",
     explanation_en: lesson.explanation_en || "",
+    exercises: lesson.exercises || "",
+    exercises_en: lesson.exercises_en || "",
   });
 
   useEffect(() => {
@@ -456,6 +460,10 @@ function LessonDialog({ lesson, lessons, lanes, canEdit, isStudent, onClose, onS
     const titleEn = form.title_en.trim();
     if (titleEn !== (sent.current.title_en || "")) patch.title_en = titleEn || null;
     if (form.explanation_en !== (sent.current.explanation_en || "")) patch.explanation_en = form.explanation_en || null;
+    // Exercises: optional in both languages, an empty field clears it.
+    for (const key of ["exercises", "exercises_en"]) {
+      if (form[key] !== (sent.current[key] || "")) patch[key] = form[key].trim() ? form[key] : null;
+    }
     return patch;
   };
   const saveText = () => {
@@ -500,10 +508,42 @@ function LessonDialog({ lesson, lessons, lanes, canEdit, isStudent, onClose, onS
   };
 
   const planned = new Set((students || []).map((s) => s.id));
-  const hasEn = hasEnglishLesson({ titleEn: form.title_en, explanationEn: form.explanation_en, topicIds: form.topic_ids });
+  const hasEn = hasEnglishLesson({ titleEn: form.title_en, explanationEn: form.explanation_en, exercisesEn: form.exercises_en, topicIds: form.topic_ids });
   // Editing in EN: the title and explanation fields are the English ones.
   const editEn = editing && lang === "en";
   const explanationKey = editEn ? "explanation_en" : "explanation";
+  const exercisesKey = editEn ? "exercises_en" : "exercises";
+
+  /** A text tab of the editor (Uitleg, Oefeningen): the rich editor, or a preview of the text. */
+  const textTab = (key, label, emptyText) => (
+    <div className="lp-section">
+      <h4>
+        {label}{" "}
+        <button type="button" className="fb-link" onClick={() => setPreview((p) => !p)}>
+          {preview ? t("lp.edit") : t("lp.preview")}
+        </button>
+      </h4>
+      {preview ? (
+        form[key].trim() ? (
+          <InternalLinkContext.Provider value={followLink}>
+            <Markdown className="lp-explanation">{form[key]}</Markdown>
+          </InternalLinkContext.Provider>
+        ) : (
+          <p className="dim lp-empty">{emptyText}</p>
+        )
+      ) : (
+        <RichEditor
+          key={key}
+          value={form[key]}
+          onChange={set(key)}
+          onBlur={saveText}
+          lessons={lessons}
+          excludeLessonId={lesson.id}
+          label={label}
+        />
+      )}
+    </div>
+  );
   const shownTitle = hasEn && lang === "en" && form.title_en.trim() ? form.title_en : lesson.title;
 
   return (
@@ -580,6 +620,8 @@ function LessonDialog({ lesson, lessons, lanes, canEdit, isStudent, onClose, onS
             lesson={lesson}
             explanation={form.explanation}
             explanationEn={form.explanation_en}
+            exercises={form.exercises}
+            exercisesEn={form.exercises_en}
             hasEn={hasEn}
             lang={lang}
             topicIds={lesson.topic_ids}
@@ -596,35 +638,12 @@ function LessonDialog({ lesson, lessons, lanes, canEdit, isStudent, onClose, onS
             {
               key: "uitleg",
               label: t(editEn ? "lp.explanationEn" : "lp.explanation"),
-              body: () => (
-                <div className="lp-section">
-                  <h4>
-                    {t(editEn ? "lp.explanationEn" : "lp.explanation")}{" "}
-                    <button type="button" className="fb-link" onClick={() => setPreview((p) => !p)}>
-                      {preview ? t("lp.edit") : t("lp.preview")}
-                    </button>
-                  </h4>
-                  {preview ? (
-                    form[explanationKey].trim() ? (
-                      <InternalLinkContext.Provider value={followLink}>
-                        <Markdown className="lp-explanation">{form[explanationKey]}</Markdown>
-                      </InternalLinkContext.Provider>
-                    ) : (
-                      <p className="dim lp-empty">{t("lp.noExplanation")}</p>
-                    )
-                  ) : (
-                    <RichEditor
-                      key={explanationKey}
-                      value={form[explanationKey]}
-                      onChange={set(explanationKey)}
-                      onBlur={saveText}
-                      lessons={lessons}
-                      excludeLessonId={lesson.id}
-                      label={t(editEn ? "lp.explanationEn" : "lp.explanation")}
-                    />
-                  )}
-                </div>
-              ),
+              body: () => textTab(explanationKey, t(editEn ? "lp.explanationEn" : "lp.explanation"), t("lp.noExplanation")),
+            },
+            {
+              key: "exercises",
+              label: t(editEn ? "lp.exercisesEn" : "lp.exercises"),
+              body: () => textTab(exercisesKey, t(editEn ? "lp.exercisesEn" : "lp.exercises"), t("lp.noExercises")),
             },
             {
               key: "grammar",

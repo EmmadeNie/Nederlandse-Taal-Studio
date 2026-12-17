@@ -103,6 +103,8 @@ De export bevat ook het bord: `lanes` (de kolommen, van links naar rechts), `lab
   "labelIds": ["c162de31-…"], "labels": ["Oefenen"],
   "explanation": "<p>Uitleg in HTML, zoals bij grammatica.</p>",
   "explanationEn": "<p>The same explanation in English, in the same HTML.</p>",
+  "exercises": "<div data-quiz><p>Ik ___ gisteren naar huis. (gaan)</p><p>ging</p></div>",
+  "exercisesEn": "<div data-quiz><p>Ik ___ gisteren naar huis. (gaan, to go)</p><p>ging</p></div>",
   "links": [{ "label": "nt2taalmenu.nl", "url": "https://nt2taalmenu.nl/…" }],
   "wordLists": [{ "set": "eerste-regelmatige-werkwoorden" }, { "theme": "dieren", "level": "A1", "upTo": true }],
   "sentenceLists": [{ "set": "mijn-eerste-zinnen-a0" }],
@@ -119,6 +121,8 @@ De export bevat ook het bord: `lanes` (de kolommen, van links naar rechts), `lab
   deze werkwoorden** krijgen de oefening "Vervoegen" (losse vormen en in zinnen); werkwoorden in een woordenlijst
   of zinnenlijst niet. Geef een les over werkwoorden (vervoegen, perfectum, verleden tijd, modale/scheidbare/
   wederkerende werkwoorden, hebben of zijn …) dus altijd de bijbehorende `verbIds`.
+- `exercises` / `exercisesEn`: de oefeningen van de les als *Even oefenen*-blokken (`<div data-quiz>`: eerste alinea de vraag, `___`
+  een open plek, de rest het antwoord), in HTML zoals `explanation`. Geen links naar Google Docs. Leerlingen zien dit in een eigen tab *Oefeningen*; de uitleg blijft uitleg. Leeg: geen tab.
 - `titleEn` / `explanationEn`: de les in het Engels. Leerlingen zien eerst het Nederlands en kunnen per
   les naar Engels omschakelen. Dezelfde regels als bij grammatica (*Nederlands en Engels*): vertaal de
   inhoud, niet de voorbeelden (Nederlandse woorden en zinnen blijven Nederlands, eventueel met de Engelse
