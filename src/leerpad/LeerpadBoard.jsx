@@ -17,7 +17,7 @@ import ListHeading from "../flashcards/ListHeading";
 import StepStatus, { StatusLegend, StepImportant } from "./StepStatus";
 import { BoardFilters, CardBody, Chips, Dialog, LinkList, LinksEditor, MetaItem } from "./shared";
 import { ICONS, Plus, Star } from "../icons";
-import { LEVELS, linkCount, matchesFilter, stepContent } from "./util";
+import { LEVELS, lessonFilterFields, linkCount, matchesFilter, stepContent } from "./util";
 import { hasEnglishLesson } from "./LessonExplanation";
 import LessonContent from "./LessonContent";
 import { PlanLocked, usePlan } from "../auth/plan";
@@ -346,7 +346,7 @@ function LessonPicker({ lanes, laneId, onLaneChange, plannedIds, onClose, onPick
     api.loadProgram().then((d) => setLessons(d.lessons)).catch(() => setLessons([]));
   }, []);
 
-  const shown = (lessons || []).filter((l) => matchesFilter({ ...l, labelIds: l.label_ids }, search, level, label)).slice(0, 60);
+  const shown = (lessons || []).filter((l) => matchesFilter(lessonFilterFields(l), search, level, label)).slice(0, 60);
 
   return (
     <Dialog title={t("picker.titleAny")} onClose={onClose} wide>

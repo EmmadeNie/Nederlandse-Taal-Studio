@@ -28,7 +28,7 @@ import Board, { AddCardForm } from "./Board";
 import * as api from "./api";
 import { BoardFilters, CardBody, Chips, Dialog, MetaItem } from "./shared";
 import { CheckSquare, Eye, ICONS } from "../icons";
-import { LEVELS, matchesFilter } from "./util";
+import { LEVELS, lessonFilterFields, matchesFilter } from "./util";
 import { hasEnglishLesson } from "./LessonExplanation";
 import LessonContent, { Tabs } from "./LessonContent";
 import { wordsForLists } from "./wordLists";
@@ -267,7 +267,7 @@ export default function LesprogrammaPage() {
         <Board
           lanes={lanes}
           cards={lessons}
-          isCardVisible={(l) => matchesFilter({ ...l, labelIds: l.label_ids }, search, level, label)}
+          isCardVisible={(l) => matchesFilter(lessonFilterFields(l), search, level, label)}
           renderCard={(l) => (
             <>
             {isStudent && plannedIds?.has(l.id) && <span className="planned-badge">✓ <HoverAlt main={t("lp.onYourPath")} alt={translate(otherLang(lang), "lp.onYourPath")} /></span>}
