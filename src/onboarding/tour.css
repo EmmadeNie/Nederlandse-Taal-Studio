@@ -541,11 +541,27 @@ body:has(.tour) .tour-tip {
   right: 10px;
 }
 
+.whats-new-card .whats-new-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  padding-right: 2rem;
+  color: var(--text-dim);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.whats-new-eyebrow svg {
+  color: var(--accent);
+}
+
 .whats-new-preview {
   position: relative;
   display: grid;
   gap: 0.45rem;
-  margin: 1.2rem 0 0.5rem;
+  margin: 0.2rem 0 0.5rem;
   padding: 0.9rem 1rem;
   border-radius: 14px;
   background: var(--surface-2);

@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import { useI18n } from "../i18n/context";
 import { navigate } from "../hooks/useRoute";
 import { pathFor } from "../routes";
-import { X } from "../icons";
+import { Sparkle, X } from "../icons";
 
 /**
  * "Nieuw": a card in the middle of the screen that points students to
@@ -66,6 +66,9 @@ export default function WhatsNew({ profileId, here }) {
         <button type="button" className="board-icon-btn whats-new-close" aria-label={t("wn.close")} onClick={close}>
           <X />
         </button>
+        <p className="whats-new-eyebrow">
+          <Sparkle weight="fill" aria-hidden="true" /> {t("wn.eyebrow")} · {t(`wn.${NEWS.id}.when`)}
+        </p>
         {/* A glimpse of Voortgang: the level cards filling up. */}
         <div className="whats-new-preview" aria-hidden="true">
           {PREVIEW.map(([level, pct]) => (

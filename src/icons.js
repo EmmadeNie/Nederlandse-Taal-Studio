@@ -136,6 +136,7 @@ export const ICONS = {
 
 /** Actions and states. */
 export {
+  Sparkle,
   Cards,
   List,
   House,
