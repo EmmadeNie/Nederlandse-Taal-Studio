@@ -6,6 +6,7 @@ import { CaretLeft } from "../icons";
 import { requeue, shuffle } from "./cards";
 import FlagButton from "../review/FlagButton";
 import { track } from "../lib/activity";
+import FinishReminder from "./FinishReminder";
 
 const DIRECTIONS = ["nl-en", "en-nl", "mix"];
 const SIZES = [10, 20, 0]; // 0 = all at once
@@ -250,11 +251,7 @@ export default function Practice({ cards, title, onExit, onFinish, finishLabel, 
               </button>
             ) : (
               <>
-                {onFinish && (
-                  <button type="button" className={hardCards.length ? "fb-btn-secondary" : "fb-btn-primary"} onClick={onFinish}>
-                    {finishLabel || t("fc.finish")}
-                  </button>
-                )}
+                {onFinish && <FinishReminder label={finishLabel} onFinish={onFinish} primary={!hardCards.length} />}
                 <button type="button" className="fb-btn-secondary" onClick={startOver}>
                   {t("fc.again")}
                 </button>

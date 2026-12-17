@@ -8,6 +8,7 @@ import { LEVELS, sentences } from "../data";
 import { pronounKindsIn, pronounQuestions } from "./pronouns";
 import FlagButton from "../review/FlagButton";
 import { track } from "../lib/activity";
+import FinishReminder from "./FinishReminder";
 
 const SIZES = [10, 20];
 const rank = (level) => (LEVELS.includes(level) ? LEVELS.indexOf(level) : LEVELS.length);
@@ -351,11 +352,7 @@ export default function Drill({
                 {t("vd.onlyWrong", { n: wrongQuestions.length })}
               </button>
             )}
-            {onFinish && (
-              <button type="button" className={wrongQuestions.length ? "fb-btn-secondary" : "fb-btn-primary"} onClick={onFinish}>
-                {finishLabel}
-              </button>
-            )}
+            {onFinish && <FinishReminder label={finishLabel} onFinish={onFinish} primary={!wrongQuestions.length} />}
             <button
               type="button"
               className={wrongQuestions.length || onFinish ? "fb-btn-secondary" : "fb-btn-primary"}

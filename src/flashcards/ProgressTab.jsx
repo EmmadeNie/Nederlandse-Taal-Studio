@@ -7,7 +7,8 @@ import { supabase } from "../lib/supabase";
 import { labelName, useLabels } from "../leerpad/labelStore";
 import { Check, ICONS, Plus } from "../icons";
 import { cardOf, deckTitle, itemsOf, lessonTitle, PARTS } from "./cards";
-import { addDeck } from "./store";
+import { addDeck, useDecks } from "./store";
+import { listStudents } from "../leerpad/api";
 import { deckKinds, filterRows, groupByLabel, inProgramOrder, levelTotals, progressRows } from "./progress";
 
 const LeerpadIcon = ICONS.leerpad;
@@ -42,10 +43,18 @@ function startLevel(totals) {
  * lesson (grouped by label) a cell per deck: add it, see how far it is, or
  * a tick. A deck is one part of a lesson and has the lesson's level.
  */
-export default function ProgressTab({ decks }) {
+export default function ProgressTab() {
   const { t, lang } = useI18n();
   const { profile, role } = useAuth();
-  const isStudent = role === "leerling";
+  const isDocent = role === "docent";
+  // The docent can look at a student's Voortgang (only looking: nothing changes for them).
+  const [students, setStudents] = useState([]);
+  const [viewId, setViewId] = useState(null);
+  const viewed = viewId ? students.find((s) => s.id === viewId) : null;
+  const ownerId = viewed ? viewed.id : profile.id;
+  const readOnly = !!viewed;
+  const isStudent = role === "leerling" || readOnly;
+  const decks = useDecks(ownerId);
   const labels = useLabels();
   const [program, setProgram] = useState(null);
   const [error, setError] = useState(null);
@@ -55,19 +64,60 @@ export default function ProgressTab({ decks }) {
   const [busy, setBusy] = useState(null);
 
   useEffect(() => {
-    loadProgram(profile.id, isStudent)
-      .then(setProgram)
-      .catch((e) => setError(e.message));
-  }, [profile.id, isStudent]);
+    if (isDocent) listStudents().then(setStudents).catch(() => {});
+  }, [isDocent]);
 
+  useEffect(() => {
+    loadProgram(ownerId, isStudent)
+      .then((p) => setProgram({ ...p, ownerId }))
+      .catch((e) => setError(e.message));
+  }, [ownerId, isStudent]);
+
+  const ready = program && program.ownerId === ownerId ? program : null; // not the previous student's
   const lessonMap = useMemo(() => new Map((program?.lessons || []).map((l) => [l.id, l])), [program]);
   const allRows = useMemo(
-    () => (program && decks ? progressRows(program.lessons, decks, program.leerpad) : null),
-    [program, decks]
+    () => (ready && decks ? progressRows(ready.lessons, decks, ready.leerpad) : null),
+    [ready, decks]
+  );
+
+  // Students the docent teaches first, then the others.
+  const picker = isDocent && students.length > 0 && (
+    <div className="pg-viewas">
+      <label>
+        {t("pg.viewAs")}{" "}
+        <select value={viewId || ""} onChange={(e) => {
+            setViewId(e.target.value || null);
+            setLevel(null);
+          }}>
+          <option value="">{t("pg.viewAsMe")}</option>
+          {[true, false].map((inLes) => {
+            const list = students.filter((s) => !!s.in_les === inLes);
+            return (
+              list.length > 0 && (
+                <optgroup key={String(inLes)} label={inLes ? t("pg.inLes") : t("pg.otherStudents")}>
+                  {list.map((s) => (
+                    <option key={s.id} value={s.id}>
+                      {s.display_name || s.email}
+                    </option>
+                  ))}
+                </optgroup>
+              )
+            );
+          })}
+        </select>
+      </label>
+      {viewed && <p className="pg-viewas-note">{t("pg.viewingNote", { name: viewed.display_name || viewed.email })}</p>}
+    </div>
   );
 
   if (error) return <div className="lp-error">{error}</div>;
-  if (!allRows) return <p className="dim">{t("common.loading")}</p>;
+  if (!allRows)
+    return (
+      <div className="pg">
+        {picker}
+        <p className="dim">{t("common.loading")}</p>
+      </div>
+    );
 
   const hasLeerpad = isStudent && program.leerpad.size > 0;
   const rows = onlyLeerpad && hasLeerpad ? allRows.filter((r) => r.onLeerpad) : allRows;
@@ -95,6 +145,7 @@ export default function ProgressTab({ decks }) {
 
   return (
     <div className="pg">
+      {picker}
       <div className="pg-levels">
         {totals.map((lv) => {
           const pct = lv.total ? Math.round((lv.done / lv.total) * 100) : 0;
@@ -134,7 +185,7 @@ export default function ProgressTab({ decks }) {
           <label className="pg-switch">
             <input type="checkbox" checked={onlyLeerpad} onChange={(e) => setOnlyLeerpad(e.target.checked)} />
             <span className="pg-switch-track" aria-hidden="true" />
-            {t("pg.onlyLeerpad")}
+            {readOnly ? t("pg.onlyTheirLeerpad") : t("pg.onlyLeerpad")}
           </label>
         )}
       </div>
@@ -186,7 +237,7 @@ export default function ProgressTab({ decks }) {
                         <span className={`pg-lesson ${r.done === r.total ? "is-done" : ""}`}>{lessonTitle(r.lesson, lang)}</span>
                         {r.onLeerpad && (
                           <span className="pg-on-leerpad dim">
-                            <LeerpadIcon aria-hidden="true" /> {t("pg.onLeerpad")}
+                            <LeerpadIcon aria-hidden="true" /> {readOnly ? t("pg.onTheirLeerpad") : t("pg.onLeerpad")}
                           </span>
                         )}
                       </td>
@@ -197,6 +248,7 @@ export default function ProgressTab({ decks }) {
                             name={deckTitle(r.lesson, part, t, lang)}
                             busy={busy === `${r.lesson.id}:${part}`}
                             onAdd={() => add(r.lesson, part)}
+                            readOnly={readOnly}
                             cardsOf={cardsOf}
                             t={t}
                           />
@@ -231,8 +283,9 @@ export default function ProgressTab({ decks }) {
  * One deck of a lesson: "—" (the lesson has none), "+ Toevoegen", how far
  * (a pip per kind of practice) or "Af". An added deck opens to practise.
  */
-function Cell({ cell, name, busy, onAdd, cardsOf, t }) {
+function Cell({ cell, name, busy, onAdd, readOnly, cardsOf, t }) {
   if (!cell) return <span className="pg-none" aria-label={t("pg.legend.none")}>—</span>;
+  if (readOnly) return <ReadOnlyCell cell={cell} cardsOf={cardsOf} t={t} />;
   if (cell.state === "new") {
     return (
       <button type="button" className="pg-cell is-new" onClick={onAdd} disabled={busy} title={t("fc.addHint")} aria-label={t("pg.addAria", { name })}>
@@ -267,5 +320,37 @@ function Cell({ cell, name, busy, onAdd, cardsOf, t }) {
       </span>
       {t("pg.kindsDone", { done: n, total: kinds.length })}
     </button>
+  );
+}
+
+/** The same cell when the docent looks at a student's Voortgang: nothing to click. */
+function ReadOnlyCell({ cell, cardsOf, t }) {
+  if (cell.state === "new") {
+    return (
+      <span className="pg-static-new" role="img" aria-label={t("pg.legend.new")} title={t("pg.legend.new")}>
+        <Plus />
+      </span>
+    );
+  }
+  if (cell.state === "done") {
+    return (
+      <span className="pg-cell is-done is-static">
+        <Check weight="bold" aria-hidden="true" /> {t("pg.done")}
+      </span>
+    );
+  }
+  const deck = cell.decks.find((d) => d.source.index == null) || cell.decks[0];
+  const kinds = deckKinds(deck, cardsOf);
+  const doneKinds = new Set(deck.done_kinds || []);
+  const n = kinds.filter((k) => doneKinds.has(k.kind)).length;
+  return (
+    <span className="pg-cell is-added is-static">
+      <span className="pg-pips" aria-hidden="true">
+        {kinds.map((k) => (
+          <span key={k.kind} className={`pg-pip ${doneKinds.has(k.kind) ? "is-on" : ""}`} />
+        ))}
+      </span>
+      {t("pg.kindsDone", { done: n, total: kinds.length })}
+    </span>
   );
 }

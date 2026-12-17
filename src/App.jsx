@@ -3,6 +3,7 @@ import Brand from "./components/Brand";
 import { useEffect, useState } from "react";
 import Tour from "./onboarding/Tour";
 import NavTour from "./onboarding/NavTour";
+import WhatsNew from "./onboarding/WhatsNew";
 import { firstStepFor, setTourStart } from "./onboarding/tourSteps";
 import ContentGate from "./components/ContentGate";
 import "./App.css";
@@ -290,6 +291,10 @@ function Studio() {
         {page === "leerpad" && <MijnLeerpadPage />}
         {page === "plans" && <PlansPage />}
       </main>
+
+      {role === "leerling" && profile.onboarded_at && !tourOpen && (
+        <WhatsNew profileId={profile.id} here={page === "flashcards" && route.param === "voortgang"} />
+      )}
 
       {(tourOpen || (role === "leerling" && !profile.onboarded_at && !tourDone)) && (
         <Tour
