@@ -470,56 +470,163 @@ body:has(.tour) .tour-tip {
   color: #fff;
 }
 
-/* ----- "Nieuw": a small card bottom right, once ----- */
+/* ----- "Nieuw": a card in the middle of the screen, once ----- */
 .whats-new {
   position: fixed;
-  right: 20px;
-  bottom: 20px;
+  inset: 0;
   z-index: 4000;
-  width: min(330px, calc(100vw - 24px));
   display: grid;
-  gap: 0.5rem;
-  padding: 1rem 1.1rem;
+  place-items: center;
+  padding: 12px;
+}
+
+.whats-new-dim {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 8, 15, 0.6);
+  backdrop-filter: blur(2px);
+  animation: whats-new-fade 0.25s ease-out;
+}
+
+.whats-new-card {
+  position: relative;
+  width: min(420px, calc(100vw - 24px));
+  display: grid;
+  gap: 0.7rem;
+  padding: 1.4rem 1.5rem 1.2rem;
+  overflow: hidden;
   background: var(--surface);
   border: 2px solid var(--accent);
-  border-radius: 16px;
-  box-shadow: 0 18px 50px var(--shadow);
-  animation: tour-in 0.25s ease-out;
+  border-radius: 20px;
+  box-shadow:
+    0 0 0 6px color-mix(in srgb, var(--accent) 18%, transparent),
+    0 24px 60px rgba(0, 0, 0, 0.5);
+  animation: whats-new-pop 0.35s cubic-bezier(0.2, 1.4, 0.4, 1);
 }
 
-.whats-new h3 {
+.whats-new-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--a0), var(--a1), var(--a2), var(--b1), var(--b2));
+}
+
+.whats-new-card h2 {
   margin: 0;
-  padding-right: 1.5rem;
-  font-size: 1.05rem;
+  font-size: 1.45rem;
+  line-height: 1.2;
 }
 
-.whats-new p {
+.whats-new-card p {
   margin: 0;
   color: var(--text-dim);
-  font-size: 0.9rem;
 }
 
 .whats-new-tag {
   justify-self: start;
-  padding: 0.1rem 0.5rem;
+  padding: 0.15rem 0.6rem;
   border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent);
+  background: var(--accent);
+  color: #fff;
   font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
 }
 
 .whats-new-close {
   position: absolute;
-  top: 6px;
-  right: 6px;
+  top: 10px;
+  right: 10px;
 }
 
-@media (max-width: 700px) {
-  .whats-new {
-    right: 12px;
-    bottom: 12px;
+.whats-new-preview {
+  position: relative;
+  display: grid;
+  gap: 0.45rem;
+  margin: 1.2rem 0 0.5rem;
+  padding: 0.9rem 1rem;
+  border-radius: 14px;
+  background: var(--surface-2);
+}
+
+.whats-new-level {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.whats-new-level.lvl-A0 { --c: var(--a0); }
+.whats-new-level.lvl-A1 { --c: var(--a1); }
+.whats-new-level.lvl-A2 { --c: var(--a2); }
+.whats-new-level.lvl-B1 { --c: var(--b1); }
+
+.whats-new-bar {
+  display: block;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.whats-new-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--c);
+  transform-origin: left;
+  animation: whats-new-grow 0.9s 0.25s cubic-bezier(0.3, 0.8, 0.3, 1) both;
+}
+
+.whats-new-check {
+  position: absolute;
+  bottom: -12px;
+  right: -8px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+  font-weight: 800;
+  box-shadow: 0 6px 16px var(--shadow);
+  animation: whats-new-pop 0.4s 0.9s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+
+.whats-new-actions {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 0.3rem;
+}
+
+.whats-new-actions .fb-btn-primary {
+  min-height: 48px;
+  font-size: 1rem;
+}
+
+@keyframes whats-new-fade {
+  from { opacity: 0; }
+}
+
+@keyframes whats-new-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}
+
+@keyframes whats-new-grow {
+  from { transform: scaleX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whats-new-dim,
+  .whats-new-card,
+  .whats-new-bar > span,
+  .whats-new-check {
+    animation: none;
   }
 }
