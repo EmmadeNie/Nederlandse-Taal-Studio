@@ -20,7 +20,7 @@ export function matchesSearch({ title, titleEn, topicIds }, search) {
 
 export function matchesFilter({ title, titleEn, topicIds, level, labelIds }, search, levelFilter, labelFilter, topicFilter) {
   if (labelFilter && !(labelIds || []).includes(labelFilter)) return false;
-  if (topicFilter && !(topicIds || []).includes(topicFilter)) return false;
+  if (topicFilter?.length && !topicFilter.some((id) => (topicIds || []).includes(id))) return false;
   if (!matchesSearch({ title, titleEn, topicIds }, search)) return false;
   if (levelFilter === "none") return !level;
   if (levelFilter && level !== levelFilter) return false;

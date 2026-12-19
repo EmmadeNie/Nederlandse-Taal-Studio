@@ -32,6 +32,115 @@
   margin-bottom: 1rem;
 }
 
+/* Grammar topic filter: a button that opens a searchable list of checkboxes. */
+.topic-filter {
+  position: relative;
+}
+
+.topic-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  max-width: 260px;
+  height: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.topic-filter-btn span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.topic-filter-btn.is-on {
+  border-color: var(--accent);
+}
+
+.topic-filter-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+
+.topic-filter-pop {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 30;
+  width: 300px;
+  max-width: 90vw;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px var(--shadow);
+  padding: 0.5rem;
+}
+
+.topic-filter-pop.is-right {
+  left: auto;
+  right: 0;
+}
+
+.filters .topic-filter-pop input[type="search"] {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.topic-filter-pop ul {
+  list-style: none;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.topic-filter-pop li {
+  font-size: 0.85rem;
+}
+
+.topic-filter-pop li.dim {
+  padding: 0.35rem 0.4rem;
+}
+
+.topic-filter-pop label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.35rem 0.4rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.topic-filter-pop label:hover {
+  background: var(--surface-2);
+}
+
+.filters .topic-filter-pop input[type="checkbox"] {
+  flex: none;
+  min-width: 0;
+  padding: 0;
+  margin: 0.15rem 0 0;
+  accent-color: var(--accent);
+}
+
+.topic-filter-clear {
+  margin-top: 0.4rem;
+  width: 100%;
+  background: none;
+  border: none;
+  border-top: 1px solid var(--border);
+  color: var(--accent);
+  padding: 0.45rem 0 0.1rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
 .lp-error {
   color: var(--red);
   font-size: 0.85rem;

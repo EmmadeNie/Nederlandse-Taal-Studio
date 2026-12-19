@@ -3,7 +3,7 @@ import { LevelBadge, Tag } from "../components/Badges";
 
 import { LEVELS } from "./util";
 import { translate, useI18n } from "../i18n/context";
-import { ArrowSquareOut, ICONS, X } from "../icons";
+import { ArrowSquareOut, CaretDown, ICONS, X } from "../icons";
 import { LabelChips, LabelFilter } from "./Labels";
 import { HoverAlt, otherLang } from "./HoverAlt";
 import { knownTopics } from "./grammarTopics";
@@ -221,22 +221,87 @@ export function BoardFilters({ search, setSearch, level, setLevel, label, setLab
   );
 }
 
-/** Pick one grammar topic (of those in ids), in the UI language, by title. */
+/** Pick grammar topics (of those in ids) from a searchable list; a card shows when it has any of them. */
 function TopicFilter({ value, onChange, ids }) {
   const { t, lang } = useI18n();
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const [alignRight, setAlignRight] = useState(false); // open leftwards when the list would run off screen
+  const ref = useRef(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e) => !ref.current?.contains(e.target) && setOpen(false);
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
   const options = knownTopics(ids)
     .map((topic) => ({ id: topic.id, title: topicText(topic, lang).title }))
     .sort((a, b) => a.title.localeCompare(b.title, lang));
   if (!options.length) return null;
+
+  const q = query.trim().toLowerCase();
+  const shown = q ? options.filter((o) => o.title.toLowerCase().includes(q)) : options;
+  const toggle = (id) => onChange(value.includes(id) ? value.filter((x) => x !== id) : [...value, id]);
+  const summary =
+    value.length === 0
+      ? t("topics.all")
+      : value.length === 1
+        ? options.find((o) => o.id === value[0])?.title || t("topics.count", { n: 1 })
+        : t("topics.count", { n: value.length });
+
   return (
-    <select value={value} onChange={(e) => onChange(e.target.value)} aria-label={t("lp.topicShort")}>
-      <option value="">{t("topics.all")}</option>
-      {options.map((o) => (
-        <option key={o.id} value={o.id}>
-          {o.title}
-        </option>
-      ))}
-    </select>
+    <div className="topic-filter" ref={ref}>
+      <button
+        type="button"
+        className={`topic-filter-btn ${value.length ? "is-on" : ""}`}
+        aria-haspopup="true"
+        aria-expanded={open}
+        title={t("lp.topicShort")}
+        onClick={() => {
+          const box = ref.current?.getBoundingClientRect();
+          setAlignRight(Boolean(box && box.left + 300 > window.innerWidth - 8));
+          setOpen((o) => !o);
+        }}
+      >
+        <span>{summary}</span>
+        <CaretDown size={12} />
+      </button>
+      {open && (
+        <div className={`topic-filter-pop ${alignRight ? "is-right" : ""}`}>
+          <input
+            type="search"
+            autoFocus
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={t("topics.search")}
+            aria-label={t("topics.search")}
+          />
+          <ul>
+            {shown.map((o) => (
+              <li key={o.id}>
+                <label>
+                  <input type="checkbox" checked={value.includes(o.id)} onChange={() => toggle(o.id)} />
+                  <span>{o.title}</span>
+                </label>
+              </li>
+            ))}
+            {!shown.length && <li className="dim">{t("topics.noMatch")}</li>}
+          </ul>
+          {value.length > 0 && (
+            <button type="button" className="topic-filter-clear" onClick={() => onChange([])}>
+              {t("topics.clear")}
+            </button>
+          )}
+        </div>
+      )}
+    </div>
   );
 }
 
