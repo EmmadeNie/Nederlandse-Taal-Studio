@@ -43,6 +43,7 @@ export default function LeerpadBoard({ studentId }) {
   const [search, setSearch] = useState("");
   const [level, setLevel] = useState("");
   const [label, setLabel] = useState("");
+  const [topic, setTopic] = useState([]); // grammar topic ids; a card shows with any of them
   const [openId, setOpenId] = useState(null);
   const [pickerLaneId, setPickerLaneId] = useState(null); // the lesson picker adds to this lane
 
@@ -161,6 +162,9 @@ export default function LeerpadBoard({ studentId }) {
         setLevel={setLevel}
         label={label}
         setLabel={setLabel}
+        topic={topic}
+        setTopic={setTopic}
+        topicIds={[...new Set(steps.flatMap((s) => stepContent(s).topicIds))]}
         placeholder={t("lp.searchStep")}
       />
       {(steps.length > 0 || (canArrange && lanes.length > 0)) && (
@@ -200,7 +204,7 @@ export default function LeerpadBoard({ studentId }) {
         <Board
           lanes={lanes}
           cards={steps}
-          isCardVisible={(s) => (!onlyImportant || s.important) && matchesFilter(stepContent(s), search, level, label)}
+          isCardVisible={(s) => (!onlyImportant || s.important) && matchesFilter(stepContent(s), search, level, label, topic)}
           cardClass={(s) => (s.lesson_id ? "" : "is-zijpad")}
           renderCard={(s) => {
             const c = stepContent(s);
@@ -341,12 +345,13 @@ function LessonPicker({ lanes, laneId, onLaneChange, plannedIds, onClose, onPick
   const [search, setSearch] = useState("");
   const [level, setLevel] = useState("");
   const [label, setLabel] = useState("");
+  const [topic, setTopic] = useState([]); // grammar topic ids; a card shows with any of them
 
   useEffect(() => {
     api.loadProgram().then((d) => setLessons(d.lessons)).catch(() => setLessons([]));
   }, []);
 
-  const shown = (lessons || []).filter((l) => matchesFilter(lessonFilterFields(l), search, level, label)).slice(0, 60);
+  const shown = (lessons || []).filter((l) => matchesFilter(lessonFilterFields(l), search, level, label, topic)).slice(0, 60);
 
   return (
     <Dialog title={t("picker.titleAny")} onClose={onClose} wide>
@@ -367,6 +372,9 @@ function LessonPicker({ lanes, laneId, onLaneChange, plannedIds, onClose, onPick
         setLevel={setLevel}
         label={label}
         setLabel={setLabel}
+        topic={topic}
+        setTopic={setTopic}
+        topicIds={[...new Set((lessons || []).flatMap((l) => l.topic_ids || []))]}
         placeholder={t("picker.search")}
       />
       {lessons === null ? (

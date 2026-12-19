@@ -54,7 +54,7 @@ export default function LesprogrammaPage() {
   const [search, setSearch] = useState("");
   const [level, setLevel] = useState("");
   const [label, setLabel] = useState("");
-  const [topic, setTopic] = useState(""); // a grammar topic id
+  const [topic, setTopic] = useState([]); // grammar topic ids; a lesson shows with any of them
   // The open lesson lives in the URL (/lesprogramma/<id>), so lessons can link to each other.
   const route = useRoute();
   const openId = route.page === "lesprogramma" ? route.param : null;
