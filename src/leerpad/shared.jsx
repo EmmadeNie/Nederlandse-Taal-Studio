@@ -6,6 +6,8 @@ import { translate, useI18n } from "../i18n/context";
 import { ArrowSquareOut, ICONS, X } from "../icons";
 import { LabelChips, LabelFilter } from "./Labels";
 import { HoverAlt, otherLang } from "./HoverAlt";
+import { knownTopics } from "./grammarTopics";
+import { topicText } from "../components/topicLang";
 
 /** Icon + text in a card's meta row (links, files, note). Renders nothing without text. */
 export function MetaItem({ icon: Icon, children }) {
@@ -192,8 +194,8 @@ export function LinksEditor({ value, onChange, addLabel }) {
   );
 }
 
-/** Search + level (+ label) filter used above both boards. */
-export function BoardFilters({ search, setSearch, level, setLevel, label, setLabel, placeholder }) {
+/** Search + level (+ label, + grammar topic) filter used above both boards. */
+export function BoardFilters({ search, setSearch, level, setLevel, label, setLabel, topic, setTopic, topicIds, placeholder }) {
   const { t } = useI18n();
   return (
     <div className="filters lp-filters">
@@ -214,7 +216,27 @@ export function BoardFilters({ search, setSearch, level, setLevel, label, setLab
         <option value="none">{t("level.none")}</option>
       </select>
       {setLabel && <LabelFilter value={label} onChange={setLabel} />}
+      {setTopic && <TopicFilter value={topic} onChange={setTopic} ids={topicIds} />}
     </div>
+  );
+}
+
+/** Pick one grammar topic (of those in ids), in the UI language, by title. */
+function TopicFilter({ value, onChange, ids }) {
+  const { t, lang } = useI18n();
+  const options = knownTopics(ids)
+    .map((topic) => ({ id: topic.id, title: topicText(topic, lang).title }))
+    .sort((a, b) => a.title.localeCompare(b.title, lang));
+  if (!options.length) return null;
+  return (
+    <select value={value} onChange={(e) => onChange(e.target.value)} aria-label={t("lp.topicShort")}>
+      <option value="">{t("topics.all")}</option>
+      {options.map((o) => (
+        <option key={o.id} value={o.id}>
+          {o.title}
+        </option>
+      ))}
+    </select>
   );
 }
 
