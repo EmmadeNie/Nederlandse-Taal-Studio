@@ -18,8 +18,9 @@ export function matchesSearch({ title, titleEn, topicIds }, search) {
   return texts.some((x) => x && x.toLowerCase().includes(q));
 }
 
-export function matchesFilter({ title, titleEn, topicIds, level, labelIds }, search, levelFilter, labelFilter) {
+export function matchesFilter({ title, titleEn, topicIds, level, labelIds }, search, levelFilter, labelFilter, topicFilter) {
   if (labelFilter && !(labelIds || []).includes(labelFilter)) return false;
+  if (topicFilter && !(topicIds || []).includes(topicFilter)) return false;
   if (!matchesSearch({ title, titleEn, topicIds }, search)) return false;
   if (levelFilter === "none") return !level;
   if (levelFilter && level !== levelFilter) return false;

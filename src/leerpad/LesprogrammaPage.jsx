@@ -54,6 +54,7 @@ export default function LesprogrammaPage() {
   const [search, setSearch] = useState("");
   const [level, setLevel] = useState("");
   const [label, setLabel] = useState("");
+  const [topic, setTopic] = useState(""); // a grammar topic id
   // The open lesson lives in the URL (/lesprogramma/<id>), so lessons can link to each other.
   const route = useRoute();
   const openId = route.page === "lesprogramma" ? route.param : null;
@@ -258,6 +259,9 @@ export default function LesprogrammaPage() {
         setLevel={setLevel}
         label={label}
         setLabel={setLabel}
+        topic={topic}
+        setTopic={setTopic}
+        topicIds={[...new Set(lessons.flatMap((l) => l.topic_ids || []))]}
         placeholder={t("lp.searchLesson")}
       />
       {error && <div className="lp-error">{error}</div>}
@@ -267,7 +271,7 @@ export default function LesprogrammaPage() {
         <Board
           lanes={lanes}
           cards={lessons}
-          isCardVisible={(l) => matchesFilter(lessonFilterFields(l), search, level, label)}
+          isCardVisible={(l) => matchesFilter(lessonFilterFields(l), search, level, label, topic)}
           renderCard={(l) => (
             <>
             {isStudent && plannedIds?.has(l.id) && <span className="planned-badge">✓ <HoverAlt main={t("lp.onYourPath")} alt={translate(otherLang(lang), "lp.onYourPath")} /></span>}
