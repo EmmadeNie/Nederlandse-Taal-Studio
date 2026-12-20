@@ -51,6 +51,7 @@ export default function Drill({
   verbs = [],
   words = [],
   markSentences = [],
+  reflexive = [], // Invullen: wederkerende werkwoorden (verb form + voornaamwoord as gaps)
   pronounSentences = [],
   pronounKind = null,
   lesson = null,
@@ -76,9 +77,9 @@ export default function Drill({
   // Invullen: the words' marks in library sentences + every mark in the list's own sentences.
   const marked = useMemo(() => {
     if (!fill) return [];
-    const all = [...markQuestions(words, sentences), ...sentenceMarkQuestions(markSentences)];
+    const all = [...markQuestions(words, sentences), ...sentenceMarkQuestions(markSentences), ...reflexive];
     return [...new Map(all.map((q) => [q.id, q])).values()];
-  }, [fill, words, markSentences]);
+  }, [fill, words, markSentences, reflexive]);
   const pronouns = useMemo(() => (pron ? pronounQuestions(pronounSentences) : []), [pron, pronounSentences]);
   const markKinds = [...new Set(marked.map((q) => q.kind))];
   const pronounKinds = pron ? pronounKindsIn(pronounSentences) : [];
@@ -427,7 +428,7 @@ export default function Drill({
     />
   );
   // In English-hint mode the Dutch verb only shows once answered.
-  const showNl = !sentence || hint === "nl" || result;
+  const showNl = !sentence || hint === "nl" || result || fill; // Invullen (wederkerend): the Dutch verb is the hint
   // Invullen: the English sentence is the hint (before answering), unless switched off.
   const showEn = sentence?.en && (fill ? hint === "en" || peek || result : result);
   const canPeek = fill && sentence?.en && !showEn;
@@ -445,7 +446,7 @@ export default function Drill({
           <span className="vd-verb">
             {showNl ? verb.nl : <span lang="en">{shortEn(verb.en)}</span>}
             {showNl && verb.en && !sentence && <span className="dim"> · {verb.en}</span>}
-            {tenses.length > 1 && <span className="vd-tense"> · {t(`vd.tense.${current.tense || tense}`)}</span>}
+            {(tenses.length > 1 || (fill && current.tense)) && <span className="vd-tense"> · {t(`vd.tense.${current.tense || tense}`)}</span>}
           </span>
         )}
         {sentence && current.pieces ? (

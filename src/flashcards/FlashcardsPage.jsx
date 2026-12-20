@@ -12,7 +12,7 @@ import { ArrowCounterClockwise, Cards, CheckCircle, PencilSimpleLine, Textbox, X
 import FlashcardButton from "./FlashcardButton";
 import Practice from "./Practice";
 import Drill from "./Drill";
-import { fillCount, fillWordsOf, markSentencesOf, tenseForLesson } from "./conjugate";
+import { fillCount, fillWordsOf, markSentencesOf, reflexiveFillQuestions, tenseForLesson } from "./conjugate";
 import { deckKinds, verbsOf } from "./progress";
 import ProgressTab from "./ProgressTab";
 import { lessonPronounKind, withPronounsOf } from "./pronouns";
@@ -156,12 +156,13 @@ export default function FlashcardsPage() {
     const verbs = fill ? [] : verbsOf(items);
     const words = fill ? fillWordsOf(items) : [];
     const markSentences = fill ? markSentencesOf(items) : [];
+    const reflexive = fill ? reflexiveFillQuestions(items) : [];
     const drillDeck = decks.find((d) => d.id === drill);
     const title = drillLesson ? lessonTitle(lessonMap.get(drillLesson), lang) : drill === "alles" ? t("fc.all") : drillDeck && labelOf(drillDeck);
     // Start at the level of the lesson or set (one list only); "alles" starts at all levels.
     const levelOf = (src) => (src.lesson ? lessonMap.get(src.lesson)?.level : src.set ? getSet(src.set)?.level : null);
     const level = drill === "alles" ? null : levelOf(sources[0] || {});
-    if (verbs.length || words.length || markSentences.length) {
+    if (verbs.length || words.length || markSentences.length || reflexive.length) {
       if (!canPractise) return <PlanLockedPage onBack={() => navigate(pathFor("flashcards"))} />;
       return (
         <Drill
@@ -170,6 +171,7 @@ export default function FlashcardsPage() {
           verbs={verbs}
           words={words}
           markSentences={markSentences}
+          reflexive={reflexive}
           lesson={fill && drillLesson ? lessonMap.get(drillLesson) : null}
           {...finishProps(decks.find((d) => d.id === drill) || null, fill ? "invullen" : "vervoegen")}
           level={level}
