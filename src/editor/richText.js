@@ -4,7 +4,8 @@
  * become HTML the first time someone edits them.
  *
  * Everything is sanitized before it is shown: only formatting survives
- * (headings, lists, tables, links, colours, callouts, example blocks).
+ * (headings, lists, tables, links, colours, callouts, example blocks, the
+ * strong-verb overview).
  */
 import DOMPurify from "dompurify";
 import { marked } from "marked";
@@ -19,7 +20,7 @@ export const toHtml = (text) => {
 };
 
 /** An editor document with nothing in it. */
-export const isEmptyHtml = (html) => !html || html.replace(/<[^>]*>/g, "").trim() === "" && !/<(table|hr)/i.test(html);
+export const isEmptyHtml = (html) => !html || html.replace(/<[^>]*>/g, "").trim() === "" && !/<(table|hr|div data-verbs)/i.test(html);
 
 const purify = DOMPurify();
 
@@ -62,6 +63,6 @@ export const sanitize = (html) =>
       "ul", "ol", "li", "blockquote", "hr", "code", "pre",
       "table", "thead", "tbody", "tr", "th", "td", "colgroup", "col", "div",
     ],
-    ALLOWED_ATTR: ["href", "target", "rel", "class", "style", "colspan", "rowspan", "colwidth", "data-callout", "data-example", "data-color", "data-role", "data-kicker", "data-formula", "data-quiz"],
+    ALLOWED_ATTR: ["href", "target", "rel", "class", "style", "colspan", "rowspan", "colwidth", "data-callout", "data-example", "data-color", "data-role", "data-kicker", "data-formula", "data-quiz", "data-verbs"],
     ALLOW_DATA_ATTR: false,
   });
