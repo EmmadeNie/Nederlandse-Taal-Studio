@@ -328,7 +328,39 @@ const isSentence = (item) => item?.id?.startsWith("sentence.");
 
 /** How much Invullen some items give: their words marked in library sentences + the marks in their own sentences. */
 export const fillCount = (items) =>
-  fillWordsOf(items.filter((i) => !isSentence(i))).length + sentenceMarkQuestions(items.filter(isSentence)).length;
+  fillWordsOf(items.filter((i) => !isSentence(i))).length +
+  sentenceMarkQuestions(items.filter(isSentence)).length +
+  reflexiveFillQuestions(items).length;
+
+/* ----- Invullen: wederkerende werkwoorden ("Ik ___ ___ vergist." → heb … me) ----- */
+
+/** The kind of these questions (a mode in Invullen next to voorzetsel, voegwoord, …). */
+export const REFLEXIVE_KIND = "reflexief";
+const FILL_TENSES = ["present", "past", "perfect"];
+
+/** The wederkerende werkwoorden that are a marked verb part of these sentences. */
+const reflexiveVerbsIn = (list) =>
+  [...new Set(list.flatMap((s) => (s.parts || []).filter((p) => p.role === "persoonsvorm" || p.role === "werkwoord").map((p) => p.wordId)))]
+    .map((id) => id && getItem(id))
+    .filter((v) => v && isReflexive(v));
+
+/**
+ * Invullen for wederkerende werkwoorden: the verb form and the wederkerend
+ * voornaamwoord are the gaps, as in Vervoegen in zinnen, in every tense
+ * (perfectum: hulpwerkwoord + voltooid deelwoord + voornaamwoord). Reflexive
+ * verbs in a word list are asked in the library's sentences; a sentence list
+ * asks its own sentences. Sentences without a marked reflexive pronoun are left out.
+ */
+export function reflexiveFillQuestions(items) {
+  const own = items.filter(isSentence);
+  const fromWords = items.filter((i) => i && !isSentence(i) && isReflexive(i));
+  const fromSentences = reflexiveVerbsIn(own);
+  const questions = [
+    ...(fromWords.length ? FILL_TENSES.flatMap((tn) => gapQuestions(fromWords, sentences, tn)) : []),
+    ...(fromSentences.length ? FILL_TENSES.flatMap((tn) => gapQuestions(fromSentences, own, tn)) : []),
+  ];
+  return [...new Map(questions.map((q) => [q.id, { ...q, kind: REFLEXIVE_KIND }])).values()];
+}
 
 /** The sentences among some items that have marks (Invullen straight from a sentence list). */
 export const markSentencesOf = (items) => items.filter((i) => isSentence(i) && i.marks?.length);
@@ -404,7 +436,7 @@ export function lessonMarkKind(lesson, questions) {
   const kinds = [...new Set(questions.map((q) => q.kind))];
   if (kinds.length < 2) return null;
   const tags = (lesson?.topic_ids || []).flatMap((id) => getItem(id)?.grammarTags || []);
-  const byTopic = kinds.find((k) => tags.some((tag) => tag.startsWith(k) || (k === "lidwoord" && tag === "de-het")));
+  const byTopic = kinds.find((k) => tags.some((tag) => tag.startsWith(k) || (k === "lidwoord" && tag === "de-het") || (k === REFLEXIVE_KIND && tag === "reflexieve-werkwoorden")));
   if (byTopic || !lesson) return byTopic || null;
   const sentencesWith = (k) => new Set(questions.filter((q) => q.kind === k).map((q) => q.sentence?.id)).size;
   const total = new Set(questions.map((q) => q.sentence?.id)).size;
