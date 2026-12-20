@@ -1,17 +1,20 @@
-import { useContext, useMemo } from "react";
+import { useContext, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { navigate } from "../hooks/useRoute";
 import { useI18n } from "../i18n/context";
 import { InternalLinkContext } from "./internalLinks";
 import { sanitize, toHtml } from "../editor/richText";
 import { playVideoCard, withVideoCards } from "../editor/videoCards";
 import { withQuizzes } from "../editor/quizBlocks";
+import VerbPatterns from "./VerbPatterns";
 import "../editor/rich.css";
 
 /**
  * Shows an explanation: HTML from the rich editor, or older Markdown (GitHub
  * flavoured, converted). Always sanitized, see src/editor/richText.js.
  * Links to other pages of the app ("/lesprogramma/…") open in place;
- * other links open in a new tab.
+ * other links open in a new tab. A <div data-verbs> becomes the overview of
+ * strong verbs (VerbPatterns), drawn into the div.
  */
 export default function Markdown({ children, className }) {
   const { lang, t } = useI18n();
@@ -22,6 +25,13 @@ export default function Markdown({ children, className }) {
     () => withQuizzes(withVideoCards(sanitize(toHtml(children || "")), { playLabel }), { answerLabel }),
     [children, playLabel, answerLabel]
   );
+  // The blocks that React draws into the HTML: found again whenever the HTML changes.
+  const ref = useRef(null);
+  const [blocks, setBlocks] = useState([]);
+  useLayoutEffect(() => {
+    const found = html.includes("data-verbs") && ref.current ? [...ref.current.querySelectorAll("div[data-verbs]")] : [];
+    setBlocks((old) => (old.length || found.length ? found : old));
+  }, [html]);
   if (!html) return null;
 
   const onClick = (e) => {
@@ -43,7 +53,10 @@ export default function Markdown({ children, className }) {
   };
 
   return (
-    // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- clicks on the links inside; links are keyboard-reachable themselves
-    <div className={`rich ${className || ""}`} data-lang={lang} onClick={onClick} dangerouslySetInnerHTML={{ __html: html }} />
+    <>
+      {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- clicks on the links inside; links are keyboard-reachable themselves */}
+      <div ref={ref} className={`rich ${className || ""}`} data-lang={lang} onClick={onClick} dangerouslySetInnerHTML={{ __html: html }} />
+      {blocks.map((el, i) => createPortal(<VerbPatterns only={el.getAttribute("data-verbs")} />, el, `verbs-${i}`))}
+    </>
   );
 }
