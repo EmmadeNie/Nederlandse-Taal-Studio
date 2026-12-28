@@ -2,7 +2,7 @@
  * Paths of the app. Internal page ids stay English (they are also used as
  * translation keys); the paths people see and share are Dutch.
  *
- *   /leerpad                         my leerpad (students)
+ *   /leerpad                         my leerpad (students); /leerpad/<stap> opens that card
  *   /dashboard
  *   /lesprogramma
  *   /leerpaden, /leerpaden/<leerling>

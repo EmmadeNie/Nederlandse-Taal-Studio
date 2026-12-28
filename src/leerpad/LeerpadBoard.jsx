@@ -26,8 +26,10 @@ import { PlanLocked, usePlan } from "../auth/plan";
  * One student's leerpad. The student and the docent can create, rename and
  * delete lanes and drag steps around; only the docent plans lessons, adds
  * zijpaden, extras and notes. Reviewers only look.
+ *
+ * `openStepId`: a card to open, from the address (/leerpad/<step>).
  */
-export default function LeerpadBoard({ studentId }) {
+export default function LeerpadBoard({ studentId, openStepId }) {
   const { role, profile } = useAuth();
   const { canOpenLessons } = usePlan(); // Gratis / Onderweg: a card doesn't open
   const { t, lang } = useI18n();
@@ -46,6 +48,13 @@ export default function LeerpadBoard({ studentId }) {
   const [topic, setTopic] = useState([]); // grammar topic ids; a card shows with any of them
   const [openId, setOpenId] = useState(null);
   const [pickerLaneId, setPickerLaneId] = useState(null); // the lesson picker adds to this lane
+
+  // Open the card from the address once, then drop it there: closing or reloading must not reopen it.
+  useEffect(() => {
+    if (!openStepId) return;
+    setOpenId(openStepId);
+    navigate(pathFor("leerpad"), { replace: true });
+  }, [openStepId]);
 
   const load = useCallback(async () => {
     try {
