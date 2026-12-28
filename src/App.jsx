@@ -52,6 +52,10 @@ const PAGES = [
   { id: "plans", roles: ["leerling", "docent", "reviewer"], menuRoles: [] },
 ];
 
+// ?nieuw in the address: always show the "What's new" card, for any role and also after closing it.
+// Read once on load, because pages rewrite the query string.
+const PREVIEW_NEWS = new URLSearchParams(window.location.search).has("nieuw");
+
 // Pages that show a full-width board instead of a reading column.
 const BOARD_PAGES = new Set(["lesprogramma", "leerpaden", "leerpad"]);
 
@@ -292,8 +296,8 @@ function Studio() {
         {page === "plans" && <PlansPage />}
       </main>
 
-      {((role === "leerling" && profile.onboarded_at) || (import.meta.env.DEV && new URLSearchParams(window.location.search).has("nieuw"))) && !tourOpen && (
-        <WhatsNew profileId={profile.id} />
+      {((role === "leerling" && profile.onboarded_at) || PREVIEW_NEWS) && !tourOpen && (
+        <WhatsNew profileId={profile.id} preview={PREVIEW_NEWS} />
       )}
 
       {(tourOpen || (role === "leerling" && !profile.onboarded_at && !tourDone)) && (
