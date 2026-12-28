@@ -236,6 +236,7 @@ export default function LeerpadenPage() {
 export function MijnLeerpadPage() {
   const { profile } = useAuth();
   const { t } = useI18n();
+  const route = useRoute(); // /leerpad/<step>: open that card
   return (
     <>
       <div className="lp-page-head">
@@ -245,7 +246,7 @@ export function MijnLeerpadPage() {
           <ICONS.lesprogramma aria-hidden="true" /> {t("lp.browse")}
         </button>
       </div>
-      <LeerpadBoard studentId={profile.id} />
+      <LeerpadBoard studentId={profile.id} openStepId={route.page === "leerpad" ? route.param : null} />
     </>
   );
 }

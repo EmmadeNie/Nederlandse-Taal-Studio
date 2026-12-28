@@ -15,8 +15,10 @@ export function scheduledLabel(video, lang) {
 }
 
 /** The visible videos of these topics, in topic order, each video once. */
-export function useTopicsVideos(topicIds) {
-  const all = useSeesScheduled();
+export const useTopicsVideos = (topicIds) => topicsVideos(topicIds, { all: useSeesScheduled() });
+
+/** The same outside a component; `all`: also the videos that are not out yet. */
+export function topicsVideos(topicIds, { all = false } = {}) {
   const seen = new Set();
   return topicIds
     .flatMap((id) => {
