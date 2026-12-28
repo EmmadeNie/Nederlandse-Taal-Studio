@@ -9,6 +9,8 @@
  *   <div data-formula><p>op + bellen = opbellen</p></div>   the building block, big
  *   <div data-quiz><p>Ik ___ mijn moeder ___.</p><p>Ik bel mijn moeder op.</p></div>
  *                                                 a question; the rest is the answer, behind a click
+ *   <div data-verbs></div>                        the overview of strong verbs by vowel pattern;
+ *                                                 data-verbs="ij-ee-e,ie-oo-o" shows only those groups
  */
 import { Extension, Mark, Node, mergeAttributes } from "@tiptap/core";
 import { Plugin, TextSelection } from "@tiptap/pm/state";
@@ -210,8 +212,43 @@ export const Quiz = Node.create({
   },
 });
 
+/** The overview of strong verbs (src/data/strongVerbs.json), drawn by the app where it sits. */
+export const Verbs = Node.create({
+  name: "verbs",
+  group: "block",
+  atom: true,
+  draggable: true,
+
+  addAttributes() {
+    return {
+      only: {
+        default: "",
+        parseHTML: (el) => el.getAttribute("data-verbs") || "",
+        renderHTML: (attrs) => ({ "data-verbs": attrs.only || "" }),
+      },
+    };
+  },
+
+  parseHTML() {
+    return [{ tag: "div[data-verbs]" }];
+  },
+
+  renderHTML({ HTMLAttributes }) {
+    return ["div", HTMLAttributes];
+  },
+
+  addCommands() {
+    return {
+      insertVerbs:
+        () =>
+        ({ commands }) =>
+          commands.insertContent({ type: this.name }),
+    };
+  },
+});
+
 // Blocks you can't put the cursor right before or after by clicking.
-const BOXES = new Set(["table", "callout", "example", "formula", "quiz"]);
+const BOXES = new Set(["table", "callout", "example", "formula", "quiz", "verbs"]);
 
 /**
  * Click in the space between two blocks where one is a table or box: a new
@@ -283,5 +320,6 @@ export const extensions = [
   Kicker,
   Formula,
   Quiz,
+  Verbs,
   ClickBetweenBlocks,
 ];

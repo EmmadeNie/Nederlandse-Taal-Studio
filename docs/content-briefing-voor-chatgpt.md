@@ -499,6 +499,11 @@ Gebruik in elke uitleg dezelfde bouwstenen, zodat een leerling ze overal herkent
 - **Even oefenen**: de eerste `<p>` is de vraag (`___` wordt een invullijn), de rest het
   antwoord, dat pas na "Laat antwoord zien" verschijnt:
   `<div data-quiz><p>Ik ___ mijn moeder ___. (opbellen)</p><p>Ik bel mijn moeder op.</p></div>`
+- **Overzicht sterke werkwoorden**: `<div data-verbs=""></div>` toont alle sterke werkwoorden per
+  klinkerpatroon, met zoeken en een oefenstand (de lijst staat in `src/data/strongVerbs.json`).
+  Alleen een paar patronen: `<div data-verbs="ij-ee-e,ie-oo-o"></div>`. Patronen: `ij-ee-e`,
+  `ie-oo-o`, `ui-oo-o`, `i-o-o`, `e-o-o`, `e-ie-o`, `e-a-e`, `e-a-o`, `i-a-e`, `x-ie-x`, `a-oe-a`,
+  `a-i-a`, `cht`, `loners`.
 
 Richtlijnen: één regel per Regel-kader; per stap hooguit één Tip of Let op; liever twee
 korte voorbeeldzinnen dan een lange alinea; kleur alleen wat de regel laat zien.

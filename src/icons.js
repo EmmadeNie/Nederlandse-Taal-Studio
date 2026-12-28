@@ -188,6 +188,7 @@ export {
 /** The rich-text editor's toolbar. */
 export {
   Translate,
+  Books,
   ArrowClockwise,
   ArrowCounterClockwise,
   Columns,

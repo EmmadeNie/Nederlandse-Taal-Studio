@@ -1,0 +1,140 @@
+{
+ "_about": "Strong and irregular verbs by vowel pattern, for the <div data-verbs> block in explanations. Per verb: infinitive, past singular, past plural, participle, English, auxiliary (h = hebben, z = zijn, hz = both, empty = no perfect). [brackets] mark the part that changes.",
+ "groups": [
+  {"id": "ij-ee-e", "pattern": ["IJ", "EE", "E"], "note": {"nl": "De grootste groep. Bijna elk werkwoord met ij in de infinitief doet zo.", "en": "The biggest group. Almost every verb with ij in the infinitive follows it."}, "verbs": [
+   ["bl[ij]ven", "bl[ee]f", "bl[e]ven", "gebl[e]ven", "stay", "z"],
+   ["schr[ij]ven", "schr[ee]f", "schr[e]ven", "geschr[e]ven", "write", "h"],
+   ["k[ij]ken", "k[ee]k", "k[e]ken", "gek[e]ken", "look, watch", "h"],
+   ["kr[ij]gen", "kr[ee]g", "kr[e]gen", "gekr[e]gen", "get, receive", "h"],
+   ["l[ij]ken", "l[ee]k", "l[e]ken", "gel[e]ken", "seem, look like", "h"],
+   ["r[ij]den", "r[ee]d", "r[e]den", "ger[e]den", "drive, ride", "hz"],
+   ["st[ij]gen", "st[ee]g", "st[e]gen", "gest[e]gen", "rise", "z"],
+   ["b[ij]ten", "b[ee]t", "b[e]ten", "geb[e]ten", "bite", "h"],
+   ["begr[ij]pen", "begr[ee]p", "begr[e]pen", "begr[e]pen", "understand", "h"],
+   ["gr[ij]pen", "gr[ee]p", "gr[e]pen", "gegr[e]pen", "grab", "h"],
+   ["w[ij]zen", "w[ee]s", "w[e]zen", "gew[e]zen", "point", "h"],
+   ["sn[ij]den", "sn[ee]d", "sn[e]den", "gesn[e]den", "cut", "h"],
+   ["verdw[ij]nen", "verdw[ee]n", "verdw[e]nen", "verdw[e]nen", "disappear", "z"],
+   ["sch[ij]nen", "sch[ee]n", "sch[e]nen", "gesch[e]nen", "shine, seem", "h"],
+   ["zw[ij]gen", "zw[ee]g", "zw[e]gen", "gezw[e]gen", "keep quiet", "h"],
+   ["vergel[ij]ken", "vergel[ee]k", "vergel[e]ken", "vergel[e]ken", "compare", "h"]
+  ]},
+  {"id": "ie-oo-o", "pattern": ["IE", "OO", "O"], "note": {"nl": "Let op: in het meervoud wordt s een z, en bij twee werkwoorden een r.", "en": "Watch the s → z and s → r in the plural."}, "verbs": [
+   ["b[ie]den", "b[oo]d", "b[o]den", "geb[o]den", "offer", "h"],
+   ["verb[ie]den", "verb[oo]d", "verb[o]den", "verb[o]den", "forbid", "h"],
+   ["k[ie]zen", "k[oo]s", "k[o]zen", "gek[o]zen", "choose", "h"],
+   ["verl[ie]zen", "verl[oo]r", "verl[o]ren", "verl[o]ren", "lose", "h"],
+   ["vr[ie]zen", "vr[oo]r", "vr[o]ren", "gevr[o]ren", "freeze", "h"],
+   ["vl[ie]gen", "vl[oo]g", "vl[o]gen", "gevl[o]gen", "fly", "hz"],
+   ["l[ie]gen", "l[oo]g", "l[o]gen", "gel[o]gen", "tell a lie", "h"],
+   ["gen[ie]ten", "gen[oo]t", "gen[o]ten", "gen[o]ten", "enjoy", "h"],
+   ["sch[ie]ten", "sch[oo]t", "sch[o]ten", "gesch[o]ten", "shoot", "h"],
+   ["g[ie]ten", "g[oo]t", "g[o]ten", "geg[o]ten", "pour", "h"]
+  ]},
+  {"id": "ui-oo-o", "pattern": ["UI", "OO", "O"], "note": {"nl": "De tweeling van IE → OO → O: dezelfde verleden tijd en hetzelfde deelwoord, maar ui in de infinitief.", "en": "The twin of IE → OO → O: same past and participle, ui in the infinitive."}, "verbs": [
+   ["sl[ui]ten", "sl[oo]t", "sl[o]ten", "gesl[o]ten", "close", "h"],
+   ["r[ui]ken", "r[oo]k", "r[o]ken", "ger[o]ken", "smell", "h"],
+   ["b[ui]gen", "b[oo]g", "b[o]gen", "geb[o]gen", "bend", "h"],
+   ["kr[ui]pen", "kr[oo]p", "kr[o]pen", "gekr[o]pen", "crawl", "hz"],
+   ["d[ui]ken", "d[oo]k", "d[o]ken", "ged[o]ken", "dive", "hz"],
+   ["fl[ui]ten", "fl[oo]t", "fl[o]ten", "gefl[o]ten", "whistle", "h"],
+   ["sch[ui]ven", "sch[oo]f", "sch[o]ven", "gesch[o]ven", "push, slide", "h"]
+  ]},
+  {"id": "i-o-o", "pattern": ["I", "O", "O"], "note": {"nl": "Een korte i met twee medeklinkers erachter: nk, ng, nd, nn.", "en": "Short i followed by two consonants: nk, ng, nd, nn."}, "verbs": [
+   ["dr[i]nken", "dr[o]nk", "dr[o]nken", "gedr[o]nken", "drink", "h"],
+   ["z[i]ngen", "z[o]ng", "z[o]ngen", "gez[o]ngen", "sing", "h"],
+   ["v[i]nden", "v[o]nd", "v[o]nden", "gev[o]nden", "find, think", "h"],
+   ["b[i]nden", "b[o]nd", "b[o]nden", "geb[o]nden", "tie", "h"],
+   ["kl[i]nken", "kl[o]nk", "kl[o]nken", "gekl[o]nken", "sound", "h"],
+   ["spr[i]ngen", "spr[o]ng", "spr[o]ngen", "gespr[o]ngen", "jump", "hz"],
+   ["beg[i]nnen", "beg[o]n", "beg[o]nnen", "beg[o]nnen", "begin", "z"],
+   ["w[i]nnen", "w[o]n", "w[o]nnen", "gew[o]nnen", "win", "h"],
+   ["z[i]nken", "z[o]nk", "z[o]nken", "gez[o]nken", "sink", "z"],
+   ["st[i]nken", "st[o]nk", "st[o]nken", "gest[o]nken", "stink", "h"],
+   ["dw[i]ngen", "dw[o]ng", "dw[o]ngen", "gedw[o]ngen", "force", "h"],
+   ["kr[i]mpen", "kr[o]mp", "kr[o]mpen", "gekr[o]mpen", "shrink", "z"],
+   ["schr[i]kken", "schr[o]k", "schr[o]kken", "geschr[o]kken", "be startled", "z"]
+  ]},
+  {"id": "e-o-o", "pattern": ["E", "O", "O"], "note": {"nl": "Zoals I → O → O, maar met een korte e.", "en": "Like I → O → O, but with a short e."}, "verbs": [
+   ["tr[e]kken", "tr[o]k", "tr[o]kken", "getr[o]kken", "pull, move", "hz"],
+   ["zw[e]mmen", "zw[o]m", "zw[o]mmen", "gezw[o]mmen", "swim", "hz"],
+   ["sch[e]nken", "sch[o]nk", "sch[o]nken", "gesch[o]nken", "pour, give", "h"],
+   ["v[e]chten", "v[o]cht", "v[o]chten", "gev[o]chten", "fight", "h"],
+   ["sm[e]lten", "sm[o]lt", "sm[o]lten", "gesm[o]lten", "melt", "z"],
+   ["z[e]nden", "z[o]nd", "z[o]nden", "gez[o]nden", "send", "h"],
+   ["sch[e]lden", "sch[o]ld", "sch[o]lden", "gesch[o]lden", "scold, swear", "h"],
+   ["g[e]lden", "g[o]ld", "g[o]lden", "geg[o]lden", "apply, count", "h"]
+  ]},
+  {"id": "e-ie-o", "pattern": ["E", "IE", "O"], "note": {"nl": "Een korte e met l of r en nog een medeklinker.", "en": "Short e plus l or r and a consonant."}, "verbs": [
+   ["h[e]lpen", "h[ie]lp", "h[ie]lpen", "geh[o]lpen", "help", "h"],
+   ["st[e]rven", "st[ie]rf", "st[ie]rven", "gest[o]rven", "die", "z"],
+   ["w[e]rpen", "w[ie]rp", "w[ie]rpen", "gew[o]rpen", "throw", "h"],
+   ["bed[e]rven", "bed[ie]rf", "bed[ie]rven", "bed[o]rven", "spoil", "hz"],
+   ["w[e]rven", "w[ie]rf", "w[ie]rven", "gew[o]rven", "recruit", "h"]
+  ]},
+  {"id": "e-a-e", "pattern": ["E", "A", "E"], "note": {"nl": "Het deelwoord krijgt weer de klinker van de infinitief.", "en": "The participle goes back to the infinitive vowel."}, "verbs": [
+   ["g[e]ven", "g[a]f", "g[a]ven", "geg[e]ven", "give", "h"],
+   ["l[e]zen", "l[a]s", "l[a]zen", "gel[e]zen", "read", "h"],
+   ["[e]ten", "[a]t", "[a]ten", "geg[e]ten", "eat", "h"],
+   ["verg[e]ten", "verg[a]t", "verg[a]ten", "verg[e]ten", "forget", "hz"],
+   ["m[e]ten", "m[a]t", "m[a]ten", "gem[e]ten", "measure", "h"],
+   ["gen[e]zen", "gen[a]s", "gen[a]zen", "gen[e]zen", "heal, recover", "hz"],
+   ["tr[e]den", "tr[a]d", "tr[a]den", "getr[e]den", "step", "hz"]
+  ]},
+  {"id": "e-a-o", "pattern": ["E", "A", "O"], "note": {"nl": "Dezelfde verleden tijd als E → A → E, maar een o in het deelwoord.", "en": "Same past as E → A → E, but an o in the participle."}, "verbs": [
+   ["n[e]men", "n[a]m", "n[a]men", "gen[o]men", "take", "h"],
+   ["spr[e]ken", "spr[a]k", "spr[a]ken", "gespr[o]ken", "speak", "h"],
+   ["br[e]ken", "br[a]k", "br[a]ken", "gebr[o]ken", "break", "hz"],
+   ["st[e]ken", "st[a]k", "st[a]ken", "gest[o]ken", "stab, stick", "h"],
+   ["st[e]len", "st[a]l", "st[a]len", "gest[o]len", "steal", "h"],
+   ["bev[e]len", "bev[a]l", "bev[a]len", "bev[o]len", "order", "h"]
+  ]},
+  {"id": "i-a-e", "pattern": ["I", "A", "E"], "note": {"nl": "Drie alledaagse werkwoorden. Zitten en liggen moet je gewoon kennen.", "en": "Three everyday verbs; liggen and zitten are worth knowing by heart."}, "verbs": [
+   ["z[i]tten", "z[a]t", "z[a]ten", "gez[e]ten", "sit", "h"],
+   ["l[i]ggen", "l[a]g", "l[a]gen", "gel[e]gen", "lie, be located", "h"],
+   ["b[i]dden", "b[a]d", "b[a]den", "geb[e]den", "pray", "h"]
+  ]},
+  {"id": "x-ie-x", "title": {"nl": "A/O/OE/OU → IE → terug", "en": "A/O/OE/OU → IE → back"}, "note": {"nl": "Boemerang: ie in de verleden tijd, daarna terug naar de klinker van de infinitief.", "en": "Boomerang: ie in the past, then back to the infinitive vowel."}, "verbs": [
+   ["sl[a]pen", "sl[ie]p", "sl[ie]pen", "gesl[a]pen", "sleep", "h"],
+   ["l[a]ten", "l[ie]t", "l[ie]ten", "gel[a]ten", "let, leave", "h"],
+   ["bl[a]zen", "bl[ie]s", "bl[ie]zen", "gebl[a]zen", "blow", "h"],
+   ["v[a]llen", "v[ie]l", "v[ie]len", "gev[a]llen", "fall", "z"],
+   ["l[o]pen", "l[ie]p", "l[ie]pen", "gel[o]pen", "walk", "hz"],
+   ["r[oe]pen", "r[ie]p", "r[ie]pen", "ger[oe]pen", "call", "h"],
+   ["h[ou]den", "h[ie]ld", "h[ie]lden", "geh[ou]den", "hold, keep", "h"]
+  ]},
+  {"id": "a-oe-a", "pattern": ["A", "OE", "A"], "note": {"nl": "Boemerang met oe in de verleden tijd.", "en": "Boomerang with oe in the past."}, "verbs": [
+   ["dr[a]gen", "dr[oe]g", "dr[oe]gen", "gedr[a]gen", "carry, wear", "h"],
+   ["sl[aa]n", "sl[oe]g", "sl[oe]gen", "gesl[a]gen", "hit", "h"],
+   ["v[a]ren", "v[oe]r", "v[oe]ren", "gev[a]ren", "sail", "hz"],
+   ["gr[a]ven", "gr[oe]f", "gr[oe]ven", "gegr[a]ven", "dig", "h"]
+  ]},
+  {"id": "a-i-a", "pattern": ["A", "I", "A"], "note": {"nl": "Boemerang met een korte i in de verleden tijd.", "en": "Boomerang with a short i in the past."}, "verbs": [
+   ["h[a]ngen", "h[i]ng", "h[i]ngen", "geh[a]ngen", "hang", "h"],
+   ["v[a]ngen", "v[i]ng", "v[i]ngen", "gev[a]ngen", "catch", "h"],
+   ["g[aa]n", "g[i]ng", "g[i]ngen", "geg[aa]n", "go", "z"]
+  ]},
+  {"id": "cht", "pattern": ["…", "-CHT", "-CHT"], "note": {"nl": "Verleden tijd en deelwoord eindigen allebei op -cht. Let op: mogen → gemogen.", "en": "Past and participle both end in -cht. Watch out: mogen → gemogen."}, "verbs": [
+   ["br[eng]en", "br[acht]", "br[acht]en", "gebr[acht]", "bring", "h"],
+   ["d[enk]en", "d[acht]", "d[acht]en", "ged[acht]", "think", "h"],
+   ["k[op]en", "k[ocht]", "k[ocht]en", "gek[ocht]", "buy", "h"],
+   ["z[oek]en", "z[ocht]", "z[ocht]en", "gez[ocht]", "look for", "h"],
+   ["m[og]en", "m[ocht]", "m[ocht]en", "gem[og]en", "be allowed to", "h"]
+  ]},
+  {"id": "loners", "title": {"nl": "Losse gevallen", "en": "Loners"}, "note": {"nl": "Geen patroon, maar je gebruikt ze elke dag. Leer ze uit je hoofd.", "en": "No pattern, but you use them every day. Learn these by heart."}, "verbs": [
+   ["z[ij]n", "w[a]s", "w[a]ren", "gew[ee]st", "be", "z"],
+   ["h[e]bben", "h[a]d", "h[a]dden", "geh[a]d", "have", "h"],
+   ["d[oe]n", "d[ee]d", "d[e]den", "ged[aa]n", "do", "h"],
+   ["st[aa]n", "st[o]nd", "st[o]nden", "gest[aa]n", "stand", "h"],
+   ["k[o]men", "k[wa]m", "k[wa]men", "gek[o]men", "come", "z"],
+   ["z[ie]n", "z[a]g", "z[a]gen", "gez[ie]n", "see", "h"],
+   ["z[e]ggen", "z[ei]", "z[ei]den", "gez[e]gd", "say", "h"],
+   ["w[e]ten", "w[i]st", "w[i]sten", "gew[e]ten", "know", "h"],
+   ["w[o]rden", "w[e]rd", "w[e]rden", "gew[o]rden", "become", "z"],
+   ["k[u]nnen", "k[o]n", "k[o]nden", "gek[u]nd", "can", "h"],
+   ["w[i]llen", "w[i]lde / w[ou]", "w[i]lden", "gew[i]ld", "want", "h"],
+   ["z[u]llen", "z[ou]", "z[ou]den", "", "will, shall", ""],
+   ["vr[a]gen", "vr[oe]g", "vr[oe]gen", "gevr[aa]gd", "ask", "h"]
+  ]}
+ ]
+}

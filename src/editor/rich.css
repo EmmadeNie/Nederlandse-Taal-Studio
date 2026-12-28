@@ -5,6 +5,7 @@
   --label-tip: "Tip";
   --label-letop: "Let op";
   --label-voorbeeld: "Voorbeeld";
+  --label-verbs: "Overzicht sterke werkwoorden";
   font-size: 0.9rem;
   line-height: 1.6;
   color: var(--text);
@@ -16,6 +17,7 @@
   --label-tip: "Tip";
   --label-letop: "Watch out";
   --label-voorbeeld: "Example";
+  --label-verbs: "Strong verb overview";
 }
 
 .rich > :first-child {
@@ -657,4 +659,217 @@
   display: inline-block;
   margin-top: 0.3rem;
   font-size: 0.82rem;
+}
+
+/* ----- Strong verbs by vowel pattern (<div data-verbs>, VerbPatterns.jsx) ----- */
+.rich div[data-verbs] {
+  margin: 0.6rem 0 1rem;
+}
+
+/* In the editor: a placeholder; the app draws the overview. */
+.ProseMirror div[data-verbs] {
+  padding: 0.9rem 1rem;
+  border: 1px dashed color-mix(in srgb, var(--text-dim) 60%, transparent);
+  border-radius: 10px;
+  color: var(--text-dim);
+  font-weight: 600;
+}
+
+.ProseMirror div[data-verbs]::before {
+  content: var(--label-verbs);
+}
+
+.ProseMirror div[data-verbs].ProseMirror-selectednode {
+  outline: 2px solid var(--accent);
+}
+
+.sw {
+  overflow-wrap: normal;
+}
+
+.sw-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+}
+
+.sw-search {
+  flex: 1 1 14rem;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-size: 16px; /* no zoom on iPhone */
+}
+
+.sw button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.sw-toggle {
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-weight: 600 !important;
+}
+
+.sw-toggle[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+.sw-chips {
+  contain: inline-size; /* a long row scrolls instead of widening the page */
+  display: flex;
+  gap: 0.35rem;
+  overflow-x: auto;
+  padding-bottom: 0.2rem;
+  margin-bottom: 0.4rem;
+}
+
+.sw-chips button {
+  flex: none;
+  min-height: 34px;
+  padding: 0 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: none;
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.sw-chips button[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.sw :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.sw-group {
+  margin-top: 0.8rem;
+  padding: 0.8rem 0.95rem 0.4rem;
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+
+.sw-hd {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.2rem 0.8rem;
+}
+
+.rich .sw-hd h4 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.sw-hd span,
+.sw-note {
+  color: var(--text-dim);
+  font-size: 0.8rem;
+}
+
+.rich .sw-note {
+  margin: 0.15rem 0 0.3rem;
+}
+
+.rich .sw-table {
+  display: table;
+  width: 100%;
+  margin: 0;
+}
+
+.rich .sw-table td {
+  min-width: 0;
+}
+
+.sw-v {
+  color: var(--role-part);
+  font-weight: 700;
+}
+
+.sw-inf {
+  font-weight: 600;
+}
+
+.sw-pl,
+.sw-aux,
+.sw-table .sw-en {
+  color: var(--text-dim);
+}
+
+.sw-aux {
+  font-size: 0.78rem;
+}
+
+.sw-en-inline {
+  display: none;
+}
+
+.sw-none {
+  color: var(--text-dim);
+}
+
+/* Practice mode: past and participle blurred until tapped. */
+.sw-reveal {
+  display: block;
+  width: 100%;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+}
+
+.sw-reveal > span {
+  filter: blur(6px);
+  user-select: none;
+}
+
+.sw-reveal.on > span {
+  filter: none;
+}
+
+/* Phone: the meaning moves under the infinitive. */
+@media (max-width: 560px) {
+  .sw-table .sw-en {
+    display: none;
+  }
+
+  .sw-en-inline {
+    display: block;
+    color: var(--text-dim);
+    font-size: 0.75rem;
+    font-weight: 400;
+  }
+
+  .rich .sw-table th,
+  .rich .sw-table td {
+    padding-right: 0.5rem;
+  }
+
+  .sw-pl {
+    display: block;
+  }
 }

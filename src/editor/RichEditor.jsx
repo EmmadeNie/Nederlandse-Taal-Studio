@@ -6,6 +6,7 @@ import { pathFor } from "../routes";
 import {
   ArrowClockwise,
   ArrowCounterClockwise,
+  Books,
   Columns,
   Equals,
   Eraser,
@@ -249,6 +250,9 @@ function Toolbar({ editor, lessons, excludeLessonId }) {
         </Btn>
         <Btn label={t("re.quiz")} on={() => chain().insertQuiz(t("re.quizQuestion"), t("re.quizAnswer")).run()}>
           <Question />
+        </Btn>
+        <Btn label={t("re.verbs")} on={() => chain().insertVerbs().run()}>
+          <Books />
         </Btn>
         <Btn
           label={t("re.table")}
