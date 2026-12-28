@@ -2,10 +2,10 @@
  * Paths of the app. Internal page ids stay English (they are also used as
  * translation keys); the paths people see and share are Dutch.
  *
- *   /leerpad                         my leerpad (students); /leerpad/<stap> opens that card
+ *   /leerpad, /leerpad/<les>         my leerpad (students), with that card open
  *   /dashboard
  *   /lesprogramma
- *   /leerpaden, /leerpaden/<leerling>
+ *   /leerpaden, /leerpaden/<leerling>, /leerpaden/<leerling>/<les>
  *   /bibliotheek/<tab>, /bibliotheek/grammatica/<onderwerp>, /bibliotheek/videos?level=A1
  *   /feedback, /voorstellen, /voorstellen/<id>, /gebruikers
  *   /abonnement                      the plans (Gratis, Onderweg, Compleet, Partner)
@@ -37,6 +37,7 @@ const PAGE_BY_PATH = Object.fromEntries(Object.entries(PATHS).map(([page, path])
 
 /**
  * "/bibliotheek/grammatica/perfectum" → { page: "topics", param: "perfectum" }.
+ * "/leerpaden/emma/<les>" → { page: "leerpaden", param: "emma", sub: "<les>" } (a card on that leerpad).
  * Returns null for "/" and unknown paths.
  */
 export function resolvePath(pathname) {
@@ -48,12 +49,12 @@ export function resolvePath(pathname) {
     return page ? { page, param: parts[2] ?? null } : null;
   }
   const page = PAGE_BY_PATH[`/${parts[0]}`];
-  return page ? { page, param: parts[1] ?? null } : null;
+  return page ? { page, param: parts[1] ?? null, sub: parts[2] ?? null } : null;
 }
 
-export function pathFor(page, param) {
+export function pathFor(page, param, sub) {
   const base = PATHS[page] || "/";
-  return param ? `${base}/${encodeURIComponent(param)}` : base;
+  return [base, param, param && sub].filter(Boolean).map((part, i) => (i ? encodeURIComponent(part) : part)).join("/");
 }
 
 /** Grammar topics have ids like "topic.perfectum"; their path uses "perfectum". */

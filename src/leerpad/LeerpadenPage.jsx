@@ -5,7 +5,7 @@ import { useUrlParams } from "../hooks/useUrlParams";
 import { navigate, useRoute } from "../hooks/useRoute";
 import { pathFor, slugify } from "../routes";
 import LeerpadBoard from "./LeerpadBoard";
-import { listStudents, setInLes } from "./api";
+import { listStudents, setInLes, stepStudent } from "./api";
 import { ChalkboardTeacher, EnvelopeSimple, ICONS } from "../icons";
 
 /** Many students → a search field above the dropdown. */
@@ -47,7 +47,8 @@ function withSlugs(students) {
 }
 
 /**
- * Docent and reviewers: pick a student and see their leerpad (/leerpaden/<leerling>).
+ * Docent and reviewers: pick a student and see their leerpad (/leerpaden/<leerling>),
+ * with a card open on /leerpaden/<leerling>/<les>.
  * The docent can also prepare a leerling who has no account yet.
  */
 export default function LeerpadenPage() {
@@ -78,24 +79,42 @@ export default function LeerpadenPage() {
   // Lesleerlingen: the students the docent actually teaches, one click away.
   const taught = students?.filter((s) => s.in_les) ?? [];
 
-  const current =
+  const named =
     students?.find((s) => s.slug === route.param) ||
-    students?.find((s) => s.id === route.param || s.id === legacyStudentId) ||
+    students?.find((s) => s.id === route.param || s.id === legacyStudentId);
+
+  // A link to a card without a (known) student: look up whose leerpad it is on.
+  const [owner, setOwner] = useState(null); // { stepId, studentId }
+  const lookUp = students && !named && route.sub && owner?.stepId !== route.sub ? route.sub : null;
+  useEffect(() => {
+    if (!lookUp) return;
+    let stale = false;
+    stepStudent(lookUp)
+      .catch(() => null)
+      .then((studentId) => !stale && setOwner({ stepId: lookUp, studentId }));
+    return () => {
+      stale = true;
+    };
+  }, [lookUp]);
+  const ofCard = named || (route.sub && owner?.stepId === route.sub && students?.find((s) => s.id === owner.studentId));
+
+  const current =
+    ofCard ||
     // Plain /leerpaden: back to the one last looked at, else the first lesleerling.
     (!route.param && students?.find((s) => s.id === readLast())) ||
     taught[0] ||
     students?.[0];
 
   useEffect(() => {
-    if (current) writeLast(current.id);
-  }, [current]);
+    if (current && !lookUp) writeLast(current.id);
+  }, [current, lookUp]);
 
   // Keep the address bar on the student shown (also turns old ?student=<id> links into paths).
   useEffect(() => {
-    if (current && route.param !== current.slug) {
-      navigate(pathFor("leerpaden", current.slug), { replace: true });
+    if (current && !lookUp && route.param !== current.slug) {
+      navigate(pathFor("leerpaden", current.slug, ofCard && route.sub), { replace: true });
     }
-  }, [current, route.param]);
+  }, [current, ofCard, lookUp, route.param, route.sub]);
 
   const choose = (s) => navigate(pathFor("leerpaden", s.slug));
   const shown = students?.filter((s) => s.name.toLowerCase().includes(filter.toLowerCase())) ?? [];
@@ -141,7 +160,7 @@ export default function LeerpadenPage() {
         {t("lpd.intro")} {isDocent ? t("lpd.introDocent") : t("lpd.introReviewer")}
       </p>
       {error && <div className="lp-error">{error}</div>}
-      {students === null ? (
+      {students === null || lookUp ? (
         <p className="dim">{t("common.loading")}</p>
       ) : students.length === 0 ? (
         <div className="lp-students-row">
@@ -225,7 +244,12 @@ export default function LeerpadenPage() {
               </button>
             )}
           </div>
-          <LeerpadBoard key={`board-${current.id}`} studentId={current.id} />
+          <LeerpadBoard
+            key={`board-${current.id}`}
+            studentId={current.id}
+            openId={route.sub}
+            setOpenId={(id) => navigate(pathFor("leerpaden", current.slug, id))}
+          />
         </>
       )}
     </>
@@ -236,7 +260,7 @@ export default function LeerpadenPage() {
 export function MijnLeerpadPage() {
   const { profile } = useAuth();
   const { t } = useI18n();
-  const route = useRoute(); // /leerpad/<step>: open that card
+  const route = useRoute();
   return (
     <>
       <div className="lp-page-head">
@@ -246,7 +270,11 @@ export function MijnLeerpadPage() {
           <ICONS.lesprogramma aria-hidden="true" /> {t("lp.browse")}
         </button>
       </div>
-      <LeerpadBoard studentId={profile.id} openStepId={route.page === "leerpad" ? route.param : null} />
+      <LeerpadBoard
+        studentId={profile.id}
+        openId={route.page === "leerpad" ? route.param : null}
+        setOpenId={(id) => navigate(pathFor("leerpad", id))}
+      />
     </>
   );
 }

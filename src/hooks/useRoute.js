@@ -12,11 +12,11 @@ function subscribe(callback) {
 
 const getPath = () => window.location.pathname;
 
-/** Current route: { pathname, page, param } (page/param are null for "/" or unknown paths). */
+/** Current route: { pathname, page, param, sub } (page/param/sub are null for "/" or unknown paths). */
 export function useRoute() {
   const pathname = useSyncExternalStore(subscribe, getPath, () => "/");
   const resolved = resolvePath(pathname);
-  return { pathname, page: resolved?.page ?? null, param: resolved?.param ?? null };
+  return { pathname, page: resolved?.page ?? null, param: resolved?.param ?? null, sub: resolved?.sub ?? null };
 }
 
 /**

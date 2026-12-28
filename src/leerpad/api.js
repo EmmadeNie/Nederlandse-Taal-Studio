@@ -130,6 +130,16 @@ export const setInLes = (studentId, taught) =>
 export const ensureLeerpad = (studentId) =>
   supabase.rpc("ensure_leerpad_lanes", { student: studentId }).then(check);
 
+/** Whose leerpad a card is on (null: no such card). */
+export const stepStudent = (stepId) =>
+  supabase
+    .from("steps")
+    .select("student_id")
+    .eq("id", stepId)
+    .maybeSingle()
+    .then(check)
+    .then((row) => row?.student_id ?? null);
+
 export async function loadLeerpad(studentId, { withNotes = false } = {}) {
   const [lanes, steps] = await Promise.all([
     supabase
