@@ -293,7 +293,7 @@ function Studio() {
       </main>
 
       {((role === "leerling" && profile.onboarded_at) || (import.meta.env.DEV && new URLSearchParams(window.location.search).has("nieuw"))) && !tourOpen && (
-        <WhatsNew profileId={profile.id} here={page === "flashcards" && route.param === "voortgang"} />
+        <WhatsNew profileId={profile.id} />
       )}
 
       {(tourOpen || (role === "leerling" && !profile.onboarded_at && !tourDone)) && (

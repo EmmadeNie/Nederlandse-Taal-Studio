@@ -567,49 +567,72 @@ body:has(.tour) .tour-tip {
   background: var(--surface-2);
 }
 
-.whats-new-level {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: center;
-  gap: 0.6rem;
+.whats-new-tabs {
+  display: flex;
+  gap: 0.15rem;
+  margin-bottom: 0.3rem;
+  border-bottom: 1px solid var(--border);
 }
 
-.whats-new-level.lvl-A0 { --c: var(--a0); }
-.whats-new-level.lvl-A1 { --c: var(--a1); }
-.whats-new-level.lvl-A2 { --c: var(--a2); }
-.whats-new-level.lvl-B1 { --c: var(--b1); }
+/* Like .lc-tab in a lesson. */
+.whats-new-tab {
+  padding: 0.45rem 0.7rem;
+  margin-bottom: -1px;
+  border-bottom: 2px solid transparent;
+  color: var(--text-dim);
+  font-size: 0.88rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
 
-.whats-new-bar {
-  display: block;
+.whats-new-tab.is-new {
+  border-bottom-color: var(--accent);
+  border-radius: 8px 8px 0 0;
+  background: var(--accent-soft);
+  color: var(--accent);
+  animation: whats-new-pop 0.4s 0.3s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+
+.whats-new-tab.is-new + .whats-new-tab.is-new {
+  animation-delay: 0.55s;
+}
+
+.whats-new-line {
   height: 8px;
   border-radius: 4px;
   background: var(--border);
-  overflow: hidden;
 }
 
-.whats-new-bar > span {
-  display: block;
-  height: 100%;
-  border-radius: 4px;
-  background: var(--c);
-  transform-origin: left;
-  animation: whats-new-grow 0.9s 0.25s cubic-bezier(0.3, 0.8, 0.3, 1) both;
+.whats-new-line.is-short {
+  width: 65%;
 }
 
-.whats-new-check {
-  position: absolute;
-  bottom: -12px;
-  right: -8px;
+.whats-new-items {
   display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: var(--green);
-  color: #fff;
-  font-weight: 800;
-  box-shadow: 0 6px 16px var(--shadow);
-  animation: whats-new-pop 0.4s 0.9s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.whats-new-items li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 0.7rem;
+  color: var(--text-dim);
+}
+
+.whats-new-items svg {
+  width: 22px;
+  height: 22px;
+  margin-top: 0.1rem;
+  color: var(--accent);
+}
+
+.whats-new-items strong {
+  display: block;
+  color: var(--text);
 }
 
 .whats-new-actions {
@@ -634,15 +657,10 @@ body:has(.tour) .tour-tip {
   }
 }
 
-@keyframes whats-new-grow {
-  from { transform: scaleX(0); }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .whats-new-dim,
   .whats-new-card,
-  .whats-new-bar > span,
-  .whats-new-check {
+  .whats-new-tab.is-new {
     animation: none;
   }
 }
