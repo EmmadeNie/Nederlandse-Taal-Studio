@@ -34,9 +34,10 @@ function seen(profileId) {
   }
 }
 
-export default function WhatsNew({ profileId }) {
+/** `preview`: show it even when it was closed before (?nieuw in the address). */
+export default function WhatsNew({ profileId, preview }) {
   const { t } = useI18n();
-  const [open, setOpen] = useState(() => !seen(profileId));
+  const [open, setOpen] = useState(() => preview || !seen(profileId));
   const close = () => {
     try {
       localStorage.setItem(key(profileId), "1");
