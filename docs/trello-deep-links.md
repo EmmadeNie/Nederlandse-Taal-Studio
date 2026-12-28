@@ -15,9 +15,11 @@ Je kunt links ook met de hand opbouwen (zie hieronder).
 | Pad | Opent |
 |-----|-------|
 | `/leerpad` | Mijn leerpad (leerling) |
+| `/leerpad/<les>` | Eén les op het leerpad van een leerling. Open de les op het leerpad en klik op **Kopieer link** |
 | `/dashboard` | Dashboard (docent/reviewer) |
 | `/lesprogramma` | Lesprogramma |
 | `/leerpaden/<leerling>` | Leerpad van een leerling, bv. `/leerpaden/dimitrios` |
+| `/leerpaden/<leerling>/<les>` | Dezelfde les, zoals de docent hem ziet (de leerling komt met deze link op het eigen leerpad uit) |
 | `/bibliotheek/woorden` | Bibliotheek → Woordenschat |
 | `/bibliotheek/werkwoorden` | Bibliotheek → Werkwoorden |
 | `/bibliotheek/zinnen` | Bibliotheek → Zinnen |

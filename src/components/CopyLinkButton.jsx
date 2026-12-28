@@ -3,13 +3,14 @@ import { useI18n } from "../i18n/context";
 import { Check, LinkSimple } from "../icons";
 
 /**
- * Copies a deep link (for use on a Trello card) to the clipboard.
+ * Copies a deep link (for use on a Trello card or in a message) to the clipboard.
  *
  * Props:
  *   path   - app path that opens this view, e.g. "/bibliotheek/grammatica/de-het"
  *   label  - optional button text (defaults to "Kopieer link" / "Copy link")
+ *   title  - optional tooltip (defaults to the one about topics)
  */
-export default function CopyLinkButton({ path, label, compact = false }) {
+export default function CopyLinkButton({ path, label, title, compact = false }) {
   const { t } = useI18n();
   const [copied, setCopied] = useState(false);
 
@@ -33,10 +34,11 @@ export default function CopyLinkButton({ path, label, compact = false }) {
 
   return (
     <button
+      type="button"
       className={`copy-link-btn ${copied ? "copied" : ""} ${compact ? "is-compact" : ""}`}
       aria-label={compact ? t("copy.title") : undefined}
       onClick={handleCopy}
-      title={t("copy.title")}
+      title={title || t("copy.title")}
     >
       {copied ? <Check /> : <LinkSimple />}
       {!compact && <> {copied ? t("copy.done") : label || t("copy.label")}</>}

@@ -15,7 +15,7 @@ import FeedbackDialog from "./feedback/FeedbackDialog";
 import { useAllFeedback } from "./feedback/useFeedback";
 import { getStats, videos } from "./data";
 import { navigate, useRoute } from "./hooks/useRoute";
-import { PATHS } from "./routes";
+import { PATHS, pathFor } from "./routes";
 import { ICONS, Lightbulb, List } from "./icons";
 import { useAuth } from "./auth/context";
 import { useI18n } from "./i18n/context";
@@ -167,13 +167,19 @@ function Studio() {
     role === "leerling" ? "leerpad" : role === "nakijker" ? "nakijken" : onPhone && validPages.has("leerpaden") ? "leerpaden" : "dashboard";
   const allowed = (id) =>
     validPages.has(id) || (validPages.has("library") && LIBRARY_TAB_IDS.has(id));
-  const page = route.page && allowed(route.page) ? route.page : homePage;
+  // A link to a card on a leerpad works for both sides: the student gets it on Mijn leerpad, staff on Leerpaden.
+  const cardId = route.page === "leerpad" ? route.param : route.page === "leerpaden" ? route.sub : null;
+  const cardPage = cardId && ["leerpad", "leerpaden"].find((id) => validPages.has(id));
+  const page = route.page && allowed(route.page) ? route.page : cardPage || homePage;
   const navId = LIBRARY_TAB_IDS.has(page) ? "library" : page;
 
   // "/" or a page this role can't open: show the home page under its own path.
   useEffect(() => {
-    if (page !== route.page) navigate(PATHS[page], { replace: true });
-  }, [page, route.page]);
+    if (page === route.page) return;
+    // "-": LeerpadenPage finds out whose leerpad the card is on.
+    const cardPath = page === "leerpad" ? pathFor("leerpad", cardId) : pathFor("leerpaden", "-", cardId);
+    navigate(cardPage ? cardPath : PATHS[page], { replace: true });
+  }, [page, route.page, cardPage, cardId]);
 
   // Clicking a nav item drops the previous page's filters (and closes the phone menu).
   const setPage = (id) => {

@@ -5,6 +5,7 @@ import { InternalLinkContext, lessonIdFromHref } from "../components/internalLin
 import { navigate } from "../hooks/useRoute";
 import { pathFor } from "../routes";
 import { track } from "../lib/activity";
+import CopyLinkButton from "../components/CopyLinkButton";
 import RichEditor from "../editor/RichEditor";
 import SaveStatus from "./SaveStatus";
 import { useAutosave } from "./useAutosave";
@@ -27,9 +28,10 @@ import { PlanLocked, usePlan } from "../auth/plan";
  * delete lanes and drag steps around; only the docent plans lessons, adds
  * zijpaden, extras and notes. Reviewers only look.
  *
- * `openStepId`: a card to open, from the address (/leerpad/<step>).
+ * `openId`: the open card. It lives in the address (/leerpad/<les>,
+ * /leerpaden/<leerling>/<les>), so every card has a link; `setOpenId` goes there.
  */
-export default function LeerpadBoard({ studentId, openStepId }) {
+export default function LeerpadBoard({ studentId, openId, setOpenId }) {
   const { role, profile } = useAuth();
   const { canOpenLessons } = usePlan(); // Gratis / Onderweg: a card doesn't open
   const { t, lang } = useI18n();
@@ -46,15 +48,7 @@ export default function LeerpadBoard({ studentId, openStepId }) {
   const [level, setLevel] = useState("");
   const [label, setLabel] = useState("");
   const [topic, setTopic] = useState([]); // grammar topic ids; a card shows with any of them
-  const [openId, setOpenId] = useState(null);
   const [pickerLaneId, setPickerLaneId] = useState(null); // the lesson picker adds to this lane
-
-  // Open the card from the address once, then drop it there: closing or reloading must not reopen it.
-  useEffect(() => {
-    if (!openStepId) return;
-    setOpenId(openStepId);
-    navigate(pathFor("leerpad"), { replace: true });
-  }, [openStepId]);
 
   const load = useCallback(async () => {
     try {
@@ -164,6 +158,14 @@ export default function LeerpadBoard({ studentId, openStepId }) {
 
   return (
     <>
+      {openId && !openStep && !error && (
+        <div className="lp-error">
+          {t("step.gone")}{" "}
+          <button type="button" className="fb-link" onClick={() => setOpenId(null)}>
+            {t("common.close")}
+          </button>
+        </div>
+      )}
       <BoardFilters
         search={search}
         setSearch={setSearch}
@@ -519,6 +521,8 @@ function StepDialog({ step, lanes, note, isDocent, canArrange, nextPos, onClose,
       <div className="lp-feedback">
         <Chips level={content.level} labelIds={content.labelIds} categories={content.categories} kind={isZijpad ? t("kind.zijpad") : t("kind.stap")} />
         <StepFeedback step={step} title={content.title} />
+        {/* The student's own address of this card, to send them. */}
+        {isDocent && <CopyLinkButton path={pathFor("leerpad", step.id)} title={t("step.copyLinkTitle")} />}
       </div>
       {isDocent && (
         <div className="lp-source">
