@@ -10,7 +10,12 @@ import { ICONS, Sparkle, X } from "../icons";
  * something new, once. Seen is kept per person on this device. To announce something else,
  * change NEWS (a new id shows again to everyone) and its wn.<id>.* texts.
  */
-const NEWS = { id: "lestabs-2026-12", page: "leerpad", items: ["exercises", "videos"] };
+const NEWS = {
+  id: "lestabs-2026-12",
+  // The example the button opens: "Korte en lange klinkers" (A0), a lesson with both new tabs.
+  lessonId: "43dbe862-c688-4a1b-aa59-8a4267a9c97f",
+  items: ["exercises", "videos"],
+};
 
 /** The preview's tabs, named as in a lesson (LessonContent); the new ones light up. */
 const PREVIEW = [
@@ -50,7 +55,7 @@ export default function WhatsNew({ profileId }) {
   if (!open) return null;
   const go = () => {
     close();
-    navigate(pathFor(NEWS.page));
+    navigate(pathFor("lesprogramma", NEWS.lessonId));
   };
   // On <body>: inside the app a wide table can stretch the box it is centred in.
   return createPortal(
